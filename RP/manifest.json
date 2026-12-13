@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Resources",
-    "description": "Textures and English names for Stellar Circuit 0.3.0 pre-release.",
+    "description": "Stellar Circuit 0.5.0 preview resources.",
     "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
     "version": [
       0,
-      3,
+      5,
       0
     ],
     "min_engine_version": [
