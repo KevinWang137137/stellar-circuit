@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:relic_high"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MM",
+      "MM"
+    ],
+    "key": {
+      "M": {
+        "item": "sc:relic_mid"
+      }
+    },
+    "result": {
+      "item": "sc:relic_high",
+      "count": 1
+    }
+  }
+}
