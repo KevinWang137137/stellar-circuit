@@ -33,17 +33,75 @@ function inventoryCounts(p) {
   return map;
 }
 function progressValue(p, counts, type, target) {
-  if (type === "have") return counts[target] || 0;
-  if (type === "have_all") {
-    const ids = target.split(",");
-    return ids.every((id) => (counts[id] || 0) >= 1) ? 1 : 0;
-  }
   if (type === "kill") return num(p, "sc:k:" + target);
   if (type === "killany") return num(p, "sc:k:any");
   if (type === "place") return num(p, "sc:p:" + target);
   if (type === "eat") return num(p, "sc:e:" + target);
   if (type === "wand") return num(p, "sc:w:" + target);
   return 0;
+}
+function submittedQuestProgress(p, q) {
+  if (q[1] === "have") return num(p, "sc:sub:" + q[0]);
+  if (q[1] === "have_all") {
+    return q[2].split(",").reduce((sum, id) => sum + (num(p, "sc:sub:" + q[0] + ":" + id) > 0 ? 1 : 0), 0);
+  }
+  return progressValue(p, inventoryCounts(p), q[1], q[2]);
+}
+function questProgressValue(p, counts, q) {
+  if (q[1] === "have" || q[1] === "have_all") return submittedQuestProgress(p, q);
+  return progressValue(p, counts, q[1], q[2]);
+}
+function claimedMaskOf(p) {
+  let mask = p.getDynamicProperty("sc:claimed");
+  if (typeof mask !== "string" || mask.length !== TOTAL) {
+    // Existing 0.6.0 completions already paid their rewards; do not pay them twice.
+    mask = maskOf(p);
+    p.setDynamicProperty("sc:claimed", mask);
+  }
+  return mask;
+}
+function saveClaimedMask(p, mask) { p.setDynamicProperty("sc:claimed", mask); }
+function completeQuest(p, q) {
+  const chars = maskOf(p).split("");
+  if (chars[q[0]] === "1") return false;
+  chars[q[0]] = "1";
+  saveMask(p, chars.join(""));
+  return true;
+}
+function submitQuestItems(p, q) {
+  if (q[1] !== "have" && q[1] !== "have_all") return { changed: 0, complete: false };
+  const counts = inventoryCounts(p);
+  let changed = 0;
+  if (q[1] === "have") {
+    const current = num(p, "sc:sub:" + q[0]);
+    const remaining = Math.max(0, q[3] - current);
+    const offered = Math.min(remaining, counts[q[2]] || 0);
+    if (offered > 0 && takeInventoryItem(p, q[2], offered)) {
+      p.setDynamicProperty("sc:sub:" + q[0], current + offered);
+      changed = offered;
+    }
+  } else {
+    for (const id of q[2].split(",")) {
+      if (num(p, "sc:sub:" + q[0] + ":" + id) > 0) continue;
+      if ((counts[id] || 0) > 0 && takeInventoryItem(p, id, 1)) {
+        p.setDynamicProperty("sc:sub:" + q[0] + ":" + id, 1);
+        changed++;
+      }
+    }
+  }
+  const complete = submittedQuestProgress(p, q) >= q[3];
+  if (complete) completeQuest(p, q);
+  return { changed, complete };
+}
+function claimQuestReward(p, q) {
+  const mask = maskOf(p);
+  if (mask[q[0]] !== "1") return false;
+  const claimed = claimedMaskOf(p).split("");
+  if (claimed[q[0]] === "1") return false;
+  grantQuestReward(p, q);
+  claimed[q[0]] = "1";
+  saveClaimedMask(p, claimed.join(""));
+  return true;
 }
 function completedCount(mask) {
   let n = 0;
@@ -61,6 +119,7 @@ function chapterLeft(mask) {
 }
 
 function scan(p, announce) {
+  claimedMaskOf(p);
   const counts = inventoryCounts(p);
   let mask = maskOf(p);
   const done = [];
@@ -68,7 +127,8 @@ function scan(p, announce) {
   for (let i = 0; i < QUESTS.length; i++) {
     if (chars[i] === "1") continue;
     const q = QUESTS[i];
-    if (progressValue(p, counts, q[1], q[2]) >= q[3]) {
+    if (q[1] === "have" || q[1] === "have_all") continue;
+    if (questProgressValue(p, counts, q) >= q[3]) {
       chars[i] = "1";
       done.push(q);
     }
@@ -77,7 +137,6 @@ function scan(p, announce) {
   mask = chars.join("");
   saveMask(p, mask);
   const totalDone = completedCount(mask);
-  for (const q of done) grantQuestReward(p, q);
   if (announce) {
     const latest = done[done.length - 1];
     p.onScreenDisplay.setActionBar("§a✦ Quest complete §r" + latest[4] + " §7(" + totalDone + "/" + TOTAL + ")");
@@ -231,6 +290,9 @@ for (let tierIndex = 0; tierIndex < TIERS.length; tierIndex++) {
   if (prevGem) addRecipe(gem, ["PPP", "PGP", "PPP"], { P: prevGem, G: "minecraft:gold_ingot" }, 1);
 }
 addRecipe("sc:dust_fragment", ["GG", "GG"], { G: "sc:dust_grit" }, 1);
+addRecipe("sc:relic_mid", ["LL", "LL"], { L: "sc:relic_low" }, 1);
+addRecipe("sc:relic_high", ["MM", "MM"], { M: "sc:relic_mid" }, 1);
+addRecipe("sc:relic_core", ["HH", "HH"], { H: "sc:relic_high" }, 1);
 addRecipe("sc:dust_workbench", ["FF", "FF"], { F: "sc:dust_fragment" }, 1);
 addRecipe("sc:quest_codex", ["B", "S"], { B: "minecraft:book", S: "sc:shard_gem" }, 1);
 addRecipe("sc:repair_gel", ["RRR", "RSR", "RRR"], { R: "sc:dust_grit", S: "minecraft:slime_ball" }, 2);
@@ -311,6 +373,7 @@ function jeiItemIds() {
   ids.add("sc:relic_low");
   ids.add("sc:relic_mid");
   ids.add("sc:relic_high");
+  ids.add("sc:relic_core");
   return [...ids].filter((id) => id && !MOB_IDS.has(id.replace(/^sc:/, "")))
     .sort((a, b) => itemName(a).localeCompare(itemName(b)));
 }
@@ -514,6 +577,7 @@ function openCodexMap(p) {
 }
 
 function openCodex(p) {
+  claimedMaskOf(p);
   const mask = maskOf(p);
   const done = completedCount(mask);
   const chapters = [...new Set(QUESTS.map((q) => q[5]))];
@@ -524,6 +588,7 @@ function openCodex(p) {
   form.button("§e✦ 00 · 导览章节\n§7模组内容、制作路线、任务书使用说明");
   form.button("§b✦ 任务导图\n§7查看七级资源主线与三条支线");
   form.button("§b⌕ JEI 物品与配方索引\n§7搜索物品、查看合成与用途");
+  form.button("§d✧ 文物核心兑奖\n§7提交一个文物核心，领取随机丰厚奖励");
   for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
@@ -534,7 +599,8 @@ function openCodex(p) {
     if (selection === 0) { openCodexIntro(p, 0); return; }
     if (selection === 1) { openCodexMap(p); return; }
     if (selection === 2) { openJeiCatalog(p, 0, ""); return; }
-    openCodexChapter(p, orderedChapters[selection - 3], 0);
+    if (selection === 3) { openRelicCoreExchange(p); return; }
+    openCodexChapter(p, orderedChapters[selection - 4], 0);
   });
 }
 function openCodexChapter(p, chapter, page) {
@@ -551,7 +617,7 @@ function openCodexChapter(p, chapter, page) {
       "\n§8任务条目带有物品图标。选择条目查看详情。\n§7第 " + (page + 1) + " / " + pageCount + " 页");
   for (const q of slice) {
     const completed = mask[q[0]] === "1";
-    const current = Math.min(progressValue(p, inventoryCounts(p), q[1], q[2]), q[3]);
+    const current = Math.min(questProgressValue(p, inventoryCounts(p), q), q[3]);
     const target = questItemIcon(q);
     const label = (completed ? "§a✓ " : "§f◇ ") + "§7#" + String(q[0] + 1).padStart(3, "0") +
       " §f" + q[4] + "\n" + (completed ? "§a已完成" : "§e" + current + " / " + q[3]);
@@ -578,19 +644,22 @@ function openCodexQuest(p, q, chapter, page) {
   const mask = maskOf(p);
   const completed = mask[q[0]] === "1";
   const counts = inventoryCounts(p);
-  const value = progressValue(p, counts, q[1], q[2]);
+  const value = questProgressValue(p, counts, q);
   const progress = Math.min(value, q[3]);
   const reward = CHAPTER_REWARDS[chapter] || ["sc:dust_grit", 1, 1];
   const status = completed ? "§a✓ 已完成" : "§e◇ 进行中";
   const ids = questTargetIds(q);
+  const claimed = claimedMaskOf(p)[q[0]] === "1";
+  const needsSubmission = q[1] === "have" || q[1] === "have_all";
   const form = new ActionFormData()
     .title("✦ QUEST FILE  #" + String(q[0] + 1).padStart(3, "0"))
     .body("§b" + (CHAPTER_LABELS[chapter] || chapter) +
-      "\n\n§f任务说明\n§7" + q[4] +
-      "\n\n§f完成进度\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
+      "\n\n§f任务说明\n§7" + questDescription(p, q) +
+      "\n\n§f已提交进度\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
       "\n\n§f状态  " + status +
       "\n\n§6完成奖励\n§f+" + reward[1] + " " + itemName(reward[0]) + "  §8+ §f" + reward[2] + " XP" +
-      (completed ? "\n\n§a奖励已发放。" : "\n\n§8完成条件后自动结算。"));
+      (completed ? (claimed ? "\n\n§a奖励已领取。" : "\n\n§e任务已完成，请点击领取奖励。") :
+        (needsSubmission ? "\n\n§e请在任务书中主动提交物品；背包持有不会自动完成。" : "\n\n§8完成对应游戏行为后，再手动领取奖励。")));
   const canOpenItem = ids.length && q[1] !== "kill" && q[1] !== "killany" && q[1] !== "eat" && q[1] !== "place" && q[1] !== "wand";
   const recipeTargets = canOpenItem ? ids.filter((id) =>
     (RECIPE_BOOK[id] && RECIPE_BOOK[id].length) || jeiRecipeUses(id).length) : [];
@@ -599,6 +668,12 @@ function openCodexQuest(p, q, chapter, page) {
   } else if (canOpenItem) {
     addItemButton(form, "§7物品档案  §f" + itemName(ids[0]) + " §8(配方未收录)", ids[0]);
   }
+  const submitButtonIndex = recipeTargets.length + (canOpenItem && !recipeTargets.length ? 1 : 0);
+  const claimButtonIndex = submitButtonIndex + (needsSubmission && !completed ? 1 : 0);
+  if (needsSubmission && !completed) {
+    form.button("§a⬇ 提交物品（从背包扣除）");
+  }
+  if (completed && !claimed) form.button("§6✦ 领取任务奖励");
   form.button("§8← 返回任务列表");
   showCodexForm(p, form, (selection) => {
     if (selection < recipeTargets.length) {
@@ -607,6 +682,21 @@ function openCodexQuest(p, q, chapter, page) {
     }
     if (!recipeTargets.length && canOpenItem && selection === 0) {
       openCodexItemInfo(p, ids[0], q, chapter, page);
+      return;
+    }
+    if (needsSubmission && !completed && selection === submitButtonIndex) {
+      const result = submitQuestItems(p, q);
+      if (result.changed <= 0) {
+        p.sendMessage("§c没有可提交的任务物品，或该任务已经提交完毕。");
+      } else {
+        p.sendMessage("§a已提交 " + result.changed + " 个物品。" + (result.complete ? " §e任务完成！现在可以领取奖励。" : " §7可以继续分批提交。"));
+      }
+      openCodexQuest(p, q, chapter, page);
+      return;
+    }
+    if (completed && !claimed && selection === claimButtonIndex) {
+      if (claimQuestReward(p, q)) p.sendMessage("§a任务奖励已领取！");
+      openCodexQuest(p, q, chapter, page);
       return;
     }
     openCodexChapter(p, chapter, page);
@@ -797,7 +887,8 @@ system.runInterval(() => {
 const ARCHAEOLOGY_RELICS = {
   "sc:relic_low": { label: "低级文物", color: "§7", chance: 0.008 },
   "sc:relic_mid": { label: "中级文物", color: "§b", chance: 0.0015 },
-  "sc:relic_high": { label: "高级文物", color: "§d", chance: 0.00025 }
+  "sc:relic_high": { label: "高级文物", color: "§d", chance: 0.00025 },
+  "sc:relic_core": { label: "文物核心", color: "§6", chance: 0 }
 };
 const ARCHAEOLOGIST_TAG = "sc_archaeologist";
 const ARCHAEOLOGIST_TYPES = {
@@ -854,6 +945,41 @@ const ARCHAEOLOGIST_TYPES = {
     ]
   }
 };
+function openRelicCoreExchange(player) {
+  const count = countItemInInventory(player, "sc:relic_core");
+  const form = new ActionFormData()
+    .title("✦ 文物核心兑奖")
+    .body("§d文物核心是古代文明留下的高价值凭证。\n\n§f需要提交：§61 个文物核心\n§f当前持有：§e" + count +
+      "\n\n§7提交后会消耗核心，并随机获得大量资源。奖励分为普通、稀有、史诗和传说等级。");
+  form.button(count > 0 ? "§6✦ 提交 1 个核心并抽取奖励" : "§8文物核心不足");
+  form.button("§8返回任务书");
+  showCodexForm(player, form, (selection) => {
+    if (selection !== 0) { openCodex(player); return; }
+    if (!takeInventoryItem(player, "sc:relic_core", 1)) {
+      player.sendMessage("§c你没有可提交的文物核心。");
+      openRelicCoreExchange(player);
+      return;
+    }
+    const roll = Math.random();
+    let tier, rewards;
+    if (roll < 0.01) {
+      tier = "§6传说";
+      rewards = [["minecraft:nether_star",1],["minecraft:totem_of_undying",2],["minecraft:netherite_scrap",16],["sc:relic_high",8]];
+    } else if (roll < 0.08) {
+      tier = "§d史诗";
+      rewards = [["minecraft:diamond",24],["minecraft:emerald",48],["minecraft:ancient_debris",6],["sc:relic_high",3]];
+    } else if (roll < 0.30) {
+      tier = "§b稀有";
+      rewards = [["minecraft:diamond",12],["minecraft:gold_ingot",48],["minecraft:iron_ingot",64],["sc:relic_mid",8]];
+    } else {
+      tier = "§a普通";
+      rewards = [["minecraft:iron_ingot",64],["minecraft:gold_ingot",32],["minecraft:redstone",64],["minecraft:lapis_lazuli",64],["sc:relic_low",16]];
+    }
+    for (const [id, amount] of rewards) giveInventoryItem(player, id, amount);
+    player.sendMessage("§6文物核心已提交！§f获得 " + tier + " §f奖励包。");
+    openRelicCoreExchange(player);
+  });
+}
 function archaeologistType(entity) {
   for (const key of Object.keys(ARCHAEOLOGIST_TYPES)) {
     if (entity.hasTag(ARCHAEOLOGIST_TYPES[key].tag)) return ARCHAEOLOGIST_TYPES[key];
