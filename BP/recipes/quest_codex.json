@@ -1,0 +1,34 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:quest_codex"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BLB",
+      "BPB",
+      "BSB"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:book"
+      },
+      "L": {
+        "item": "sc:lumen_silk"
+      },
+      "P": {
+        "item": "minecraft:paper"
+      },
+      "S": {
+        "item": "sc:aether_shard"
+      }
+    },
+    "result": {
+      "item": "sc:quest_codex",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:rune_brick"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BB",
+      "BS"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bricks"
+      },
+      "S": {
+        "item": "sc:aether_shard"
+      }
+    },
+    "result": {
+      "item": "sc:rune_brick",
+      "count": 4
+    }
+  }
+}

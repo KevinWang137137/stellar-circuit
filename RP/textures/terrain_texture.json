@@ -1,0 +1,21 @@
+{
+  "resource_pack_name": "stellar_circuit",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "sc_aether_ore": {
+      "textures": "textures/blocks/aether_ore"
+    },
+    "sc_aether_block": {
+      "textures": "textures/blocks/aether_block"
+    },
+    "sc_circuit_plating": {
+      "textures": "textures/blocks/circuit_plating"
+    },
+    "sc_lumen_lamp": {
+      "textures": "textures/blocks/lumen_lamp"
+    },
+    "sc_rune_brick": {
+      "textures": "textures/blocks/rune_brick"
+    }
+  }
+}

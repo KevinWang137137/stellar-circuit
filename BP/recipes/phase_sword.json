@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:phase_sword"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " C ",
+      " C ",
+      " S "
+    ],
+    "key": {
+      "C": {
+        "item": "sc:circuit_core"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "sc:phase_sword",
+      "count": 1
+    }
+  }
+}

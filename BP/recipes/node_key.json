@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:node_key"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "  C",
+      " S ",
+      "S  "
+    ],
+    "key": {
+      "C": {
+        "item": "sc:circuit_core"
+      },
+      "S": {
+        "item": "sc:aether_shard"
+      }
+    },
+    "result": {
+      "item": "sc:node_key",
+      "count": 1
+    }
+  }
+}

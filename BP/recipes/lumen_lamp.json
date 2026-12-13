@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:lumen_lamp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " G ",
+      "GLG",
+      " G "
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glowstone_dust"
+      },
+      "L": {
+        "item": "sc:lumen_silk"
+      }
+    },
+    "result": {
+      "item": "sc:lumen_lamp",
+      "count": 2
+    }
+  }
+}

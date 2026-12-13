@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:aether_apple",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_aether_apple",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.sc:aether_apple"
+      },
+      "minecraft:food": {
+        "nutrition": 6,
+        "saturation_modifier": 0.8,
+        "can_always_eat": true
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.4
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:arc_wand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "  C",
+      " D ",
+      "S  "
+    ],
+    "key": {
+      "C": {
+        "item": "sc:circuit_core"
+      },
+      "D": {
+        "item": "sc:aether_dust"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "sc:arc_wand",
+      "count": 1
+    }
+  }
+}

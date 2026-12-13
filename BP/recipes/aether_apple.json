@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:aether_apple"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " D ",
+      "DAD",
+      " D "
+    ],
+    "key": {
+      "D": {
+        "item": "sc:aether_dust"
+      },
+      "A": {
+        "item": "minecraft:apple"
+      }
+    },
+    "result": {
+      "item": "sc:aether_apple",
+      "count": 1
+    }
+  }
+}

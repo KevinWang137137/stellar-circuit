@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:hover_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "L L",
+      "S S"
+    ],
+    "key": {
+      "L": {
+        "item": "sc:lumen_silk"
+      },
+      "S": {
+        "item": "sc:aether_shard"
+      }
+    },
+    "result": {
+      "item": "sc:hover_boots",
+      "count": 1
+    }
+  }
+}

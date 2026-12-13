@@ -1,0 +1,42 @@
+{
+  "resource_pack_name": "stellar_circuit",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "sc_aether_shard": {
+      "textures": "textures/items/aether_shard"
+    },
+    "sc_aether_dust": {
+      "textures": "textures/items/aether_dust"
+    },
+    "sc_circuit_core": {
+      "textures": "textures/items/circuit_core"
+    },
+    "sc_lumen_silk": {
+      "textures": "textures/items/lumen_silk"
+    },
+    "sc_node_key": {
+      "textures": "textures/items/node_key"
+    },
+    "sc_repair_gel": {
+      "textures": "textures/items/repair_gel"
+    },
+    "sc_quest_codex": {
+      "textures": "textures/items/quest_codex"
+    },
+    "sc_aether_apple": {
+      "textures": "textures/items/aether_apple"
+    },
+    "sc_arc_wand": {
+      "textures": "textures/items/arc_wand"
+    },
+    "sc_phase_sword": {
+      "textures": "textures/items/phase_sword"
+    },
+    "sc_phase_pickaxe": {
+      "textures": "textures/items/phase_pickaxe"
+    },
+    "sc_hover_boots": {
+      "textures": "textures/items/hover_boots"
+    }
+  }
+}
