@@ -203,3 +203,6 @@ entity.sc:void_moth.name=Void Moth
 item.spawn_egg.entity.sc:void_moth.name=Void Moth Spawn Egg
 entity.sc:helix_sentry.name=Helix Sentry
 item.spawn_egg.entity.sc:helix_sentry.name=Helix Sentry Spawn Egg
+
+item.sc:dust_fragment.name=Dust Fragment
+tile.sc:dust_workbench.name=Dust Workbench
