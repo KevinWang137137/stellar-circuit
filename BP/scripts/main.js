@@ -466,7 +466,7 @@ function openCodexIntro(p, page) {
   const entry = INTRO_PAGES[current];
   const form = new ActionFormData()
     .title("✦ 00 · 导览章节")
-    .body("§7STELLAR CIRCUIT / INTRODUCTION\n§b第 " + (current + 1) + " / " + INTRO_PAGES.length + " 页\n\n" + entry.body);
+    .body("§7STELLAR CIRCUIT / INTRODUCTION\n§f" + entry.title + "  §8· §b第 " + (current + 1) + " / " + INTRO_PAGES.length + " 页\n\n" + entry.body);
   if (current > 0) form.button("§e← 上一页");
   if (current + 1 < INTRO_PAGES.length) form.button("§e下一页 →");
   form.button("§b✦ 打开任务导图");
