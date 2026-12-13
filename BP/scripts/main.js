@@ -159,6 +159,7 @@ const VANILLA_ITEM_ICONS = {
   "minecraft:apple": "textures/items/apple",
   "minecraft:bread": "textures/items/bread",
   "minecraft:stick": "textures/items/stick",
+  "minecraft:book": "textures/items/book_normal",
   "minecraft:gold_ingot": "textures/items/gold_ingot",
   "minecraft:iron_ingot": "textures/items/iron_ingot",
   "minecraft:iron_nugget": "textures/items/iron_nugget",
@@ -228,6 +229,7 @@ for (let tierIndex = 0; tierIndex < TIERS.length; tierIndex++) {
   addRecipe("sc:" + tier + "_boots", ["G G", "G G"], { G: gem }, 1);
   if (prevGem) addRecipe(gem, ["PPP", "PGP", "PPP"], { P: prevGem, G: "minecraft:gold_ingot" }, 1);
 }
+addRecipe("sc:quest_codex", ["B", "S"], { B: "minecraft:book", S: "sc:shard_gem" }, 1);
 addRecipe("sc:repair_gel", ["RRR", "RSR", "RRR"], { R: "sc:dust_grit", S: "minecraft:slime_ball" }, 2);
 addRecipe("sc:aether_apple", [" R ", "RAR", " R "], { R: "sc:shard_grit", A: "minecraft:apple" }, 1);
 addRecipe("sc:arc_wand", ["  G", " R ", "S  "], { G: "sc:circuit_gem", R: "sc:shard_grit", S: "minecraft:stick" }, 1);
