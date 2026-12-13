@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Pre-release 0.3.1. 185 pieces of content and a 393-step personal quest chain. Stellar Codex UI and automatic quest rewards.",
+    "description": "Pre-release 0.3.2. 185 pieces of content and a 393-step quest chain. Redesigned Stellar Codex with clickable item recipes and task details.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       0,
       3,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         3,
-        1
+        2
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         3,
-        1
+        2
       ]
     }
   ],
