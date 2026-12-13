@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sc:archaeologist",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/wandering_trader"
+      },
+      "geometry": {
+        "default": "geometry.wandering_trader"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

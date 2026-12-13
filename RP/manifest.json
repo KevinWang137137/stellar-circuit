@@ -2,28 +2,16 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Resources",
-    "description": "Stellar Circuit 0.5.0 preview resources.",
+    "description": "Stellar Circuit 0.6.0 preview resources.",
     "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
-    "version": [
-      0,
-      5,
-      0
-    ],
-    "min_engine_version": [
-      1,
-      21,
-      50
-    ]
+    "version": [0, 6, 0],
+    "min_engine_version": [1, 21, 50]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "07d9dc64-7c8b-4bde-893d-6d8192b78d90",
-      "version": [
-        0,
-        5,
-        0
-      ]
+      "version": [0, 6, 0]
     }
   ]
 }

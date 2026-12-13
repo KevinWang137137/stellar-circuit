@@ -308,6 +308,9 @@ function jeiItemIds() {
       if (!id.startsWith("sc:") || !MOB_IDS.has(id.slice(3))) ids.add(id);
     }
   }
+  ids.add("sc:relic_low");
+  ids.add("sc:relic_mid");
+  ids.add("sc:relic_high");
   return [...ids].filter((id) => id && !MOB_IDS.has(id.replace(/^sc:/, "")))
     .sort((a, b) => itemName(a).localeCompare(itemName(b)));
 }
@@ -790,3 +793,206 @@ system.runInterval(() => {
   }
 }, 40);
 
+// ── Archaeology and travelling archaeologists ──────────────────────────────
+const ARCHAEOLOGY_RELICS = {
+  "sc:relic_low": { label: "低级文物", color: "§7", chance: 0.008 },
+  "sc:relic_mid": { label: "中级文物", color: "§b", chance: 0.0015 },
+  "sc:relic_high": { label: "高级文物", color: "§d", chance: 0.00025 }
+};
+const ARCHAEOLOGIST_TAG = "sc_archaeologist";
+const ARCHAEOLOGIST_TYPES = {
+  ore: {
+    tag: "sc_archaeologist_ore",
+    name: "§6矿脉考古师",
+    description: "§7专门研究古代矿业与金属矿脉，只收集矿物类文物。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:raw_iron", amount:10, label:"10 个粗铁" },
+      { tier:"sc:relic_low", output:"minecraft:raw_copper", amount:16, label:"16 个粗铜" },
+      { tier:"sc:relic_mid", output:"minecraft:raw_gold", amount:16, label:"16 个粗金" },
+      { tier:"sc:relic_mid", output:"minecraft:diamond", amount:2, label:"2 颗钻石" },
+      { tier:"sc:relic_high", output:"minecraft:ancient_debris", amount:2, label:"2 个远古残骸" },
+      { tier:"sc:relic_high", output:"minecraft:netherite_scrap", amount:3, label:"3 个下界合金碎片" }
+    ]
+  },
+  crystal: {
+    tag: "sc_archaeologist_crystal",
+    name: "§b晶体考古师",
+    description: "§7研究古代晶体与能量矿物，偏爱闪亮的矿物收藏。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:lapis_lazuli", amount:12, label:"12 个青金石" },
+      { tier:"sc:relic_low", output:"minecraft:redstone", amount:16, label:"16 个红石粉" },
+      { tier:"sc:relic_mid", output:"minecraft:amethyst_shard", amount:20, label:"20 个紫水晶碎片" },
+      { tier:"sc:relic_mid", output:"minecraft:prismarine_crystals", amount:12, label:"12 个海晶砂粒" },
+      { tier:"sc:relic_high", output:"minecraft:diamond", amount:4, label:"4 颗钻石" },
+      { tier:"sc:relic_high", output:"minecraft:echo_shard", amount:2, label:"2 个回响碎片" }
+    ]
+  },
+  relic: {
+    tag: "sc_archaeologist_relic",
+    name: "§d遗物鉴定师",
+    description: "§7专门鉴定古代遗物，愿意用稀有收藏品交换文物。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:emerald", amount:4, label:"4 颗绿宝石" },
+      { tier:"sc:relic_low", output:"minecraft:gold_ingot", amount:6, label:"6 个金锭" },
+      { tier:"sc:relic_mid", output:"minecraft:enchanted_golden_apple", amount:1, label:"1 个附魔金苹果" },
+      { tier:"sc:relic_mid", output:"minecraft:heart_of_the_sea", amount:1, label:"1 个海洋之心" },
+      { tier:"sc:relic_high", output:"minecraft:totem_of_undying", amount:1, label:"1 个不死图腾" },
+      { tier:"sc:relic_high", output:"minecraft:nether_star", amount:1, label:"1 个下界之星" }
+    ]
+  },
+  deep: {
+    tag: "sc_archaeologist_deep",
+    name: "§5深层探勘师",
+    description: "§7常年探索地下深处，专门交换深层矿物与危险区域的战利品。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:raw_copper", amount:20, label:"20 个粗铜" },
+      { tier:"sc:relic_low", output:"minecraft:coal", amount:24, label:"24 个煤炭" },
+      { tier:"sc:relic_mid", output:"minecraft:raw_iron", amount:24, label:"24 个粗铁" },
+      { tier:"sc:relic_mid", output:"minecraft:glowstone_dust", amount:16, label:"16 个荧石粉" },
+      { tier:"sc:relic_high", output:"minecraft:ancient_debris", amount:1, label:"1 个远古残骸" },
+      { tier:"sc:relic_high", output:"minecraft:shulker_shell", amount:2, label:"2 个潜影壳" }
+    ]
+  }
+};
+function archaeologistType(entity) {
+  for (const key of Object.keys(ARCHAEOLOGIST_TYPES)) {
+    if (entity.hasTag(ARCHAEOLOGIST_TYPES[key].tag)) return ARCHAEOLOGIST_TYPES[key];
+  }
+  return ARCHAEOLOGIST_TYPES.ore;
+}
+function countItemInInventory(player, typeId) {
+  const inventory = player.getComponent("minecraft:inventory");
+  const container = inventory && inventory.container;
+  if (!container) return 0;
+  let total = 0;
+  for (let slot = 0; slot < container.size; slot++) {
+    const stack = container.getItem(slot);
+    if (stack && stack.typeId === typeId) total += stack.amount;
+  }
+  return total;
+}
+function takeInventoryItem(player, typeId, amount) {
+  const inventory = player.getComponent("minecraft:inventory");
+  const container = inventory && inventory.container;
+  if (!container || countItemInInventory(player, typeId) < amount) return false;
+  let remaining = amount;
+  for (let slot = 0; slot < container.size && remaining > 0; slot++) {
+    const stack = container.getItem(slot);
+    if (!stack || stack.typeId !== typeId) continue;
+    const removed = Math.min(stack.amount, remaining);
+    stack.amount -= removed;
+    remaining -= removed;
+    container.setItem(slot, stack.amount > 0 ? stack : undefined);
+  }
+  return remaining === 0;
+}
+function giveInventoryItem(player, typeId, amount) {
+  const inventory = player.getComponent("minecraft:inventory");
+  const container = inventory && inventory.container;
+  if (!container) {
+    player.dimension.spawnItem(new ItemStack(typeId, amount), player.location);
+    return;
+  }
+  const leftover = container.addItem(new ItemStack(typeId, amount));
+  if (leftover) player.dimension.spawnItem(leftover, player.location);
+}
+function openArchaeologistTrades(player, trader) {
+  if (!trader || !trader.isValid || !trader.hasTag(ARCHAEOLOGIST_TAG)) return;
+  const type = archaeologistType(trader);
+  const relicCount = {};
+  for (const id of Object.keys(ARCHAEOLOGY_RELICS)) relicCount[id] = countItemInInventory(player, id);
+  const form = new ActionFormData()
+    .title(type.name)
+    .body(type.description + "\n\n§f你的文物库存：\n" +
+      "§7低级文物：§f" + relicCount["sc:relic_low"] +
+      "\n§b中级文物：§f" + relicCount["sc:relic_mid"] +
+      "\n§d高级文物：§f" + relicCount["sc:relic_high"] +
+      "\n\n§8这位考古师只提供自己的专属交易。");
+  for (const trade of type.trades) {
+    const relic = ARCHAEOLOGY_RELICS[trade.tier];
+    form.button(relic.color + relic.label + " ×1 §8→ §f" + trade.label +
+      "\n§7持有：" + relicCount[trade.tier]);
+  }
+  form.button("§8离开");
+  showCodexForm(player, form, (selection) => {
+    const trade = type.trades[selection];
+    if (!trade) return;
+    if (!takeInventoryItem(player, trade.tier, 1)) {
+      player.sendMessage("§c文物数量不足，无法完成这笔交易。");
+      openArchaeologistTrades(player, trader);
+      return;
+    }
+    giveInventoryItem(player, trade.output, trade.amount);
+    player.sendMessage("§a交易完成！§f获得 " + trade.label + "。");
+    openArchaeologistTrades(player, trader);
+  });
+}
+function isMiningFindBlock(blockId) {
+  if (!blockId) return false;
+  if (blockId.endsWith("_ore") || blockId === "minecraft:ancient_debris") return true;
+  return [
+    "minecraft:stone", "minecraft:deepslate", "minecraft:tuff", "minecraft:granite",
+    "minecraft:diorite", "minecraft:andesite", "minecraft:calcite",
+    "minecraft:dripstone_block", "minecraft:netherrack", "minecraft:blackstone",
+    "minecraft:basalt"
+  ].includes(blockId);
+}
+world.afterEvents.playerBreakBlock.subscribe((ev) => {
+  const player = ev.player;
+  const broken = ev.brokenBlockPermutation && ev.brokenBlockPermutation.type;
+  const blockId = broken && broken.id;
+  if (!player || !isMiningFindBlock(blockId)) return;
+  const y = ev.block && ev.block.location ? ev.block.location.y : player.location.y;
+  const depthMultiplier = y <= 48 ? 1 : 0.45;
+  const oreMultiplier = blockId.endsWith("_ore") || blockId === "minecraft:ancient_debris" ? 1.8 : 1;
+  const roll = Math.random();
+  const highChance = ARCHAEOLOGY_RELICS["sc:relic_high"].chance * depthMultiplier * oreMultiplier;
+  const midChance = ARCHAEOLOGY_RELICS["sc:relic_mid"].chance * depthMultiplier * oreMultiplier;
+  const lowChance = ARCHAEOLOGY_RELICS["sc:relic_low"].chance * depthMultiplier * oreMultiplier;
+  let relic = null;
+  if (roll < highChance) relic = "sc:relic_high";
+  else if (roll < highChance + midChance) relic = "sc:relic_mid";
+  else if (roll < highChance + midChance + lowChance) relic = "sc:relic_low";
+  if (!relic) return;
+  try {
+    player.dimension.spawnItem(new ItemStack(relic, 1), {
+      x: player.location.x, y: player.location.y + 0.3, z: player.location.z
+    });
+    const info = ARCHAEOLOGY_RELICS[relic];
+    player.onScreenDisplay.setActionBar(info.color + "✧ 发现了" + info.label + "！");
+  } catch (e) {}
+});
+world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
+  const player = ev.player;
+  const target = ev.target;
+  if (!player || !target || !target.isValid || !target.hasTag(ARCHAEOLOGIST_TAG)) return;
+  system.runTimeout(() => openArchaeologistTrades(player, target), 1);
+});
+// A travelling archaeologist appears more often than the vanilla wandering trader.
+// The average roll interval is about ten minutes while a player is in the Overworld.
+system.runInterval(() => {
+  let overworld;
+  try { overworld = world.getDimension("minecraft:overworld"); } catch (e) { return; }
+  let existing = [];
+  try { existing = overworld.getEntities({ tags: [ARCHAEOLOGIST_TAG] }); } catch (e) {}
+  if (existing.length > 0) return;
+  const players = world.getPlayers().filter((p) => p.dimension.id === "minecraft:overworld" && p.location.y > 50);
+  if (!players.length || Math.random() >= 0.10) return;
+  const player = players[Math.floor(Math.random() * players.length)];
+  const angle = Math.random() * Math.PI * 2;
+  const distance = 18 + Math.floor(Math.random() * 11);
+  const x = Math.floor(player.location.x + Math.cos(angle) * distance);
+  const z = Math.floor(player.location.z + Math.sin(angle) * distance);
+  try {
+    const surface = overworld.getTopmostBlock({ x, z });
+    if (!surface || surface.typeId === "minecraft:water" || surface.typeId === "minecraft:lava") return;
+    const location = { x: x + 0.5, y: surface.location.y + 1, z: z + 0.5 };
+    const archaeologist = overworld.spawnEntity("sc:archaeologist", location);
+    const typeKeys = Object.keys(ARCHAEOLOGIST_TYPES);
+    const typeKey = typeKeys[Math.floor(Math.random() * typeKeys.length)];
+    const type = ARCHAEOLOGIST_TYPES[typeKey];
+    archaeologist.addTag(ARCHAEOLOGIST_TAG);
+    archaeologist.addTag(type.tag);
+    archaeologist.nameTag = type.name;
+  } catch (e) {}
+}, 1200);

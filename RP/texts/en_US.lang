@@ -206,3 +206,7 @@ item.spawn_egg.entity.sc:helix_sentry.name=Helix Sentry Spawn Egg
 
 item.sc:dust_fragment.name=Dust Fragment
 tile.sc:dust_workbench.name=Dust Workbench
+item.sc:relic_low.name=Weathered Relic
+item.sc:relic_mid.name=Ancient Relic
+item.sc:relic_high.name=Stellar Relic
+entity.sc:archaeologist.name=Travelling Archaeologist

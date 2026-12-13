@@ -1,21 +1,20 @@
 # Changelog
 
-## 0.5.0 preview
+## 0.6.0 preview
 
 ### Added
-- Added a first-position Introduction chapter explaining the mod's content, seven-tier progression, crafting systems, and how to use the quest book.
-- Added an ATM-inspired clickable Quest Map showing the seven-tier resource progression and Hunting, Machines, and Devices side branches with live completion counts.
-- Integrated a Bedrock-native JEI-style item and recipe browser in the Stellar Codex.
-- Added item search by display name or namespaced ID.
-- Added recipe and usage lookup for indexed items.
-- Added recursive navigation from recipe ingredients and usage results.
-- Linked craftable quest targets directly to their JEI-style item pages.
+- Added three archaeological relic tiers: low, mid, and high.
+- Mining eligible stone and ore blocks can uncover relics, with ore and deeper mining affecting discovery odds.
+- Added a travelling Archaeologist NPC that can appear in the Overworld more frequently than the vanilla wandering trader.
+- Added four randomly selected Archaeologist professions: Ore, Crystal, Relic Appraiser, and Deep Prospector.
+- Each profession has its own barter catalogue; relics can be exchanged for distinct mineral, crystal, treasure, and rare-resource rewards.
+- Added relic items to the JEI-style item index.
 
 ### Preserved
-- Existing 396 quest entries and their progress IDs.
-- Existing Stellar Circuit content, recipe data, and Dust Workbench progression.
+- All 396 existing quests and their unique IDs.
+- Existing seven-tier material progression, recipes, and balance parameters.
+- Existing quest progress tracking and the 0.5.0 Introduction / Quest Map / JEI-style browser features.
 
 ### Notes
-- This is an in-pack Bedrock Script API interface, not the Java Edition JEI mod.
-- The interface uses Bedrock forms and is not a pixel-perfect replacement for the Java inventory GUI.
-- In-game validation is still required before a public release.
+- This is a pre-release. The archaeology system has passed static structure and quest-integrity checks but still requires in-game testing on the target Bedrock version.
+- The planned multi-dimension system is not included in 0.6.0; it will be developed separately after confirming the target Bedrock version.
