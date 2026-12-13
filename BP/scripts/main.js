@@ -43,7 +43,7 @@ function progressValue(p, counts, type, target) {
 function submittedQuestProgress(p, q) {
   if (q[1] === "have") return num(p, "sc:sub:" + q[0]);
   if (q[1] === "have_all") {
-    return q[2].split(",").reduce((sum, id) => sum + (num(p, "sc:sub:" + q[0] + ":" + id) > 0 ? 1 : 0), 0);
+    return q[2].split(",").every((id) => num(p, "sc:sub:" + q[0] + ":" + id) > 0) ? 1 : 0;
   }
   return questProgressValue(p, inventoryCounts(p), q);
 }
@@ -578,7 +578,7 @@ function openCodexMap(p) {
     const iconId = first ? questItemIcon(first) : undefined;
     addItemButton(form,
       (done === list.length ? "§a● " : "§b◇ ") +
-      (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + done + " / " + list.length +
+      chapterLabel(p, chapter) + "\n§7" + done + " / " + list.length +
       "  " + progressBar(done, list.length, 8), iconId);
   }
   form.button("§8← 返回导览章节");
@@ -605,7 +605,7 @@ function openCodex(p) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
     const iconId = questItemIcon(list[0]);
-    addItemButton(form, (count === list.length ? "§a✓ " : "§f") + (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + count + " / " + list.length + " 完成", iconId);
+    addItemButton(form, (count === list.length ? "§a✓ " : "§f") + chapterLabel(p, chapter) + "\n§7" + count + " / " + list.length + " 完成", iconId);
   }
   showCodexForm(p, form, (selection) => {
     if (selection === 0) { openCodexIntro(p, 0); return; }
@@ -614,6 +614,18 @@ function openCodex(p) {
     if (selection === 3) { openRelicCoreExchange(p); return; }
     openCodexChapter(p, orderedChapters[selection - 4], 0);
   });
+}
+function chapterLabel(p, chapter) {
+  const lang = playerLocale(p);
+  if (lang.startsWith("ja")) {
+    const labels = {"Dust tier":"Ⅰ · ダスト","Shard tier":"Ⅱ · シャード","Lumen tier":"Ⅲ · ルーメン","Circuit tier":"Ⅳ · サーキット","Prism tier":"Ⅴ · プリズム","Orbit tier":"Ⅵ · オービット","Titan tier":"Ⅶ · タイタン","Hunting":"生物図鑑","Machines":"機械記録","Devices":"ルーン装置"};
+    return labels[chapter] || chapter;
+  }
+  if (lang.startsWith("zh")) {
+    const labels = {"Dust tier":"Ⅰ · 尘埃符文","Shard tier":"Ⅱ · 碎晶符文","Lumen tier":"Ⅲ · 流明符文","Circuit tier":"Ⅳ · 星辉回路","Prism tier":"Ⅴ · 棱镜节点","Orbit tier":"Ⅵ · 轨道阶段","Titan tier":"Ⅶ · 泰坦核心","Hunting":"生物图鉴","Machines":"机械档案","Devices":"符文装置"};
+    return labels[chapter] || chapter;
+  }
+  return chapter;
 }
 function openCodexChapter(p, chapter, page) {
   const mask = maskOf(p);
@@ -624,7 +636,7 @@ function openCodexChapter(p, chapter, page) {
   const slice = list.slice(start, start + pageSize);
   const done = list.filter((q) => mask[q[0]] === "1").length;
   const form = new ActionFormData()
-    .title("✦ " + (CHAPTER_LABELS[chapter] || chapter))
+    .title("✦ " + chapterLabel(p, chapter))
     .body("§7章节档案  §b" + done + " §8/ §f" + list.length + " 完成\n" + progressBar(done, list.length, 14) +
       "\n§8任务条目带有物品图标。选择条目查看详情。\n§7第 " + (page + 1) + " / " + pageCount + " 页");
   for (const q of slice) {
@@ -632,7 +644,7 @@ function openCodexChapter(p, chapter, page) {
     const current = Math.min(questProgressValue(p, inventoryCounts(p), q), q[3]);
     const target = questItemIcon(q);
     const label = (completed ? "§a✓ " : "§f◇ ") + "§7#" + String(q[0] + 1).padStart(3, "0") +
-      " §f" + q[4] + "\n" + (completed ? "§a已完成" : "§e" + current + " / " + q[3]);
+      " §f" + questDescription(p, q) + "\n" + (completed ? "§a已完成" : "§e" + current + " / " + q[3]);
     addItemButton(form, label, target);
   }
   if (page > 0) form.button("§e← 上一页");
@@ -770,7 +782,7 @@ function openCodexQuest(p, q, chapter, page) {
   const needsSubmission = q[1] === "have" || q[1] === "have_all";
   const form = new ActionFormData()
     .title("✦ QUEST FILE  #" + String(q[0] + 1).padStart(3, "0"))
-    .body("§b" + (CHAPTER_LABELS[chapter] || chapter) +
+    .body("§b" + chapterLabel(p, chapter) +
       "\n\n§f" + codexText(p, "task") + "\n§7" + questDescription(p, q) +
       "\n\n§f" + codexText(p, "submitted") + "\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
       "\n\n§f" + codexText(p, "statusDone") + " / " + codexText(p, "statusActive") + "  " + status +
@@ -1038,8 +1050,18 @@ function buildRuin(player, kind, x, z, y) {
     : kind === "underground"
       ? [["sc:relic_mid",2+Math.floor(Math.random()*4)],["minecraft:gold_ingot",12+Math.floor(Math.random()*25)],["minecraft:diamond",2+Math.floor(Math.random()*5)]]
       : [["sc:relic_low",4+Math.floor(Math.random()*8)],["minecraft:iron_ingot",16+Math.floor(Math.random()*33)],["minecraft:emerald",4+Math.floor(Math.random()*13)]];
+  let chestContainer;
+  try {
+    const chest = dim.getBlock({x,y:y+1,z});
+    const inventory = chest && chest.getComponent("minecraft:inventory");
+    chestContainer = inventory && inventory.container;
+  } catch (e) {}
   for (const [id,amount] of loot) {
-    try { dim.spawnItem(new ItemStack(id,amount), {x:x+0.5,y:y+1.25,z:z+0.5}); } catch (e) {}
+    try {
+      const stack = new ItemStack(id,amount);
+      const leftover = chestContainer ? chestContainer.addItem(stack) : stack;
+      if (leftover) dim.spawnItem(leftover, {x:x+0.5,y:y+1.25,z:z+0.5});
+    } catch (e) {}
   }
   return kind;
 }
@@ -1157,17 +1179,20 @@ function openRelicCoreExchange(player) {
     }
     const roll = Math.random();
     let tier, rewards;
+    const lang = playerLocale(player);
+    const tierNames = lang.startsWith("ja") ? ["§6伝説","§dエピック","§bレア","§aコモン"] :
+      lang.startsWith("zh") ? ["§6传说","§d史诗","§b稀有","§a普通"] : ["§6Legendary","§dEpic","§bRare","§aCommon"];
     if (roll < 0.01) {
-      tier = "§6传说";
+      tier = tierNames[0];
       rewards = [["minecraft:nether_star",1],["minecraft:totem_of_undying",2],["minecraft:netherite_scrap",16],["sc:relic_high",8]];
     } else if (roll < 0.08) {
-      tier = "§d史诗";
+      tier = tierNames[1];
       rewards = [["minecraft:diamond",24],["minecraft:emerald",48],["minecraft:ancient_debris",6],["sc:relic_high",3]];
     } else if (roll < 0.30) {
-      tier = "§b稀有";
+      tier = tierNames[2];
       rewards = [["minecraft:diamond",12],["minecraft:gold_ingot",48],["minecraft:iron_ingot",64],["sc:relic_mid",8]];
     } else {
-      tier = "§a普通";
+      tier = tierNames[3];
       rewards = [["minecraft:iron_ingot",64],["minecraft:gold_ingot",32],["minecraft:redstone",64],["minecraft:lapis_lazuli",64],["sc:relic_low",16]];
     }
     for (const [id, amount] of rewards) giveInventoryItem(player, id, amount);
