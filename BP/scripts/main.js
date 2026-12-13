@@ -45,11 +45,11 @@ function submittedQuestProgress(p, q) {
   if (q[1] === "have_all") {
     return q[2].split(",").reduce((sum, id) => sum + (num(p, "sc:sub:" + q[0] + ":" + id) > 0 ? 1 : 0), 0);
   }
-  return progressValue(p, inventoryCounts(p), q[1], q[2]);
+  return questProgressValue(p, inventoryCounts(p), q);
 }
 function questProgressValue(p, counts, q) {
   if (q[1] === "have" || q[1] === "have_all") return submittedQuestProgress(p, q);
-  return progressValue(p, counts, q[1], q[2]);
+  return questProgressValue(p, counts, q);
 }
 function claimedMaskOf(p) {
   let mask = p.getDynamicProperty("sc:claimed");
@@ -290,6 +290,9 @@ for (let tierIndex = 0; tierIndex < TIERS.length; tierIndex++) {
   if (prevGem) addRecipe(gem, ["PPP", "PGP", "PPP"], { P: prevGem, G: "minecraft:gold_ingot" }, 1);
 }
 addRecipe("sc:dust_fragment", ["GG", "GG"], { G: "sc:dust_grit" }, 1);
+addRecipe("sc:relic_mid", ["LL", "LL"], { L: "sc:relic_low" }, 1);
+addRecipe("sc:relic_high", ["MM", "MM"], { M: "sc:relic_mid" }, 1);
+addRecipe("sc:relic_core", ["HH", "HH"], { H: "sc:relic_high" }, 1);
 addRecipe("sc:relic_mid", ["LL", "LL"], { L: "sc:relic_low" }, 1);
 addRecipe("sc:relic_high", ["MM", "MM"], { M: "sc:relic_mid" }, 1);
 addRecipe("sc:relic_core", ["HH", "HH"], { H: "sc:relic_high" }, 1);
@@ -584,11 +587,11 @@ function openCodex(p) {
   const orderedChapters = CODEX_CHAPTER_ORDER.filter((chapter) => chapters.includes(chapter));
   const form = new ActionFormData()
     .title("✦ STELLAR CODEX")
-    .body("§b✦ §f星辉回路 · STELLAR CIRCUIT\n§7符文档案 / 轨道科技 / 冒险记录\n\n§f全局进度  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16) + "\n\n§7先阅读导览章节，再通过任务导图进入主线或支线。");
-  form.button("§e✦ 00 · 导览章节\n§7模组内容、制作路线、任务书使用说明");
-  form.button("§b✦ 任务导图\n§7查看七级资源主线与三条支线");
-  form.button("§b⌕ JEI 物品与配方索引\n§7搜索物品、查看合成与用途");
-  form.button("§d✧ 文物核心兑奖\n§7提交一个文物核心，领取随机丰厚奖励");
+    .body("§b✦ §fSTELLAR CIRCUIT\n§7" + codexText(p, "progress") + "  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16));
+  form.button(codexText(p, "intro") + "\n§7" + codexText(p, "introDesc"));
+  form.button(codexText(p, "map") + "\n§7" + codexText(p, "mapDesc"));
+  form.button(codexText(p, "jei") + "\n§7" + codexText(p, "jeiDesc"));
+  form.button(codexText(p, "relic") + "\n§7" + codexText(p, "relicDesc"));
   for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
@@ -640,6 +643,111 @@ function openCodexChapter(p, chapter, page) {
     openCodex(p);
   });
 }
+function playerLocale(p) {
+  try { return p.clientSystemInfo.locale || "en_US"; } catch (e) { return "en_US"; }
+}
+const CODEX_TEXT = {
+  en: {
+    intro:"✦ 00 · Introduction", map:"✦ Quest Map", jei:"⌕ JEI Item & Recipe Index", relic:"✧ Relic Core Exchange",
+    introDesc:"Mod content, progression, and Codex instructions", mapDesc:"Seven-tier progression and side branches",
+    jeiDesc:"Search items, recipes, and uses", relicDesc:"Submit one relic core for a large random reward",
+    progress:"Global progress", chapter:"Chapter archive", task:"Task description", submitted:"Submitted progress",
+    statusDone:"✓ Completed", statusActive:"◇ In progress", reward:"Quest reward", rewardClaimed:"Reward claimed.",
+    rewardReady:"Quest complete. Claim your reward.", submitRule:"Submit items manually in the Codex. Items in your inventory do not count automatically.",
+    behaviorRule:"Complete the required in-game action, then claim your reward manually.", submit:"⬇ Submit items (consumes inventory items)",
+    claim:"✦ Claim quest reward", back:"← Back to quest list", submitNone:"No eligible items to submit, or this objective is already fully submitted.",
+    submittedMsg:"Submitted", taskDone:"Quest complete! You can now claim the reward.", partial:"You can submit the remaining items later.",
+    relicTitle:"✦ Relic Core Exchange", relicBody:"A Relic Core is a valuable token left by an ancient civilization.\n\nRequired: 1 Relic Core\nHeld: {count}\n\nSubmitting it consumes the core and grants a large random reward. Rewards have Common, Rare, Epic, and Legendary tiers.",
+    relicSubmit:"Submit 1 core and draw a reward", relicMissing:"You do not have a Relic Core.", relicWon:"Relic Core submitted! Reward tier: ",
+    introRuleTitle:"Important rule: item submission", introRuleBody:"Obtaining an item does NOT complete a quest. Open the Stellar Codex, enter the relevant quest, and press Submit Items. The system only consumes items after you press that button. Submit the required amount before claiming the quest reward.",
+    questHave:"Submit {n} × {item}.", questAll:"Submit one of each: {items}.", questKill:"Defeat {n} × {item}.", questKillAny:"Defeat {n} Stellar creatures.", questPlace:"Place {n} × {item}.", questEat:"Consume {n} × {item}.", questWand:"Land {n} hits with {item}.",
+    incomplete:"Not completed", completed:"Completed"
+  },
+  zh: {
+    intro:"✦ 00 · 导览章节", map:"✦ 任务导图", jei:"⌕ JEI 物品与配方索引", relic:"✧ 文物核心兑奖",
+    introDesc:"模组内容、成长路线与任务书说明", mapDesc:"查看七级资源主线与支线", jeiDesc:"搜索物品、查看配方与用途", relicDesc:"提交一个文物核心，领取大量随机奖励",
+    progress:"全局进度", chapter:"章节档案", task:"任务说明", submitted:"已提交进度", statusDone:"✓ 已完成", statusActive:"◇ 进行中",
+    reward:"任务奖励", rewardClaimed:"奖励已领取。", rewardReady:"任务已完成，请领取奖励。", submitRule:"请在任务书中主动提交物品；背包持有不会自动完成。",
+    behaviorRule:"完成对应游戏行为后，还需要手动领取奖励。", submit:"⬇ 提交物品（从背包扣除）", claim:"✦ 领取任务奖励", back:"← 返回任务列表",
+    submitNone:"没有可提交的任务物品，或该任务已经提交完毕。", submittedMsg:"已提交", taskDone:"任务完成！现在可以领取奖励。", partial:"剩余物品可以之后继续提交。",
+    relicTitle:"✦ 文物核心兑奖", relicBody:"文物核心是古代文明留下的高价值凭证。\n\n需要提交：1 个文物核心\n当前持有：{count}\n\n提交后会消耗核心，并随机获得大量资源。奖励分为普通、稀有、史诗和传说等级。",
+    relicSubmit:"提交 1 个核心并抽取奖励", relicMissing:"你没有可提交的文物核心。", relicWon:"文物核心已提交！获得奖励等级：",
+    introRuleTitle:"重要规则：物品提交制", introRuleBody:"获得物品不等于完成任务！请打开星辉宝典，进入对应任务详情，点击「提交物品」。只有点击按钮后，系统才会扣除物品并记录提交进度。达到要求后，还需要手动领取任务奖励。",
+    questHave:"提交 {n} 个{item}。", questAll:"分别提交以下物品各 1 个：{items}。", questKill:"击败 {n} 个{item}。", questKillAny:"击败 {n} 个星辉生物。", questPlace:"放置 {n} 个{item}。", questEat:"食用 {n} 个{item}。", questWand:"使用{item}命中 {n} 次。",
+    incomplete:"尚未完成", completed:"已完成"
+  },
+  ja: {
+    intro:"✦ 00 · ガイド", map:"✦ クエストマップ", jei:"⌕ JEI アイテム・レシピ一覧", relic:"✧ 遺物コア交換",
+    introDesc:"コンテンツ、進行ルート、Codexの使い方", mapDesc:"7段階の進行とサイドクエスト", jeiDesc:"アイテム、レシピ、用途を検索", relicDesc:"遺物コアを1個提出して大量のランダム報酬を獲得",
+    progress:"全体の進行度", chapter:"チャプター記録", task:"クエスト説明", submitted:"提出済み", statusDone:"✓ 完了", statusActive:"◇ 進行中",
+    reward:"クエスト報酬", rewardClaimed:"報酬を受け取り済み。", rewardReady:"クエスト完了。報酬を受け取ってください。", submitRule:"インベントリに所持しているだけでは完了しません。Codexからアイテムを手動で提出してください。",
+    behaviorRule:"必要なゲーム内行動を達成した後、報酬を手動で受け取ってください。", submit:"⬇ アイテムを提出（所持品から消費）", claim:"✦ クエスト報酬を受け取る", back:"← クエスト一覧へ戻る",
+    submitNone:"提出できるアイテムがないか、すでに提出済みです。", submittedMsg:"提出済み", taskDone:"クエスト完了！報酬を受け取れます。", partial:"残りのアイテムは後から提出できます。",
+    relicTitle:"✦ 遺物コア交換", relicBody:"遺物コアは古代文明が残した貴重な証です。\n\n必要数：遺物コア 1個\n所持数：{count}\n\n提出するとコアを消費し、大量のランダム報酬を獲得します。",
+    relicSubmit:"コアを1個提出して報酬を抽選", relicMissing:"遺物コアを持っていません。", relicWon:"遺物コアを提出しました。報酬ランク：",
+    introRuleTitle:"重要ルール：アイテム提出制", introRuleBody:"アイテムを入手しただけではクエストは完了しません。Stellar Codexで該当クエストを開き、「アイテムを提出」を押してください。提出後、報酬を手動で受け取れます。",
+    questHave:"{item} を {n} 個提出する。", questAll:"次のアイテムを各1個提出する：{items}。", questKill:"{item} を {n} 体倒す。", questKillAny:"星輝の生物を {n} 体倒す。", questPlace:"{item} を {n} 個設置する。", questEat:"{item} を {n} 個食べる。", questWand:"{item} で {n} 回攻撃を命中させる。",
+    incomplete:"未完了", completed:"完了"
+  },
+  "zh-TW": {
+    intro:"✦ 00 · 導覽章節", map:"✦ 任務導圖", jei:"⌕ JEI 物品與配方索引", relic:"✧ 文物核心兌換",
+    introDesc:"模組內容、成長路線與任務書說明", mapDesc:"查看七級資源主線與支線", jeiDesc:"搜尋物品、查看配方與用途", relicDesc:"提交一個文物核心，領取大量隨機獎勵",
+    progress:"全域進度", chapter:"章節檔案", task:"任務說明", submitted:"已提交進度", statusDone:"✓ 已完成", statusActive:"◇ 進行中",
+    reward:"任務獎勵", rewardClaimed:"獎勵已領取。", rewardReady:"任務已完成，請領取獎勵。", submitRule:"請在任務書中主動提交物品；背包持有不會自動完成。",
+    behaviorRule:"完成對應遊戲行為後，還需要手動領取獎勵。", submit:"⬇ 提交物品（從背包扣除）", claim:"✦ 領取任務獎勵", back:"← 返回任務列表",
+    submitNone:"沒有可提交的任務物品，或該任務已經提交完畢。", submittedMsg:"已提交", taskDone:"任務完成！現在可以領取獎勵。", partial:"剩餘物品可以之後繼續提交。",
+    relicTitle:"✦ 文物核心兌換", relicBody:"文物核心是古代文明留下的高價值憑證。\n\n需要提交：1 個文物核心\n目前持有：{count}\n\n提交後會消耗核心，並隨機獲得大量資源。",
+    relicSubmit:"提交 1 個核心並抽取獎勵", relicMissing:"你沒有可提交的文物核心。", relicWon:"文物核心已提交！獲得獎勵等級：",
+    introRuleTitle:"重要規則：物品提交制", introRuleBody:"獲得物品不等於完成任務！請開啟星輝寶典，進入對應任務詳情，點擊「提交物品」。只有點擊按鈕後，系統才會扣除物品並記錄提交進度。達到要求後，還需要手動領取任務獎勵。",
+    questHave:"提交 {n} 個{item}。", questAll:"分別提交以下物品各 1 個：{items}。", questKill:"擊敗 {n} 個{item}。", questKillAny:"擊敗 {n} 個星輝生物。", questPlace:"放置 {n} 個{item}。", questEat:"食用 {n} 個{item}。", questWand:"使用{item}命中 {n} 次。",
+    incomplete:"尚未完成", completed:"已完成"
+  }
+};
+function codexText(p, key) {
+  const locale = playerLocale(p);
+  const lang = locale === "zh_TW" ? "zh-TW" : locale.split("_")[0];
+  const table = CODEX_TEXT[lang] || CODEX_TEXT.en;
+  return table[key] || CODEX_TEXT.en[key] || key;
+}
+function localizedItemName(p, id) {
+  const locale = playerLocale(p);
+  const lang = locale === "zh_TW" ? "zh-TW" : locale.split("_")[0];
+  const tierNames = {
+    en:["Dust","Shard","Lumen","Circuit","Prism","Orbit","Titan"],
+    zh:["尘埃","碎晶","流明","电路","棱镜","轨道","泰坦"],
+    "zh-TW":["塵埃","碎晶","流明","電路","稜鏡","軌道","泰坦"],
+    ja:["ダスト","シャード","ルーメン","サーキット","プリズム","オービット","タイタン"]
+  };
+  const suffixes = {
+    en:{grit:"Grit",gem:"Gem",block:"Block",bricks:"Bricks",glass:"Glass",lamp:"Lamp",ration:"Ration",sword:"Sword",pickaxe:"Pickaxe",axe:"Axe",shovel:"Shovel",hoe:"Hoe",helmet:"Helmet",chestplate:"Chestplate",leggings:"Leggings",boots:"Boots"},
+    zh:{grit:"碎粒",gem:"宝石",block:"方块",bricks:"砖块",glass:"玻璃",lamp:"灯",ration:"口粮",sword:"剑",pickaxe:"镐",axe:"斧",shovel:"铲",hoe:"锄",helmet:"头盔",chestplate:"胸甲",leggings:"护腿",boots:"靴"},
+    "zh-TW":{grit:"碎粒",gem:"寶石",block:"方塊",bricks:"磚塊",glass:"玻璃",lamp:"燈",ration:"口糧",sword:"劍",pickaxe:"鎬",axe:"斧",shovel:"鏟",hoe:"鋤",helmet:"頭盔",chestplate:"胸甲",leggings:"護腿",boots:"靴"},
+    ja:{grit:"グリット",gem:"ジェム",block:"ブロック",bricks:"レンガ",glass:"ガラス",lamp:"ランプ",ration:"食料",sword:"ソード",pickaxe:"ツルハシ",axe:"斧",shovel:"シャベル",hoe:"クワ",helmet:"ヘルメット",chestplate:"チェストプレート",leggings:"レギンス",boots:"ブーツ"}
+  };
+  const key = tierNames[lang] ? lang : "en";
+  const m = /^sc:(dust|shard|lumen|circuit|prism|orbit|titan)_(grit|gem|block|bricks|glass|lamp|ration|sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)$/.exec(id || "");
+  if (m) {
+    const index = ["dust","shard","lumen","circuit","prism","orbit","titan"].indexOf(m[1]);
+    return tierNames[key][index] + " " + (suffixes[key][m[2]] || m[2]);
+  }
+  const known = {
+    "sc:relic_low":{en:"Weathered Relic",zh:"低级文物","zh-TW":"低級文物",ja:"風化した遺物"},
+    "sc:relic_mid":{en:"Ancient Relic",zh:"中级文物","zh-TW":"中級文物",ja:"古代の遺物"},
+    "sc:relic_high":{en:"Stellar Relic",zh:"高级文物","zh-TW":"高級文物",ja:"星輝の遺物"},
+    "sc:relic_core":{en:"Relic Core",zh:"文物核心","zh-TW":"文物核心",ja:"遺物コア"}
+  };
+  if (known[id]) return known[id][key] || known[id].en;
+  return itemName(id);
+}
+function questDescription(p, q) {
+  const item = (id) => localizedItemName(p, id);
+  const lang = playerLocale(p).split("_")[0];
+  const templateKey = q[1] === "have" ? "questHave" : q[1] === "have_all" ? "questAll" :
+    q[1] === "kill" ? "questKill" : q[1] === "killany" ? "questKillAny" :
+    q[1] === "place" ? "questPlace" : q[1] === "eat" ? "questEat" : "questWand";
+  let target = q[1] === "have_all" ? q[2].split(",").map(item).join(lang === "zh" ? "、" : ", ") : item(q[2]);
+  return codexText(p, templateKey).replace("{n}", String(q[3])).replace("{item}", target).replace("{items}", target);
+}
 function openCodexQuest(p, q, chapter, page) {
   const mask = maskOf(p);
   const completed = mask[q[0]] === "1";
@@ -654,12 +762,12 @@ function openCodexQuest(p, q, chapter, page) {
   const form = new ActionFormData()
     .title("✦ QUEST FILE  #" + String(q[0] + 1).padStart(3, "0"))
     .body("§b" + (CHAPTER_LABELS[chapter] || chapter) +
-      "\n\n§f任务说明\n§7" + questDescription(p, q) +
-      "\n\n§f已提交进度\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
-      "\n\n§f状态  " + status +
-      "\n\n§6完成奖励\n§f+" + reward[1] + " " + itemName(reward[0]) + "  §8+ §f" + reward[2] + " XP" +
-      (completed ? (claimed ? "\n\n§a奖励已领取。" : "\n\n§e任务已完成，请点击领取奖励。") :
-        (needsSubmission ? "\n\n§e请在任务书中主动提交物品；背包持有不会自动完成。" : "\n\n§8完成对应游戏行为后，再手动领取奖励。")));
+      "\n\n§f" + codexText(p, "task") + "\n§7" + questDescription(p, q) +
+      "\n\n§f" + codexText(p, "submitted") + "\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
+      "\n\n§f" + codexText(p, "statusDone") + " / " + codexText(p, "statusActive") + "  " + status +
+      "\n\n§6" + codexText(p, "reward") + "\n§f+" + reward[1] + " " + localizedItemName(p, reward[0]) + "  §8+ §f" + reward[2] + " XP" +
+      (completed ? (claimed ? "\n\n§a" + codexText(p, "rewardClaimed") : "\n\n§e" + codexText(p, "rewardReady")) :
+        (needsSubmission ? "\n\n§e" + codexText(p, "submitRule") : "\n\n§8" + codexText(p, "behaviorRule"))));
   const canOpenItem = ids.length && q[1] !== "kill" && q[1] !== "killany" && q[1] !== "eat" && q[1] !== "place" && q[1] !== "wand";
   const recipeTargets = canOpenItem ? ids.filter((id) =>
     (RECIPE_BOOK[id] && RECIPE_BOOK[id].length) || jeiRecipeUses(id).length) : [];
@@ -671,10 +779,10 @@ function openCodexQuest(p, q, chapter, page) {
   const submitButtonIndex = recipeTargets.length + (canOpenItem && !recipeTargets.length ? 1 : 0);
   const claimButtonIndex = submitButtonIndex + (needsSubmission && !completed ? 1 : 0);
   if (needsSubmission && !completed) {
-    form.button("§a⬇ 提交物品（从背包扣除）");
+    form.button(codexText(p, "submit"));
   }
-  if (completed && !claimed) form.button("§6✦ 领取任务奖励");
-  form.button("§8← 返回任务列表");
+  if (completed && !claimed) form.button(codexText(p, "claim"));
+  form.button(codexText(p, "back"));
   showCodexForm(p, form, (selection) => {
     if (selection < recipeTargets.length) {
       openJeiItem(p, recipeTargets[selection], () => openCodexQuest(p, q, chapter, page));
@@ -687,9 +795,9 @@ function openCodexQuest(p, q, chapter, page) {
     if (needsSubmission && !completed && selection === submitButtonIndex) {
       const result = submitQuestItems(p, q);
       if (result.changed <= 0) {
-        p.sendMessage("§c没有可提交的任务物品，或该任务已经提交完毕。");
+        p.sendMessage("§c" + codexText(p, "submitNone"));
       } else {
-        p.sendMessage("§a已提交 " + result.changed + " 个物品。" + (result.complete ? " §e任务完成！现在可以领取奖励。" : " §7可以继续分批提交。"));
+        p.sendMessage("§a" + codexText(p, "submittedMsg") + " " + result.changed + " " + (playerLocale(p).startsWith("zh") ? "个物品。" : "items. ") + (result.complete ? " §e" + codexText(p, "taskDone") : " §7" + codexText(p, "partial")));
       }
       openCodexQuest(p, q, chapter, page);
       return;
@@ -883,6 +991,80 @@ system.runInterval(() => {
   }
 }, 40);
 
+
+// ── Procedural surface, underground, and sky ruins ─────────────────────────
+function setRuinBlock(dimension, x, y, z, typeId) {
+  try {
+    const block = dimension.getBlock({ x: Math.floor(x), y: Math.floor(y), z: Math.floor(z) });
+    if (block) block.setType(typeId);
+  } catch (e) {}
+}
+function buildRuin(player, kind, x, z, y) {
+  const dim = player.dimension;
+  const stone = kind === "sky" ? "minecraft:calcite" : "minecraft:stone_bricks";
+  const cracked = "minecraft:cracked_stone_bricks";
+  const moss = "minecraft:mossy_stone_bricks";
+  for (let dx = -4; dx <= 4; dx++) {
+    for (let dz = -4; dz <= 4; dz++) {
+      const edge = Math.abs(dx) === 4 || Math.abs(dz) === 4;
+      setRuinBlock(dim, x + dx, y, z + dz, edge && Math.random() < 0.35 ? moss : stone);
+      if (edge && Math.random() > 0.28) {
+        for (let dy = 1; dy <= (Math.random() > 0.55 ? 3 : 2); dy++) {
+          setRuinBlock(dim, x + dx, y + dy, z + dz, Math.random() > 0.72 ? cracked : stone);
+        }
+      }
+    }
+  }
+  for (const [dx,dz] of [[-3,-3],[-3,3],[3,-3],[3,3]]) {
+    for (let dy = 1; dy <= (kind === "sky" ? 5 : 4); dy++) setRuinBlock(dim,x+dx,y+dy,z+dz,dy===4?cracked:stone);
+  }
+  setRuinBlock(dim, x, y + 1, z, "minecraft:chest");
+  const loot = kind === "sky"
+    ? [["minecraft:diamond",4+Math.floor(Math.random()*9)],["sc:relic_high",1],["minecraft:emerald",12+Math.floor(Math.random()*25)]]
+    : kind === "underground"
+      ? [["sc:relic_mid",2+Math.floor(Math.random()*4)],["minecraft:gold_ingot",12+Math.floor(Math.random()*25)],["minecraft:diamond",2+Math.floor(Math.random()*5)]]
+      : [["sc:relic_low",4+Math.floor(Math.random()*8)],["minecraft:iron_ingot",16+Math.floor(Math.random()*33)],["minecraft:emerald",4+Math.floor(Math.random()*13)]];
+  for (const [id,amount] of loot) {
+    try { dim.spawnItem(new ItemStack(id,amount), {x:x+0.5,y:y+1.25,z:z+0.5}); } catch (e) {}
+  }
+  return kind;
+}
+function tryGenerateRuin(player) {
+  if (player.dimension.id !== "minecraft:overworld") return;
+  if (Math.random() > 0.10) return;
+  const angle = Math.random() * Math.PI * 2;
+  const distance = 48 + Math.floor(Math.random() * 65);
+  const x = Math.floor(player.location.x + Math.cos(angle) * distance);
+  const z = Math.floor(player.location.z + Math.sin(angle) * distance);
+  const kinds = ["surface","underground","sky"];
+  const kind = kinds[Math.floor(Math.random() * kinds.length)];
+  try {
+    if (kind === "surface") {
+      const top = player.dimension.getTopmostBlock({x,z});
+      if (!top || top.typeId === "minecraft:water" || top.typeId === "minecraft:lava") return;
+      buildRuin(player,kind,x,z,top.location.y+1);
+    } else if (kind === "underground") {
+      const y = Math.max(-48, Math.min(35, Math.floor(player.location.y)-22));
+      buildRuin(player,kind,x,z,y);
+    } else {
+      const y = Math.min(190, Math.max(112, Math.floor(player.location.y)+55));
+      buildRuin(player,kind,x,z,y);
+    }
+    const names = {surface:"地面遗迹",underground:"地下遗迹",sky:"天空遗迹"};
+    player.sendMessage("§d✧ 远处发现了一处" + names[kind] + "！坐标：§f" + x + ", " + z);
+  } catch (e) {}
+}
+system.runInterval(() => {
+  for (const player of world.getPlayers()) {
+    try {
+      const next = num(player,"sc:ruin_next");
+      if (system.currentTick < next) continue;
+      player.setDynamicProperty("sc:ruin_next", system.currentTick + 1200);
+      tryGenerateRuin(player);
+    } catch (e) {}
+  }
+}, 1200);
+
 // ── Archaeology and travelling archaeologists ──────────────────────────────
 const ARCHAEOLOGY_RELICS = {
   "sc:relic_low": { label: "低级文物", color: "§7", chance: 0.008 },
@@ -948,15 +1130,14 @@ const ARCHAEOLOGIST_TYPES = {
 function openRelicCoreExchange(player) {
   const count = countItemInInventory(player, "sc:relic_core");
   const form = new ActionFormData()
-    .title("✦ 文物核心兑奖")
-    .body("§d文物核心是古代文明留下的高价值凭证。\n\n§f需要提交：§61 个文物核心\n§f当前持有：§e" + count +
-      "\n\n§7提交后会消耗核心，并随机获得大量资源。奖励分为普通、稀有、史诗和传说等级。");
-  form.button(count > 0 ? "§6✦ 提交 1 个核心并抽取奖励" : "§8文物核心不足");
+    .title(codexText(player, "relicTitle"))
+    .body(codexText(player, "relicBody").replace("{count}", String(count)));
+  form.button(count > 0 ? "§6" + codexText(player, "relicSubmit") : "§8" + codexText(player, "relicMissing"));
   form.button("§8返回任务书");
   showCodexForm(player, form, (selection) => {
     if (selection !== 0) { openCodex(player); return; }
     if (!takeInventoryItem(player, "sc:relic_core", 1)) {
-      player.sendMessage("§c你没有可提交的文物核心。");
+      player.sendMessage("§c" + codexText(player, "relicMissing"));
       openRelicCoreExchange(player);
       return;
     }
@@ -976,7 +1157,7 @@ function openRelicCoreExchange(player) {
       rewards = [["minecraft:iron_ingot",64],["minecraft:gold_ingot",32],["minecraft:redstone",64],["minecraft:lapis_lazuli",64],["sc:relic_low",16]];
     }
     for (const [id, amount] of rewards) giveInventoryItem(player, id, amount);
-    player.sendMessage("§6文物核心已提交！§f获得 " + tier + " §f奖励包。");
+    player.sendMessage("§6" + codexText(player, "relicWon") + tier + " §f奖励包。");
     openRelicCoreExchange(player);
   });
 }
