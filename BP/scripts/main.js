@@ -937,12 +937,12 @@ system.runInterval(() => {
   const player = players[Math.floor(Math.random() * players.length)];
   const angle = Math.random() * Math.PI * 2;
   const distance = 18 + Math.floor(Math.random() * 11);
-  const location = {
-    x: Math.floor(player.location.x + Math.cos(angle) * distance),
-    y: Math.max(64, Math.floor(player.location.y)),
-    z: Math.floor(player.location.z + Math.sin(angle) * distance)
-  };
+  const x = Math.floor(player.location.x + Math.cos(angle) * distance);
+  const z = Math.floor(player.location.z + Math.sin(angle) * distance);
   try {
+    const surface = overworld.getTopmostBlock({ x, z });
+    if (!surface || surface.typeId === "minecraft:water" || surface.typeId === "minecraft:lava") return;
+    const location = { x: x + 0.5, y: surface.location.y + 1, z: z + 0.5 };
     const archaeologist = overworld.spawnEntity("sc:archaeologist", location);
     archaeologist.addTag(ARCHAEOLOGIST_TAG);
     archaeologist.nameTag = "§6流动考古师";
