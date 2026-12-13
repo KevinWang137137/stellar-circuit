@@ -5,7 +5,7 @@
     "description": "Fantasy runes fused with orbital tech. New mobs, gear, blocks, and a tracked quest chain. Enable the resource pack too. Minecraft 1.21.50+",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
-      1,
+      0,
       1,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "abadf9c7-fba8-4d2d-9da9-f74b43ecad6b",
       "version": [
-        1,
+        0,
         1,
         0
       ]
@@ -31,7 +31,7 @@
       "uuid": "c8ffcd60-c702-4745-9037-3340e4534921",
       "entry": "scripts/main.js",
       "version": [
-        1,
+        0,
         1,
         0
       ]
@@ -41,7 +41,7 @@
     {
       "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
       "version": [
-        1,
+        0,
         1,
         0
       ]
