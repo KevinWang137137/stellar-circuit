@@ -210,3 +210,4 @@ item.sc:relic_low.name=Weathered Relic
 item.sc:relic_mid.name=Ancient Relic
 item.sc:relic_high.name=Stellar Relic
 entity.sc:archaeologist.name=Travelling Archaeologist
+item.sc:relic_core.name=Relic Core
