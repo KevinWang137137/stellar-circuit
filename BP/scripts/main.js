@@ -129,34 +129,173 @@ function showCodexForm(p, form, handler) {
     try { p.onScreenDisplay.setActionBar("§cCodex unavailable. Close other forms and try again."); } catch (e) {}
   });
 }
+
+function itemName(id) {
+  return String(id || "").replace(/^(sc|minecraft):/, "").split("_").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+}
+const BLOCK_TEXTURE_ITEMS = new Set([
+  "ward_stone", "circuit_block", "lumen_lamp", "orbit_lamp", "orbit_glass",
+  "rune_altar", "signal_pylon", "capacitor_bank", "relay_coil", "null_lamp"
+]);
+const VANILLA_ITEM_ICONS = {
+  "minecraft:redstone": "textures/items/redstone_dust",
+  "minecraft:torch": "textures/blocks/torch_on",
+  "minecraft:brewing_stand": "textures/items/brewing_stand",
+  "minecraft:ink_sac": "textures/items/ink_sac",
+  "minecraft:glass_bottle": "textures/items/potion_bottle_empty",
+  "minecraft:map": "textures/items/map_filled",
+  "minecraft:beacon": "textures/blocks/beacon",
+  "minecraft:apple": "textures/items/apple",
+  "minecraft:bread": "textures/items/bread",
+  "minecraft:stick": "textures/items/stick",
+  "minecraft:gold_ingot": "textures/items/gold_ingot",
+  "minecraft:iron_ingot": "textures/items/iron_ingot",
+  "minecraft:iron_nugget": "textures/items/iron_nugget",
+  "minecraft:slime_ball": "textures/items/slimeball",
+  "minecraft:ice": "textures/blocks/ice",
+  "minecraft:blaze_powder": "textures/items/blaze_powder",
+  "minecraft:bone": "textures/items/bone",
+  "minecraft:quartz": "textures/items/quartz",
+  "minecraft:string": "textures/items/string"
+};
+function itemIcon(id) {
+  if (!id) return undefined;
+  if (VANILLA_ITEM_ICONS[id]) return VANILLA_ITEM_ICONS[id];
+  if (id.startsWith("sc:")) {
+    const name = id.slice(3);
+    return BLOCK_TEXTURE_ITEMS.has(name) ? "textures/blocks/" + name + ".png" : "textures/items/" + name + ".png";
+  }
+  return undefined;
+}
+function addItemButton(form, label, id) {
+  const icon = itemIcon(id);
+  if (icon) form.button(label, icon);
+  else form.button(label);
+}
+function progressBar(value, max, width) {
+  const filled = max > 0 ? Math.max(0, Math.min(width, Math.round(value / max * width))) : 0;
+  return "§b" + "■".repeat(filled) + "§8" + "□".repeat(width - filled) + "§r";
+}
+function questTargetIds(q) {
+  return q[2] ? q[2].split(",") : [];
+}
+function questItemIcon(q) {
+  const ids = questTargetIds(q);
+  return ids.length === 1 ? ids[0] : undefined;
+}
+
+/* Recipe data mirrors the add-on's BP/recipes files. Each ingredient button is
+   clickable and opens that ingredient's own recipe when one is available. */
+const RECIPE_BOOK = Object.create(null);
+function addRecipe(output, pattern, key, count) {
+  if (!RECIPE_BOOK[output]) RECIPE_BOOK[output] = [];
+  RECIPE_BOOK[output].push({ pattern, key, count: count || 1 });
+}
+const TIERS = ["dust", "shard", "lumen", "circuit", "prism", "orbit", "titan"];
+for (let tierIndex = 0; tierIndex < TIERS.length; tierIndex++) {
+  const tier = TIERS[tierIndex];
+  const grit = "sc:" + tier + "_grit";
+  const gem = "sc:" + tier + "_gem";
+  const prevGem = tierIndex > 0 ? "sc:" + TIERS[tierIndex - 1] + "_gem" : null;
+  addRecipe(gem, ["RR", "RR"], { R: grit }, 1);
+  addRecipe(grit, ["G"], { G: gem }, 4);
+  addRecipe("sc:" + tier + "_block", ["GGG", "GGG", "GGG"], { G: gem }, 1);
+  addRecipe(gem, ["B"], { B: "sc:" + tier + "_block" }, 9);
+  addRecipe("sc:" + tier + "_bricks", ["GG", "GG"], { G: gem }, 4);
+  addRecipe("sc:" + tier + "_glass", ["GGG", "G G", "GGG"], { G: grit }, 8);
+  addRecipe("sc:" + tier + "_lamp", [" G ", "GTG", " G "], { G: gem, T: "minecraft:torch" }, 1);
+  addRecipe("sc:" + tier + "_ration", ["G", "B"], { G: grit, B: "minecraft:bread" }, 1);
+  addRecipe("sc:" + tier + "_sword", ["G", "G", "S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_pickaxe", ["GGG", " S ", " S "], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_axe", ["GG", "GS", " S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_shovel", ["G", "S", "S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_hoe", ["GG", " S", " S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_helmet", ["GGG", "G G"], { G: gem }, 1);
+  addRecipe("sc:" + tier + "_chestplate", ["G G", "GGG", "GGG"], { G: gem }, 1);
+  addRecipe("sc:" + tier + "_leggings", ["GGG", "G G", "G G"], { G: gem }, 1);
+  addRecipe("sc:" + tier + "_boots", ["G G", "G G"], { G: gem }, 1);
+  if (prevGem) addRecipe(gem, ["PPP", "PGP", "PPP"], { P: prevGem, G: "minecraft:gold_ingot" }, 1);
+}
+addRecipe("sc:repair_gel", ["RRR", "RSR", "RRR"], { R: "sc:dust_grit", S: "minecraft:slime_ball" }, 2);
+addRecipe("sc:aether_apple", [" R ", "RAR", " R "], { R: "sc:shard_grit", A: "minecraft:apple" }, 1);
+addRecipe("sc:arc_wand", ["  G", " R ", "S  "], { G: "sc:circuit_gem", R: "sc:shard_grit", S: "minecraft:stick" }, 1);
+addRecipe("sc:frost_wand", ["  G", " R ", "S  "], { G: "sc:lumen_gem", R: "minecraft:ice", S: "minecraft:stick" }, 1);
+addRecipe("sc:solar_wand", ["  G", " R ", "S  "], { G: "sc:prism_gem", R: "minecraft:blaze_powder", S: "minecraft:stick" }, 1);
+addRecipe("sc:grave_wand", ["  G", " R ", "S  "], { G: "sc:orbit_gem", R: "minecraft:bone", S: "minecraft:stick" }, 1);
+addRecipe("sc:hover_boots", ["L L", "S S"], { L: "sc:lumen_gem", S: "sc:shard_gem" }, 1);
+addRecipe("sc:phase_sword", [" C ", " C ", " S "], { C: "sc:circuit_gem", S: "minecraft:stick" }, 1);
+addRecipe("sc:phase_pickaxe", ["CCC", " S ", " S "], { C: "sc:circuit_gem", S: "minecraft:stick" }, 1);
+addRecipe("sc:node_key", ["  C", " S ", "S  "], { C: "sc:circuit_gem", S: "sc:shard_gem" }, 1);
+addRecipe("sc:beacon_seed", ["G", "B"], { G: "sc:titan_gem", B: "minecraft:beacon" }, 1);
+addRecipe("sc:charged_cell", [" R ", "RCR", " R "], { R: "minecraft:redstone", C: "sc:circuit_grit" }, 1);
+addRecipe("sc:ion_battery", ["C", "G", "C"], { C: "sc:charged_cell", G: "minecraft:gold_ingot" }, 1);
+addRecipe("sc:comet_chip", ["G", "Q"], { G: "sc:prism_grit", Q: "minecraft:quartz" }, 1);
+addRecipe("sc:rune_ink", ["G", "B"], { G: "sc:shard_grit", B: "minecraft:ink_sac" }, 4);
+addRecipe("sc:echo_bell", ["I", "G"], { I: "minecraft:iron_nugget", G: "sc:lumen_grit" }, 1);
+addRecipe("sc:orbit_map", ["P", "M"], { P: "sc:orbit_gem", M: "minecraft:map" }, 1);
+addRecipe("sc:broken_relay", ["I", "R"], { I: "minecraft:iron_nugget", R: "minecraft:redstone" }, 1);
+addRecipe("sc:pulse_charm", ["G", "I"], { G: "sc:dust_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:ward_charm", ["G", "I"], { G: "sc:lumen_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:haste_charm", ["G", "I"], { G: "sc:circuit_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:glow_charm", ["G", "I"], { G: "sc:prism_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:leap_charm", ["G", "I"], { G: "sc:orbit_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:feast_charm", ["G", "I"], { G: "sc:titan_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:signal_pylon", ["L", "I", "I"], { L: "sc:lumen_lamp", I: "minecraft:iron_ingot" }, 1);
+addRecipe("sc:relay_coil", ["I", "R", "I"], { I: "minecraft:iron_ingot", R: "sc:circuit_gem" }, 1);
+addRecipe("sc:capacitor_bank", ["R", "C", "R"], { R: "minecraft:redstone", C: "sc:circuit_block" }, 1);
+addRecipe("sc:rune_altar", ["SSS", "WBW", "WWW"], { S: "sc:shard_gem", W: "sc:ward_stone", B: "minecraft:brewing_stand" }, 1);
+addRecipe("sc:null_lamp", ["G", "O", "G"], { G: "sc:orbit_glass", O: "sc:orbit_lamp" }, 2);
+addRecipe("sc:star_thread", ["S", "S"], { S: "minecraft:string" }, 2);
+addRecipe("sc:silk_spool", ["SSS", "S S", "SSS"], { S: "sc:star_thread" }, 1);
+addRecipe("sc:null_flask", ["G", "B"], { G: "sc:orbit_glass", B: "minecraft:glass_bottle" }, 1);
+
+function recipeGrid(pattern) {
+  const rows = [];
+  for (let y = 0; y < 3; y++) {
+    let row = "";
+    for (let x = 0; x < 3; x++) {
+      const symbol = pattern[y] && pattern[y][x] ? pattern[y][x] : " ";
+      row += symbol === " " ? "§8[ · ]§r" : "§b[ " + symbol + " ]§r";
+      if (x < 2) row += " ";
+    }
+    rows.push(row);
+  }
+  return rows.join("\n");
+}
 function openCodex(p) {
   const mask = maskOf(p);
   const done = completedCount(mask);
   const chapters = [...new Set(QUESTS.map((q) => q[5]))];
   const form = new ActionFormData()
     .title("✦ STELLAR CODEX")
-    .body("§7星辉回路 · 符文与轨道科技档案\n§f总进度 §b" + done + " / " + TOTAL + "§r\n§8选择一个章节查看任务。");
+    .body("§b✦ §f星辉回路 · STELLAR CIRCUIT\n§7符文档案 / 轨道科技 / 冒险记录\n\n§f全局进度  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16) + "\n\n§7选择一个档案章节。点击章节进入任务列表。");
   for (const chapter of chapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
-    form.button((CHAPTER_LABELS[chapter] || chapter) + "\n§7" + count + " / " + list.length + " 完成");
+    const iconId = questItemIcon(list[0]);
+    addItemButton(form, (count === list.length ? "§a✓ " : "§f") + (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + count + " / " + list.length + " 完成", iconId);
   }
   showCodexForm(p, form, (selection) => openCodexChapter(p, chapters[selection], 0));
 }
 function openCodexChapter(p, chapter, page) {
   const mask = maskOf(p);
   const list = QUESTS.filter((q) => q[5] === chapter);
-  const pageSize = 20;
+  const pageSize = 12;
   const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
   const start = page * pageSize;
   const slice = list.slice(start, start + pageSize);
   const done = list.filter((q) => mask[q[0]] === "1").length;
   const form = new ActionFormData()
-    .title(CHAPTER_LABELS[chapter] || chapter)
-    .body("§7章节进度 §b" + done + " / " + list.length + "§r  ·  第 " + (page + 1) + " / " + pageCount + " 页");
+    .title("✦ " + (CHAPTER_LABELS[chapter] || chapter))
+    .body("§7章节档案  §b" + done + " §8/ §f" + list.length + " 完成\n" + progressBar(done, list.length, 14) +
+      "\n§8任务条目带有物品图标。选择条目查看详情。\n§7第 " + (page + 1) + " / " + pageCount + " 页");
   for (const q of slice) {
     const completed = mask[q[0]] === "1";
-    form.button((completed ? "§a✓ " : "§7○ ") + "§f#" + (q[0] + 1) + " " + q[4]);
+    const current = Math.min(progressValue(p, inventoryCounts(p), q[1], q[2]), q[3]);
+    const target = questItemIcon(q);
+    const label = (completed ? "§a✓ " : "§f◇ ") + "§7#" + String(q[0] + 1).padStart(3, "0") +
+      " §f" + q[4] + "\n" + (completed ? "§a已完成" : "§e" + current + " / " + q[3]);
+    addItemButton(form, label, target);
   }
   if (page > 0) form.button("§e← 上一页");
   if (page + 1 < pageCount) form.button("§e下一页 →");
@@ -182,18 +321,92 @@ function openCodexQuest(p, q, chapter, page) {
   const value = progressValue(p, counts, q[1], q[2]);
   const progress = Math.min(value, q[3]);
   const reward = CHAPTER_REWARDS[chapter] || ["sc:dust_grit", 1, 1];
-  const status = completed ? "§a已完成" : "§e进行中";
+  const status = completed ? "§a✓ 已完成" : "§e◇ 进行中";
+  const ids = questTargetIds(q);
   const form = new ActionFormData()
-    .title("任务 #" + (q[0] + 1))
-    .body("§f" + q[4] + "\n\n§7章节：§b" + (CHAPTER_LABELS[chapter] || chapter) +
-      "\n§7进度：§f" + progress + " / " + q[3] +
-      "\n§7状态：" + status +
-      "\n\n§6完成奖励§r\n§f+" + reward[1] + " " + reward[0] + "§7 以及 §f" + reward[2] + " XP" +
-      (completed ? "\n\n§a奖励已自动发放。" : "\n\n§8达成条件后自动完成并发放奖励。"));
-  form.button("§8返回任务列表");
-  showCodexForm(p, form, () => openCodexChapter(p, chapter, page));
+    .title("✦ QUEST FILE  #" + String(q[0] + 1).padStart(3, "0"))
+    .body("§b" + (CHAPTER_LABELS[chapter] || chapter) +
+      "\n\n§f任务说明\n§7" + q[4] +
+      "\n\n§f完成进度\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
+      "\n\n§f状态  " + status +
+      "\n\n§6完成奖励\n§f+" + reward[1] + " " + itemName(reward[0]) + "  §8+ §f" + reward[2] + " XP" +
+      (completed ? "\n\n§a奖励已发放。" : "\n\n§8完成条件后自动结算。"));
+  let recipeTargets = [];
+  for (const id of ids) {
+    if (RECIPE_BOOK[id] && RECIPE_BOOK[id].length) recipeTargets.push(id);
+  }
+  if (recipeTargets.length) {
+    for (const id of recipeTargets) {
+      addItemButton(form, "§b查看配方  §f" + itemName(id), id);
+    }
+  } else if (ids.length && q[1] !== "kill" && q[1] !== "killany" && q[1] !== "eat" && q[1] !== "place" && q[1] !== "wand") {
+    addItemButton(form, "§7物品档案  §f" + itemName(ids[0]) + " §8(配方未收录)", ids[0]);
+  }
+  form.button("§8← 返回任务列表");
+  showCodexForm(p, form, (selection) => {
+    if (selection < recipeTargets.length) {
+      openCodexRecipe(p, recipeTargets[selection], 0, null, q, chapter, page);
+      return;
+    }
+    if (!recipeTargets.length && ids.length && selection === 0) {
+      openCodexItemInfo(p, ids[0], q, chapter, page);
+      return;
+    }
+    openCodexChapter(p, chapter, page);
+  });
 }
-
+function openCodexItemInfo(p, id, q, chapter, page) {
+  const form = new ActionFormData()
+    .title("✦ ITEM FILE")
+    .body("§b" + itemName(id) + "\n§7物品 ID：§f" + id + "\n\n§8此物品目前没有收录可展示的合成配方。");
+  form.button("§8← 返回任务详情");
+  showCodexForm(p, form, () => openCodexQuest(p, q, chapter, page));
+}
+function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page) {
+  const recipes = RECIPE_BOOK[output] || [];
+  if (!recipes.length) {
+    const form = new ActionFormData().title("✦ RECIPE ARCHIVE")
+      .body("§b" + itemName(output) + "\n§7当前档案没有收录该物品的配方。");
+    form.button("§8← 返回");
+    showCodexForm(p, form, () => {
+      if (parentOutput) openCodexRecipe(p, parentOutput, 0, null, q, chapter, page);
+      else if (q) openCodexQuest(p, q, chapter, page);
+      else openCodex(p);
+    });
+    return;
+  }
+  const recipe = recipes[recipeIndex] || recipes[0];
+  const form = new ActionFormData()
+    .title("✦ RECIPE / " + itemName(output).toUpperCase())
+    .body("§b合成档案  §8· §f" + itemName(output) +
+      "\n§7产出数量：§f" + recipe.count +
+      "\n\n§f工作台摆放图（字母对应下方材料）\n" + recipeGrid(recipe.pattern) +
+      "\n\n§8点击下方材料图标，可继续查看该材料的配方。");
+  const ingredients = Object.keys(recipe.key);
+  for (const symbol of ingredients) {
+    const id = recipe.key[symbol];
+    addItemButton(form, "§b" + symbol + " §8→ §f" + itemName(id), id);
+  }
+  if (recipes.length > 1) {
+    form.button("§e查看另一种配方  §7(" + (recipeIndex + 1) + "/" + recipes.length + ")");
+  }
+  form.button("§8← 返回");
+  showCodexForm(p, form, (selection) => {
+    if (selection < ingredients.length) {
+      const ingredientId = recipe.key[ingredients[selection]];
+      openCodexRecipe(p, ingredientId, 0, output, q, chapter, page);
+      return;
+    }
+    let nav = selection - ingredients.length;
+    if (recipes.length > 1) {
+      if (nav === 0) { openCodexRecipe(p, output, (recipeIndex + 1) % recipes.length, parentOutput, q, chapter, page); return; }
+      nav--;
+    }
+    if (parentOutput) openCodexRecipe(p, parentOutput, 0, null, q, chapter, page);
+    else if (q) openCodexQuest(p, q, chapter, page);
+    else openCodex(p);
+  });
+}
 world.afterEvents.playerSpawn.subscribe((ev) => {
   if (!ev.initialSpawn) return;
   const p = ev.player;
