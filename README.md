@@ -30,7 +30,7 @@ Four wands (arc, frost, solar, grave), six inventory charms, hover boots, and th
 
 ## Quest chain
 
-Sixteen steps. The codex prints the current one. Progress is collecting, crafting, placing, eating, landing a wand hit, and killing specific mobs. It does not replace vanilla advancement.
+More than 300 parallel quests across material tiers, hunting, machines, and devices. They complete when the count is met. They are not one locked chain. The Stellar Codex lists the next open ones and your total. This is still a counter book, not a story campaign.
 
 ## Still unfinished
 
