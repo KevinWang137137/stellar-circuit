@@ -1,0 +1,7 @@
+pack.name=星輝迴路
+pack.description=星輝迴路 0.7.0 預覽版。
+item.sc:relic_low.name=低級文物
+item.sc:relic_mid.name=中級文物
+item.sc:relic_high.name=高級文物
+item.sc:relic_core.name=文物核心
+entity.sc:archaeologist.name=旅行考古師
