@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:memory_lattice"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ARA",
+      "RIR",
+      "ARA"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "I": {
+        "item": "sc:rune_ink"
+      }
+    },
+    "result": {
+      "item": "sc:memory_lattice",
+      "count": 1
+    }
+  }
+}
