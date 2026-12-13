@@ -308,6 +308,9 @@ function jeiItemIds() {
       if (!id.startsWith("sc:") || !MOB_IDS.has(id.slice(3))) ids.add(id);
     }
   }
+  ids.add("sc:relic_low");
+  ids.add("sc:relic_mid");
+  ids.add("sc:relic_high");
   return [...ids].filter((id) => id && !MOB_IDS.has(id.replace(/^sc:/, "")))
     .sort((a, b) => itemName(a).localeCompare(itemName(b)));
 }
