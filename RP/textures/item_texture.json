@@ -349,6 +349,9 @@
     },
     "sc_relic_high": {
       "textures": "textures/items/titan_gem"
+    },
+    "sc_relic_core": {
+      "textures": "textures/items/titan_gem"
     }
   }
 }
