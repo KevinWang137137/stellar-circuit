@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:star_tile"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "Q Q",
+      " S ",
+      "Q Q"
+    ],
+    "key": {
+      "Q": {
+        "item": "minecraft:quartz"
+      },
+      "S": {
+        "item": "sc:star_thread"
+      }
+    },
+    "result": {
+      "item": "sc:star_tile",
+      "count": 4
+    }
+  }
+}
