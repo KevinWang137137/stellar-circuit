@@ -45,7 +45,7 @@ function submittedQuestProgress(p, q) {
   if (q[1] === "have_all") {
     return q[2].split(",").every((id) => num(p, "sc:sub:" + q[0] + ":" + id) > 0) ? 1 : 0;
   }
-  return questProgressValue(p, inventoryCounts(p), q);
+  return progressValue(p, inventoryCounts(p), q[1], q[2]);
 }
 function questProgressValue(p, counts, q) {
   if (q[1] === "have" || q[1] === "have_all") return submittedQuestProgress(p, q);
