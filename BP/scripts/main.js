@@ -800,23 +800,66 @@ const ARCHAEOLOGY_RELICS = {
   "sc:relic_high": { label: "高级文物", color: "§d", chance: 0.00025 }
 };
 const ARCHAEOLOGIST_TAG = "sc_archaeologist";
-const ARCHAEOLOGIST_TRADES = [
-  { tier: "sc:relic_low", cost: 1, output: "minecraft:raw_iron", amount: 8, label: "8 个粗铁" },
-  { tier: "sc:relic_low", cost: 1, output: "minecraft:raw_copper", amount: 12, label: "12 个粗铜" },
-  { tier: "sc:relic_low", cost: 1, output: "minecraft:raw_gold", amount: 4, label: "4 个粗金" },
-  { tier: "sc:relic_low", cost: 1, output: "minecraft:redstone", amount: 12, label: "12 个红石粉" },
-  { tier: "sc:relic_low", cost: 1, output: "minecraft:lapis_lazuli", amount: 8, label: "8 个青金石" },
-  { tier: "sc:relic_mid", cost: 1, output: "minecraft:raw_iron", amount: 24, label: "24 个粗铁" },
-  { tier: "sc:relic_mid", cost: 1, output: "minecraft:raw_gold", amount: 12, label: "12 个粗金" },
-  { tier: "sc:relic_mid", cost: 1, output: "minecraft:diamond", amount: 1, label: "1 颗钻石" },
-  { tier: "sc:relic_mid", cost: 1, output: "minecraft:emerald", amount: 3, label: "3 颗绿宝石" },
-  { tier: "sc:relic_mid", cost: 1, output: "minecraft:amethyst_shard", amount: 12, label: "12 个紫水晶碎片" },
-  { tier: "sc:relic_high", cost: 1, output: "minecraft:diamond", amount: 5, label: "5 颗钻石" },
-  { tier: "sc:relic_high", cost: 1, output: "minecraft:emerald", amount: 12, label: "12 颗绿宝石" },
-  { tier: "sc:relic_high", cost: 1, output: "minecraft:ancient_debris", amount: 1, label: "1 个远古残骸" },
-  { tier: "sc:relic_high", cost: 1, output: "minecraft:netherite_scrap", amount: 2, label: "2 个下界合金碎片" },
-  { tier: "sc:relic_high", cost: 1, output: "minecraft:gold_ingot", amount: 24, label: "24 个金锭" }
-];
+const ARCHAEOLOGIST_TYPES = {
+  ore: {
+    tag: "sc_archaeologist_ore",
+    name: "§6矿脉考古师",
+    description: "§7专门研究古代矿业与金属矿脉，只收集矿物类文物。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:raw_iron", amount:10, label:"10 个粗铁" },
+      { tier:"sc:relic_low", output:"minecraft:raw_copper", amount:16, label:"16 个粗铜" },
+      { tier:"sc:relic_mid", output:"minecraft:raw_gold", amount:16, label:"16 个粗金" },
+      { tier:"sc:relic_mid", output:"minecraft:diamond", amount:2, label:"2 颗钻石" },
+      { tier:"sc:relic_high", output:"minecraft:ancient_debris", amount:2, label:"2 个远古残骸" },
+      { tier:"sc:relic_high", output:"minecraft:netherite_scrap", amount:3, label:"3 个下界合金碎片" }
+    ]
+  },
+  crystal: {
+    tag: "sc_archaeologist_crystal",
+    name: "§b晶体考古师",
+    description: "§7研究古代晶体与能量矿物，偏爱闪亮的矿物收藏。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:lapis_lazuli", amount:12, label:"12 个青金石" },
+      { tier:"sc:relic_low", output:"minecraft:redstone", amount:16, label:"16 个红石粉" },
+      { tier:"sc:relic_mid", output:"minecraft:amethyst_shard", amount:20, label:"20 个紫水晶碎片" },
+      { tier:"sc:relic_mid", output:"minecraft:prismarine_crystals", amount:12, label:"12 个海晶砂粒" },
+      { tier:"sc:relic_high", output:"minecraft:diamond", amount:4, label:"4 颗钻石" },
+      { tier:"sc:relic_high", output:"minecraft:echo_shard", amount:2, label:"2 个回响碎片" }
+    ]
+  },
+  relic: {
+    tag: "sc_archaeologist_relic",
+    name: "§d遗物鉴定师",
+    description: "§7专门鉴定古代遗物，愿意用稀有收藏品交换文物。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:emerald", amount:4, label:"4 颗绿宝石" },
+      { tier:"sc:relic_low", output:"minecraft:gold_ingot", amount:6, label:"6 个金锭" },
+      { tier:"sc:relic_mid", output:"minecraft:enchanted_golden_apple", amount:1, label:"1 个附魔金苹果" },
+      { tier:"sc:relic_mid", output:"minecraft:heart_of_the_sea", amount:1, label:"1 个海洋之心" },
+      { tier:"sc:relic_high", output:"minecraft:totem_of_undying", amount:1, label:"1 个不死图腾" },
+      { tier:"sc:relic_high", output:"minecraft:nether_star", amount:1, label:"1 个下界之星" }
+    ]
+  },
+  deep: {
+    tag: "sc_archaeologist_deep",
+    name: "§5深层探勘师",
+    description: "§7常年探索地下深处，专门交换深层矿物与危险区域的战利品。",
+    trades: [
+      { tier:"sc:relic_low", output:"minecraft:raw_copper", amount:20, label:"20 个粗铜" },
+      { tier:"sc:relic_low", output:"minecraft:coal", amount:24, label:"24 个煤炭" },
+      { tier:"sc:relic_mid", output:"minecraft:raw_iron", amount:24, label:"24 个粗铁" },
+      { tier:"sc:relic_mid", output:"minecraft:glowstone_dust", amount:16, label:"16 个荧石粉" },
+      { tier:"sc:relic_high", output:"minecraft:ancient_debris", amount:1, label:"1 个远古残骸" },
+      { tier:"sc:relic_high", output:"minecraft:shulker_shell", amount:2, label:"2 个潜影壳" }
+    ]
+  }
+};
+function archaeologistType(entity) {
+  for (const key of Object.keys(ARCHAEOLOGIST_TYPES)) {
+    if (entity.hasTag(ARCHAEOLOGIST_TYPES[key].tag)) return ARCHAEOLOGIST_TYPES[key];
+  }
+  return ARCHAEOLOGIST_TYPES.ore;
+}
 function countItemInInventory(player, typeId) {
   const inventory = player.getComponent("minecraft:inventory");
   const container = inventory && inventory.container;
@@ -855,25 +898,26 @@ function giveInventoryItem(player, typeId, amount) {
 }
 function openArchaeologistTrades(player, trader) {
   if (!trader || !trader.isValid || !trader.hasTag(ARCHAEOLOGIST_TAG)) return;
+  const type = archaeologistType(trader);
   const relicCount = {};
   for (const id of Object.keys(ARCHAEOLOGY_RELICS)) relicCount[id] = countItemInInventory(player, id);
   const form = new ActionFormData()
-    .title("§6✦ 流动考古师")
-    .body("§7「旧时代的遗物总能换来有用的资源。」\n\n§f你的文物库存：\n" +
+    .title(type.name)
+    .body(type.description + "\n\n§f你的文物库存：\n" +
       "§7低级文物：§f" + relicCount["sc:relic_low"] +
       "\n§b中级文物：§f" + relicCount["sc:relic_mid"] +
       "\n§d高级文物：§f" + relicCount["sc:relic_high"] +
-      "\n\n§8选择一项交易。交易会消耗对应文物，并立即交付物品。");
-  for (const trade of ARCHAEOLOGIST_TRADES) {
+      "\n\n§8这位考古师只提供自己的专属交易。");
+  for (const trade of type.trades) {
     const relic = ARCHAEOLOGY_RELICS[trade.tier];
-    form.button(relic.color + relic.label + " ×" + trade.cost +
-      " §8→ §f" + trade.label + "\n§7持有：" + relicCount[trade.tier]);
+    form.button(relic.color + relic.label + " ×1 §8→ §f" + trade.label +
+      "\n§7持有：" + relicCount[trade.tier]);
   }
   form.button("§8离开");
   showCodexForm(player, form, (selection) => {
-    const trade = ARCHAEOLOGIST_TRADES[selection];
+    const trade = type.trades[selection];
     if (!trade) return;
-    if (!takeInventoryItem(player, trade.tier, trade.cost)) {
+    if (!takeInventoryItem(player, trade.tier, 1)) {
       player.sendMessage("§c文物数量不足，无法完成这笔交易。");
       openArchaeologistTrades(player, trader);
       return;
@@ -944,7 +988,11 @@ system.runInterval(() => {
     if (!surface || surface.typeId === "minecraft:water" || surface.typeId === "minecraft:lava") return;
     const location = { x: x + 0.5, y: surface.location.y + 1, z: z + 0.5 };
     const archaeologist = overworld.spawnEntity("sc:archaeologist", location);
+    const typeKeys = Object.keys(ARCHAEOLOGIST_TYPES);
+    const typeKey = typeKeys[Math.floor(Math.random() * typeKeys.length)];
+    const type = ARCHAEOLOGIST_TYPES[typeKey];
     archaeologist.addTag(ARCHAEOLOGIST_TAG);
-    archaeologist.nameTag = "§6流动考古师";
+    archaeologist.addTag(type.tag);
+    archaeologist.nameTag = type.name;
   } catch (e) {}
 }, 1200);
