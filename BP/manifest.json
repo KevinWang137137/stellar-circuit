@@ -2,29 +2,49 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Stellar Circuit 0.6.0 preview. Adds archaeological relic discoveries and four travelling archaeologist professions with unique barter catalogues.",
+    "description": "Stellar Circuit 0.7.0 preview. Adds manual quest item submissions, separate reward claiming, relic crafting and redemption, and procedural surface, underground, and sky ruins.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
-    "version": [0, 6, 0],
-    "min_engine_version": [1, 21, 50]
+    "version": [
+      0,
+      7,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      50
+    ]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "abadf9c7-fba8-4d2d-9da9-f74b43ecad6b",
-      "version": [0, 6, 0]
+      "version": [
+        0,
+        7,
+        0
+      ]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "c8ffcd60-c702-4745-9037-3340e4534921",
       "entry": "scripts/main.js",
-      "version": [0, 6, 0]
+      "version": [
+        0,
+        7,
+        0
+      ]
     }
   ],
   "dependencies": [
     {
       "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
-      "version": [0, 6, 0]
+      "version": [
+        0,
+        7,
+        0
+      ]
     },
     {
       "module_name": "@minecraft/server",

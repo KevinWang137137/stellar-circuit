@@ -1,6 +1,6 @@
 # Stellar Circuit
 
-Fantasy runes mixed with orbital scrap, for Minecraft Bedrock. This is a **0.5.0 preview**. Models are still reused from vanilla mobs, and textures are generated pixels. The goal of this build is volume: a long craft ladder, many mobs, and a 396-step quest system.
+Fantasy runes mixed with orbital scrap, for Minecraft Bedrock. This is a **0.7.0 preview**. Models are still reused from vanilla mobs, and textures are generated pixels. The goal of this build is volume: a long craft ladder, many mobs, and a 396-step quest system.
 
 ## Counts
 
@@ -40,3 +40,12 @@ Archaeology: mining stone and ore underground can uncover three grades of relics
 - No generated custom dimensions yet; the multi-dimension system is being developed separately and depends on the target Bedrock version.
 - Some flying mobs use simple float AI.
 - Balance is flat on purpose so the ladder is readable.
+
+
+## 0.7.0 systems
+
+- **Manual quest submissions:** having items in your inventory does not count. Open a quest in the Stellar Codex and press Submit Items. Submissions consume the submitted items; after the objective is complete, press Claim Quest Reward. Behavior-based objectives also require manual reward claiming.
+- **Relic crafting:** 4 Low Relics craft 1 Mid Relic; 4 Mid Relics craft 1 High Relic; 4 High Relics craft 1 Relic Core.
+- **Relic Core exchange:** submit one core through the Codex to consume it and receive a large random reward package.
+- **Random ruins:** surface, underground, and sky ruins can appear around players, with different reward profiles.
+- **Language:** the Codex includes localized core screens and submission instructions for English, Simplified Chinese, Traditional Chinese, and Japanese. Other locales fall back to English for these scripted screens.

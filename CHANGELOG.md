@@ -1,20 +1,20 @@
 # Changelog
 
-## 0.6.0 preview
+## 0.7.0 preview
 
 ### Added
-- Added three archaeological relic tiers: low, mid, and high.
-- Mining eligible stone and ore blocks can uncover relics, with ore and deeper mining affecting discovery odds.
-- Added a travelling Archaeologist NPC that can appear in the Overworld more frequently than the vanilla wandering trader.
-- Added four randomly selected Archaeologist professions: Ore, Crystal, Relic Appraiser, and Deep Prospector.
-- Each profession has its own barter catalogue; relics can be exchanged for distinct mineral, crystal, treasure, and rare-resource rewards.
-- Added relic items to the JEI-style item index.
+- Added manual quest item submission: inventory ownership alone never completes item-collection objectives.
+- Added separate manual reward claiming after a quest is completed.
+- Added 4-to-1 relic crafting: 4 Low Relics → 1 Mid Relic, 4 Mid Relics → 1 High Relic, and 4 High Relics → 1 Relic Core.
+- Added Relic Core redemption. Submitting one core consumes it and grants a large random reward package with Common, Rare, Epic, and Legendary reward tiers.
+- Added procedurally assembled ruins that can appear on the surface, underground, and in the sky.
+- Added a submission-rules page to the Codex introduction and localized key quest-book screens for English, Simplified Chinese, Traditional Chinese, and Japanese.
 
 ### Preserved
-- All 396 existing quests and their unique IDs.
-- Existing seven-tier material progression, recipes, and balance parameters.
-- Existing quest progress tracking and the 0.5.0 Introduction / Quest Map / JEI-style browser features.
+- All 396 quest entries and their existing IDs, targets, and quantities.
+- Existing seven-tier materials, recipes, and progression parameters.
+- Existing archaeology discovery odds and four Archaeologist professions.
 
 ### Notes
-- This is a pre-release. The archaeology system has passed static structure and quest-integrity checks but still requires in-game testing on the target Bedrock version.
-- The planned multi-dimension system is not included in 0.6.0; it will be developed separately after confirming the target Bedrock version.
+- This is a pre-release. Procedural ruin placement, chest presentation, inventory transactions, and quest UI require in-game testing on the target Bedrock version.
+- The add-on still targets Bedrock 1.21.50+ and keeps the existing Script API dependencies.

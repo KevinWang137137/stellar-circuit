@@ -1,0 +1,7 @@
+pack.name=ステラサーキット
+pack.description=ステラサーキット 0.7.0 プレビュー。
+item.sc:relic_low.name=風化した遺物
+item.sc:relic_mid.name=古代の遺物
+item.sc:relic_high.name=星輝の遺物
+item.sc:relic_core.name=遺物コア
+entity.sc:archaeologist.name=旅する考古学者
