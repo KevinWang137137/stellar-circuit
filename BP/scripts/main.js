@@ -435,23 +435,103 @@ function recipeGrid(pattern) {
   }
   return rows.join("\n");
 }
+const CODEX_CHAPTER_ORDER = [
+  "Dust tier", "Shard tier", "Lumen tier", "Circuit tier", "Prism tier", "Orbit tier", "Titan tier",
+  "Hunting", "Machines", "Devices"
+];
+const INTRO_PAGES = [
+  {
+    title: "欢迎来到星辉回路",
+    body: "§b✦ STELLAR CIRCUIT\n§f奇幻符文 × 轨道科技\n\n§7星辉回路为 Minecraft 基岩版增加一套围绕七级矿物成长的冒险与制作内容。\n\n§f主要内容\n§b• §f7 个矿物等级与资源成长线\n§b• §f18 种原创生物\n§b• §f55 种方块、112 种物品\n§b• §f符文装置、机械方块、武器与饰品\n§b• §f396 个个人任务目标\n\n§8本章节会介绍内容、制作路线，以及任务书和配方查询的用法。"
+  },
+  {
+    title: "资源成长路线",
+    body: "§f七级资源路线\n\n§bⅠ 尘埃 Dust\n§8   ↓\n§bⅡ 碎晶 Shard\n§8   ↓\n§bⅢ 流明 Lumen\n§8   ↓\n§bⅣ 电路 Circuit\n§8   ↓\n§bⅤ 棱镜 Prism\n§8   ↓\n§bⅥ 轨道 Orbit\n§8   ↓\n§bⅦ 泰坦 Titan\n\n§7开采对应矿石获得 Grit，再按配方加工成 Gem，并制作工具、盔甲、食物和建筑材料。高阶阶段继续沿升级配方推进。\n\n§e提示：矿石只会在新生成的区块中出现。"
+  },
+  {
+    title: "制作与探索内容",
+    body: "§f资源与装备\n§7每个矿物等级都有对应的矿石、碎粒、宝石、储存方块、砖块、灯、玻璃、食物，以及工具和盔甲。\n\n§f机械与符文\n§7可制作符文祭坛、继电线圈、电容组、信号塔、重力板、记忆晶格等装置与装饰方块。\n\n§f生物与战斗\n§7探索并对抗 Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone、Core Titan 等星辉生物。\n\n§f特殊装备\n§7四种法杖、六种护符、悬浮靴，以及其他功能性道具。"
+  },
+  {
+    title: "任务书怎么使用",
+    body: "§f1. 获取任务书\n§7首次进入世界时，系统会把 Stellar Codex 放入你的背包。手持并使用它即可打开任务书。\n\n§f2. 选择章节\n§7章节目录显示各章节的完成数量。打开「任务导图」可查看七级资源主线，以及狩猎、机械、装置支线。\n\n§f3. 查看任务\n§7点击任务条目可查看目标、当前进度、完成状态和奖励。任务进度按玩家分别保存。\n\n§f4. 领取奖励\n§7达到任务条件后会自动完成，并自动发放物品与经验，不需要手动提交。"
+  },
+  {
+    title: "JEI 配方查询",
+    body: "§f打开方式\n§7在任务书首页选择「JEI 物品与配方索引」，也可以在任务详情中点击目标物品的 JEI 查询入口。\n\n§f物品档案\n§7搜索物品名称或 ID，打开物品后可以查看它的合成来源，以及哪些配方会用到它。\n\n§f追踪材料\n§7点击配方条目查看 3×3 摆放图；再点击材料，可以继续查看材料本身的配方与用途。\n\n§8这是基于基岩版 Script API 的 JEI 风格查询界面，不是 Java 版 JEI 模组。"
+  }
+];
+function openCodexIntro(p, page) {
+  const current = Math.max(0, Math.min(page, INTRO_PAGES.length - 1));
+  const entry = INTRO_PAGES[current];
+  const form = new ActionFormData()
+    .title("✦ 00 · 导览章节")
+    .body("§7STELLAR CIRCUIT / INTRODUCTION\n§b第 " + (current + 1) + " / " + INTRO_PAGES.length + " 页\n\n" + entry.body);
+  if (current > 0) form.button("§e← 上一页");
+  if (current + 1 < INTRO_PAGES.length) form.button("§e下一页 →");
+  form.button("§b✦ 打开任务导图");
+  form.button("§b⌕ 打开 JEI 配方索引");
+  form.button("§8返回章节目录");
+  showCodexForm(p, form, (selection) => {
+    let nav = selection;
+    if (current > 0) {
+      if (nav === 0) { openCodexIntro(p, current - 1); return; }
+      nav--;
+    }
+    if (current + 1 < INTRO_PAGES.length) {
+      if (nav === 0) { openCodexIntro(p, current + 1); return; }
+      nav--;
+    }
+    if (nav === 0) { openCodexMap(p); return; }
+    if (nav === 1) { openJeiCatalog(p, 0, ""); return; }
+    openCodex(p);
+  });
+}
+function openCodexMap(p) {
+  const mask = maskOf(p);
+  const chapters = CODEX_CHAPTER_ORDER.filter((chapter) => QUESTS.some((q) => q[5] === chapter));
+  const form = new ActionFormData()
+    .title("✦ QUEST MAP / 任务导图")
+    .body("§7STELLAR CIRCUIT · PROGRESSION MAP\n\n§b资源主线\n§f尘埃 §8→ §f碎晶 §8→ §f流明 §8→ §f电路 §8→ §f棱镜 §8→ §f轨道 §8→ §f泰坦\n\n§b探索支线\n§f狩猎图鉴 §8· §f机械档案 §8· §f符文装置\n\n§7选择下方节点进入章节。完成度会实时显示；支线可与资源主线并行推进。");
+  for (const chapter of chapters) {
+    const list = QUESTS.filter((q) => q[5] === chapter);
+    const done = list.filter((q) => mask[q[0]] === "1").length;
+    const first = list[0];
+    const iconId = first ? questItemIcon(first) : undefined;
+    addItemButton(form,
+      (done === list.length ? "§a● " : "§b◇ ") +
+      (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + done + " / " + list.length +
+      "  " + progressBar(done, list.length, 8), iconId);
+  }
+  form.button("§8← 返回导览章节");
+  showCodexForm(p, form, (selection) => {
+    if (selection < chapters.length) { openCodexChapter(p, chapters[selection], 0); return; }
+    openCodexIntro(p, 0);
+  });
+}
+
 function openCodex(p) {
   const mask = maskOf(p);
   const done = completedCount(mask);
   const chapters = [...new Set(QUESTS.map((q) => q[5]))];
+  const orderedChapters = CODEX_CHAPTER_ORDER.filter((chapter) => chapters.includes(chapter));
   const form = new ActionFormData()
     .title("✦ STELLAR CODEX")
-    .body("§b✦ §f星辉回路 · STELLAR CIRCUIT\n§7符文档案 / 轨道科技 / 冒险记录\n\n§f全局进度  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16) + "\n\n§7可从 JEI 索引查询物品配方，也可进入任务章节。");
-  form.button("§b✦ JEI 物品与配方索引\n§7搜索物品、查看合成与用途");
-  for (const chapter of chapters) {
+    .body("§b✦ §f星辉回路 · STELLAR CIRCUIT\n§7符文档案 / 轨道科技 / 冒险记录\n\n§f全局进度  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16) + "\n\n§7先阅读导览章节，再通过任务导图进入主线或支线。");
+  form.button("§e✦ 00 · 导览章节\n§7模组内容、制作路线、任务书使用说明");
+  form.button("§b✦ 任务导图\n§7查看七级资源主线与三条支线");
+  form.button("§b⌕ JEI 物品与配方索引\n§7搜索物品、查看合成与用途");
+  for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
     const iconId = questItemIcon(list[0]);
     addItemButton(form, (count === list.length ? "§a✓ " : "§f") + (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + count + " / " + list.length + " 完成", iconId);
   }
   showCodexForm(p, form, (selection) => {
-    if (selection === 0) { openJeiCatalog(p, 0, ""); return; }
-    openCodexChapter(p, chapters[selection - 1], 0);
+    if (selection === 0) { openCodexIntro(p, 0); return; }
+    if (selection === 1) { openCodexMap(p); return; }
+    if (selection === 2) { openJeiCatalog(p, 0, ""); return; }
+    openCodexChapter(p, orderedChapters[selection - 3], 0);
   });
 }
 function openCodexChapter(p, chapter, page) {
