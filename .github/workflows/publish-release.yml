@@ -97,7 +97,7 @@ jobs:
 
             - Behavior Pack + Resource Pack bundled as one importable .mcaddon.
             - Includes the 396-step quest chain and the integrated JEI-style item index.
-            - Search registered item IDs and browse recipes, ingredient uses, and recursive recipe links from quest targets.
+            - Search indexed item names or namespaced IDs and browse recipes, ingredient uses, and recursive recipe links from quest targets.
             - Validates both manifests, pack dependency linkage, JavaScript syntax, quest count, and archive structure before publishing.
 
             This is a pre-release. In-game testing on the target Bedrock version is still required.
