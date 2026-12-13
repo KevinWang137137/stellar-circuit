@@ -1,6 +1,6 @@
 # Stellar Circuit
 
-Fantasy runes mixed with orbital scrap, for Minecraft Bedrock. This is a **0.3.2 pre-release**. Models are still reused from vanilla mobs, and textures are generated pixels. The goal of this build is volume: a long craft ladder, many mobs, and a 393-step quest system.
+Fantasy runes mixed with orbital scrap, for Minecraft Bedrock. This is a **0.5.0 preview**. Models are still reused from vanilla mobs, and textures are generated pixels. The goal of this build is volume: a long craft ladder, many mobs, and a 396-step quest system.
 
 ## Counts
 
@@ -30,7 +30,7 @@ Four wands (arc, frost, solar, grave), six inventory charms, hover boots, and th
 
 ## Quest chain
 
-393 quest milestones across material tiers, hunting, machines, and devices. Each player receives a Stellar Codex on first spawn. Use it to browse chapter progress, paginated objectives, and individual task details through a redesigned, icon-led Bedrock form UI. Click a craftable target item to open its recipe; ingredient icons in the recipe viewer can open their own recipes. Completing an objective automatically grants a tier-themed material reward and experience. Progress is stored per player.
+396 quest milestones across material tiers, hunting, machines, and devices. Each player receives a Stellar Codex on first spawn. Use it to browse chapter progress, paginated objectives, and individual task details through a redesigned, icon-led Bedrock form UI. Open the JEI-style item index to search materials and browse both recipes and uses. Clicking a craftable quest target opens its JEI item page directly; ingredient and usage entries are clickable for recursive recipe navigation. Completing an objective automatically grants a tier-themed material reward and experience. Progress is stored per player.
 
 ## Still unfinished
 
