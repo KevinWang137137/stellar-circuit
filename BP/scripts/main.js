@@ -348,7 +348,7 @@ function openCodexQuest(p, q, chapter, page) {
       openCodexRecipe(p, recipeTargets[selection], 0, null, q, chapter, page);
       return;
     }
-    if (!recipeTargets.length && ids.length && selection === 0) {
+    if (!recipeTargets.length && ids.length && q[1] !== "kill" && q[1] !== "killany" && q[1] !== "eat" && q[1] !== "place" && q[1] !== "wand" && selection === 0) {
       openCodexItemInfo(p, ids[0], q, chapter, page);
       return;
     }
