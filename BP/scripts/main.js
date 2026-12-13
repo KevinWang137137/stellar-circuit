@@ -263,6 +263,23 @@ addRecipe("sc:star_thread", ["S", "S"], { S: "minecraft:string" }, 2);
 addRecipe("sc:silk_spool", ["SSS", "S S", "SSS"], { S: "sc:star_thread" }, 1);
 addRecipe("sc:null_flask", ["G", "B"], { G: "sc:orbit_glass", B: "minecraft:glass_bottle" }, 1);
 
+// Practical crafting recipes for the previously undocumented machine blocks.
+addRecipe("sc:void_grate", ["I I","I I","I I"], {"I":"minecraft:iron_ingot"}, 4);
+addRecipe("sc:star_tile", ["Q Q"," S ","Q Q"], {"Q":"minecraft:quartz","S":"sc:star_thread"}, 4);
+addRecipe("sc:ion_vent", ["CIC","RCR","CIC"], {"C":"minecraft:copper_ingot","I":"minecraft:iron_ingot","R":"sc:charged_cell"}, 1);
+addRecipe("sc:phase_pane_block", ["GCG","GCG","GCG"], {"G":"minecraft:glass_pane","C":"sc:comet_chip"}, 4);
+addRecipe("sc:memory_lattice", ["ARA","RIR","ARA"], {"A":"minecraft:amethyst_shard","R":"minecraft:redstone","I":"sc:rune_ink"}, 1);
+addRecipe("sc:gravity_plate", ["III","IBI","III"], {"I":"minecraft:iron_ingot","B":"sc:ion_battery"}, 1);
+addRecipe("sc:echo_stone", ["SQS","QEQ","SQS"], {"S":"minecraft:stone","Q":"minecraft:quartz","E":"sc:echo_bell"}, 4);
+addRecipe("sc:pulse_brick", ["SCS","CSC","SCS"], {"S":"minecraft:stone_bricks","C":"sc:charged_cell"}, 4);
+addRecipe("sc:aurora_glass", ["GGG","GPG","GGG"], {"G":"minecraft:glass","P":"sc:prism_grit"}, 8);
+addRecipe("sc:scrap_plating", ["INI","ICI","INI"], {"I":"minecraft:iron_ingot","N":"minecraft:iron_nugget","C":"minecraft:copper_ingot"}, 4);
+addRecipe("sc:gilded_circuit", ["GRG","RCR","GRG"], {"G":"minecraft:gold_ingot","R":"minecraft:redstone","C":"sc:circuit_grit"}, 1);
+addRecipe("sc:helix_pillar", [" Q "," Q "," Q "], {"Q":"minecraft:quartz_block"}, 3);
+addRecipe("sc:comet_crate", ["III","ICI","III"], {"I":"minecraft:iron_ingot","C":"sc:comet_chip"}, 1);
+addRecipe("sc:filament_mesh", ["S S","SIS","S S"], {"S":"sc:star_thread","I":"minecraft:iron_nugget"}, 4);
+addRecipe("sc:ward_stone", ["SRS","RWR","SRS"], {"S":"minecraft:stone_bricks","R":"sc:rune_ink","W":"sc:ward_charm"}, 1);
+
 function recipeGrid(pattern) {
   const rows = [];
   for (let y = 0; y < 3; y++) {
