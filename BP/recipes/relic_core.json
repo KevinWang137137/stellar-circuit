@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:relic_core"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "HH",
+      "HH"
+    ],
+    "key": {
+      "H": {
+        "item": "sc:relic_high"
+      }
+    },
+    "result": {
+      "item": "sc:relic_core",
+      "count": 1
+    }
+  }
+}
