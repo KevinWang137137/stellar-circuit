@@ -1,48 +1,55 @@
-# 星辉回路 Stellar Circuit
+# Stellar Circuit
 
-奇幻符文 × 轨道科技的基岩版附加包。包含行为包与资源包。
+A Bedrock add-on that fuses fantasy runes with orbital tech. It includes a behavior pack and a resource pack.
 
-## 安装
-1. 把 `StellarCircuit.mcaddon` 拷到手机/电脑。
-2. 用 Minecraft 基岩版打开它（或放进 `games/com.mojang/behavior_packs` 与 `resource_packs`）。
-3. 创建世界或编辑世界：同时启用 **星辉回路 · 行为包** 和 **星辉回路 · 资源包**。
-4. 打开「实验性玩法」里的 **Beta API**（脚本任务、弧光杖、悬浮靴需要它）。
-5. 建议游戏版本 1.21.50 或更高。新建区块才会生成星辉矿。
+## Install
 
-## 内容
-### 生物
-- 回路精灵：会飞的小型敌对单位，掉落星辉碎片与星辉尘。夜间生成。
-- 铸炉哨兵：高血量近战守卫，掉落回路核心，小概率节点钥匙。
-- 流光蛾：会躲玩家的飞行生物，掉落流光丝。
+1. Download `StellarCircuit.mcaddon` from the GitHub release.
+2. Open it with Minecraft Bedrock (or drop the packs into `games/com.mojang/behavior_packs` and `resource_packs`).
+3. Create or edit a world and enable both **Stellar Circuit Behavior** and **Stellar Circuit Resources**.
+4. Turn on the **Beta APIs** experiment. The quest tracker, Arc Wand, and Hover Boots need it.
+5. Use Minecraft 1.21.50 or newer. Aether Ore only generates in newly created chunks.
 
-### 方块
-- 星辉矿：主世界地底，挖掘掉落碎片。
-- 星辉块、回路镀板、符文砖、流光灯（满亮度）。
+## Contents
 
-### 物品与装备
-- 星辉碎片 / 星辉尘 / 回路核心 / 流光丝 / 修复凝胶 / 节点钥匙
-- 弧光杖：近战，并对准前方右键施放魔法伤害与击退（有冷却）
-- 相位剑、相位镐（挖星辉矿更快，可附魔，可用凝胶或材料修复）
-- 悬浮靴：穿上获得缓降 + 速度
-- 星辉苹果：吃下获得夜视与短暂生命恢复
-- 星辉法典：使用后显示当前任务与击杀/建造计数
+### Mobs
 
-### 任务链（8 步，自动推进）
-1. 收集 8 个星辉碎片
-2. 合成回路核心
-3. 击杀 3 只回路精灵
-4. 合成弧光杖
-5. 击杀 1 只铸炉哨兵
-6. 合成相位镐
-7. 放置 12 块回路镀板
-8. 合成悬浮靴
+- Circuit Wisp: a small flying hostile. Drops Aether Shards and Aether Dust. Spawns at night.
+- Forge Sentinel: a high-health melee guard. Drops a Circuit Core and sometimes a Node Key.
+- Lumen Moth: a flying mob that flees from players. Drops Lumen Silk.
 
-进入世界会收到开场提示。创造模式物品栏可直接拿全部内容。
+### Blocks
 
-## 合成提要
-- 回路核心：碎片与星辉尘夹金锭（工作台 3×3，中心金锭）
-- 弧光杖：斜向 核心 / 尘 / 木棍
-- 相位镐：三核心 + 两木棍，像钻石镐
-- 悬浮靴：流光丝与碎片，像靴子配方
-- 星辉法典：书、纸、流光丝、碎片
-- 9 碎片 = 星辉块，星辉块可拆回 9 碎片
+- Aether Ore: underground in the Overworld. Drops shards when mined.
+- Aether Block, Circuit Plating, Rune Brick, and Lumen Lamp (full brightness).
+
+### Items and gear
+
+- Aether Shard, Aether Dust, Circuit Core, Lumen Silk, Repair Gel, Node Key
+- Arc Wand: a melee weapon. Use it to deal magic damage and knockback to the mob in front of you (short cooldown).
+- Phase Sword and Phase Pickaxe. The pickaxe mines Aether Ore faster. Both can be enchanted and repaired with gel or crafting materials.
+- Hover Boots: Slow Falling and Speed while worn.
+- Aether Apple: Night Vision and a short Regeneration.
+- Stellar Codex: use it to see the current quest and kill or build counters.
+
+### Quest chain (8 steps, advances automatically)
+
+1. Collect 8 Aether Shards.
+2. Craft a Circuit Core.
+3. Kill 3 Circuit Wisps.
+4. Craft an Arc Wand.
+5. Kill 1 Forge Sentinel.
+6. Craft a Phase Pickaxe.
+7. Place 12 Circuit Plating blocks.
+8. Craft Hover Boots.
+
+You get an intro message when you enter the world. Everything is also in the creative inventory.
+
+## Crafting
+
+- Circuit Core: shards and Aether Dust around a gold ingot.
+- Arc Wand: diagonal core, dust, and stick.
+- Phase Pickaxe: three cores and two sticks, like a diamond pickaxe.
+- Hover Boots: Lumen Silk and shards, like a boot recipe.
+- Stellar Codex: book, paper, Lumen Silk, and a shard.
+- 9 shards make an Aether Block. The block crafts back into 9 shards.

@@ -6,15 +6,15 @@ const KILLS_S = "sc:ks";
 const PLACED = "sc:pl";
 
 const LINES = [
-  "§b任务 1/8§r  收集 §b8§r 个星辉碎片。挖星辉矿，或击杀回路精灵。",
-  "§b任务 2/8§r  合成 §b回路核心§r（碎片 + 星辉尘 + 金锭）。",
-  "§b任务 3/8§r  击杀 §b3§r 只回路精灵。",
-  "§b任务 4/8§r  合成 §b弧光杖§r。右键对前方敌人施放弧光。",
-  "§b任务 5/8§r  击杀 §b1§r 只铸炉哨兵，夺取核心与节点钥匙。",
-  "§b任务 6/8§r  合成 §b相位镐§r。它对星辉矿更快。",
-  "§b任务 7/8§r  放置 §b12§r 块回路镀板，建一座小型节点。",
-  "§b任务 8/8§r  用流光丝与碎片合成 §b悬浮靴§r。穿上后缓降并加速。",
-  "§a星辉回路已接通。§r 法典会周期性提示今日便利：苹果给夜视，凝胶修装备，灯照路。"
+  "§bQuest 1/8§r  Collect §b8§r Aether Shards. Mine Aether Ore or kill Circuit Wisps.",
+  "§bQuest 2/8§r  Craft a §bCircuit Core§r (shards + Aether Dust + a gold ingot).",
+  "§bQuest 3/8§r  Kill §b3§r Circuit Wisps.",
+  "§bQuest 4/8§r  Craft an §bArc Wand§r. Use it to fire an arc at the mob in front of you.",
+  "§bQuest 5/8§r  Kill §b1§r Forge Sentinel and take its core and Node Key.",
+  "§bQuest 6/8§r  Craft a §bPhase Pickaxe§r. It mines Aether Ore faster.",
+  "§bQuest 7/8§r  Place §b12§r Circuit Plating blocks to build a small node.",
+  "§bQuest 8/8§r  Craft §bHover Boots§r from Lumen Silk and shards. Wear them for slow falling and speed.",
+  "§aThe stellar circuit is online.§r The codex reminds you: apples grant night vision, gel repairs gear, lamps light the way."
 ];
 
 function qOf(p) {
@@ -25,7 +25,7 @@ function setQ(p, n) {
   const cur = qOf(p);
   if (n > cur) {
     p.setDynamicProperty(QKEY, n);
-    p.sendMessage("§6[星辉回路]§r " + LINES[Math.min(n, LINES.length - 1)]);
+    p.sendMessage("§6[Stellar Circuit]§r " + LINES[Math.min(n, LINES.length - 1)]);
     p.playSound("random.levelup");
   }
 }
@@ -54,9 +54,9 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
   p.setDynamicProperty("sc:welcomed", true);
   p.setDynamicProperty(QKEY, 0);
   system.runTimeout(() => {
-    p.sendMessage("§6[星辉回路]§r 轨道残骸与符文在同一条回路上共鸣。");
+    p.sendMessage("§6[Stellar Circuit]§r Orbital wreckage and runes resonate on the same circuit.");
     p.sendMessage(LINES[0]);
-    p.sendMessage("§7手持星辉法典并使用，可随时查看当前任务。创造栏可领取法典，或用书+流光丝合成。");
+    p.sendMessage("§7Hold the Stellar Codex and use it to check your quest. Grab one from the creative inventory, or craft it with a book and Lumen Silk.");
   }, 40);
 });
 
@@ -67,11 +67,11 @@ world.afterEvents.itemUse.subscribe((ev) => {
   if (id === "sc:quest_codex") {
     const q = Math.min(qOf(p), LINES.length - 1);
     p.onScreenDisplay.setActionBar(LINES[q]);
-    p.sendMessage("§6[法典]§r " + LINES[q]);
+    p.sendMessage("§6[Codex]§r " + LINES[q]);
     const kw = p.getDynamicProperty(KILLS_W) || 0;
     const ks = p.getDynamicProperty(KILLS_S) || 0;
     const pl = p.getDynamicProperty(PLACED) || 0;
-    p.sendMessage(`§7进度碎片相关见背包 · 精灵击杀 ${kw}/3 · 哨兵 ${ks}/1 · 镀板 ${pl}/12`);
+    p.sendMessage(`§7Shards are in your inventory · Wisps ${kw}/3 · Sentinels ${ks}/1 · Plating ${pl}/12`);
   }
   if (id === "sc:arc_wand") {
     const dim = p.dimension;
@@ -91,9 +91,9 @@ world.afterEvents.itemUse.subscribe((ev) => {
     if (hit) {
       try { hit.applyDamage(6, { cause: EntityDamageCause.magic, damagingEntity: p }); } catch (e) {}
       try { hit.applyKnockback(view.x, view.z, 0.6, 0.25); } catch (e) {}
-      p.onScreenDisplay.setActionBar("§b弧光命中");
+      p.onScreenDisplay.setActionBar("§bArc hit");
     } else {
-      p.onScreenDisplay.setActionBar("§7弧光落空");
+      p.onScreenDisplay.setActionBar("§7Arc missed");
     }
   }
 });
@@ -103,7 +103,7 @@ world.afterEvents.itemCompleteUse.subscribe((ev) => {
   if (ev.itemStack?.typeId === "sc:aether_apple" && p?.typeId === "minecraft:player") {
     p.addEffect("night_vision", 20 * 45, { amplifier: 0, showParticles: false });
     p.addEffect("regeneration", 20 * 6, { amplifier: 0, showParticles: true });
-    p.sendMessage("§b星辉苹果§r：夜视 45 秒，生命恢复片刻。");
+    p.sendMessage("§bAether Apple§r: Night Vision for 45 seconds, plus a short Regeneration.");
   }
 });
 

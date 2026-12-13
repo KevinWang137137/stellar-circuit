@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "星辉回路 · 行为包",
-    "description": "奇幻与轨道科技交织。新生物、装备、方块，以及一条可追踪的星辉任务链。需要同时启用资源包。MC 1.21.50+",
+    "name": "Stellar Circuit Behavior",
+    "description": "Fantasy runes fused with orbital tech. New mobs, gear, blocks, and a tracked quest chain. Enable the resource pack too. Minecraft 1.21.50+",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       1,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "abadf9c7-fba8-4d2d-9da9-f74b43ecad6b",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     },
@@ -32,7 +32,7 @@
       "entry": "scripts/main.js",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     }
@@ -42,7 +42,7 @@
       "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     },
