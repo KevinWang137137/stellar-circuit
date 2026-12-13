@@ -49,7 +49,7 @@ function submittedQuestProgress(p, q) {
 }
 function questProgressValue(p, counts, q) {
   if (q[1] === "have" || q[1] === "have_all") return submittedQuestProgress(p, q);
-  return questProgressValue(p, counts, q);
+  return progressValue(p, counts, q[1], q[2]);
 }
 function claimedMaskOf(p) {
   let mask = p.getDynamicProperty("sc:claimed");
