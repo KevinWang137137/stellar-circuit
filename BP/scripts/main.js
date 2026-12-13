@@ -210,7 +210,8 @@ for (let tierIndex = 0; tierIndex < TIERS.length; tierIndex++) {
   const grit = "sc:" + tier + "_grit";
   const gem = "sc:" + tier + "_gem";
   const prevGem = tierIndex > 0 ? "sc:" + TIERS[tierIndex - 1] + "_gem" : null;
-  addRecipe(gem, ["RR", "RR"], { R: grit }, 1);
+  if (tier === "dust") addRecipe(gem, ["FF", "FF"], { F: "sc:dust_fragment" }, 1);
+  else addRecipe(gem, ["RR", "RR"], { R: grit }, 1);
   addRecipe(grit, ["G"], { G: gem }, 4);
   addRecipe("sc:" + tier + "_block", ["GGG", "GGG", "GGG"], { G: gem }, 1);
   addRecipe(gem, ["B"], { B: "sc:" + tier + "_block" }, 9);
