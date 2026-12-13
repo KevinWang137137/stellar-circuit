@@ -3,6 +3,8 @@
 ## 0.5.0 preview
 
 ### Added
+- Added a first-position Introduction chapter explaining the mod's content, seven-tier progression, crafting systems, and how to use the quest book.
+- Added an ATM-inspired clickable Quest Map showing the seven-tier resource progression and Hunting, Machines, and Devices side branches with live completion counts.
 - Integrated a Bedrock-native JEI-style item and recipe browser in the Stellar Codex.
 - Added item search by display name or namespaced ID.
 - Added recipe and usage lookup for indexed items.
