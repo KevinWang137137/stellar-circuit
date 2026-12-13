@@ -227,7 +227,11 @@ const VANILLA_ITEM_ICONS = {
   "minecraft:blaze_powder": "textures/items/blaze_powder",
   "minecraft:bone": "textures/items/bone",
   "minecraft:quartz": "textures/items/quartz",
-  "minecraft:string": "textures/items/string"
+  "minecraft:string": "textures/items/string",
+  "sc:relic_low": "textures/items/dust_gem",
+  "sc:relic_mid": "textures/items/prism_gem",
+  "sc:relic_high": "textures/items/titan_gem",
+  "sc:relic_core": "textures/items/titan_gem"
 };
 function itemIcon(id) {
   if (!id) return undefined;
@@ -1069,7 +1073,7 @@ function tryGenerateRuin(player) {
   if (player.dimension.id !== "minecraft:overworld") return;
   if (Math.random() > 0.10) return;
   const angle = Math.random() * Math.PI * 2;
-  const distance = 48 + Math.floor(Math.random() * 65);
+  const distance = 18 + Math.floor(Math.random() * 19);
   const x = Math.floor(player.location.x + Math.cos(angle) * distance);
   const z = Math.floor(player.location.z + Math.sin(angle) * distance);
   const kinds = ["surface","underground","sky"];
