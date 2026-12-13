@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:pulse_brick"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SCS",
+      "CSC",
+      "SCS"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stone_bricks"
+      },
+      "C": {
+        "item": "sc:charged_cell"
+      }
+    },
+    "result": {
+      "item": "sc:pulse_brick",
+      "count": 4
+    }
+  }
+}
