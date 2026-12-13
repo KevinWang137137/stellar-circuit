@@ -531,23 +531,32 @@ const INTRO_PAGES = [
   }
 ];
 function openCodexIntro(p, page) {
-  const current = Math.max(0, Math.min(page, INTRO_PAGES.length - 1));
-  const entry = INTRO_PAGES[current];
+  const pages = INTRO_PAGES.slice();
+  const lang = playerLocale(p);
+  if (lang.startsWith("zh")) {
+    pages[3] = { title: "任务书与提交规则", body: "§f1. 获取星辉宝典\n§7首次进入世界时，系统会发放 Stellar Codex。手持并使用它即可打开任务书。\n\n§f2. 选择章节与任务\n§7通过章节目录或任务导图查看目标、进度和奖励。\n\n§f3. 重要规则：物品提交制\n§e获得物品不等于完成任务！背包里有物品不会自动计入。必须进入对应任务详情，主动点击「提交物品」，系统才会扣除物品并记录进度。\n\n§f4. 手动领取奖励\n§7提交数量达到要求后，任务完成。还必须点击「领取任务奖励」，奖励才会发放。行为类任务也需要手动领取奖励。" };
+  } else if (lang.startsWith("ja")) {
+    pages[3] = { title: "Codexとアイテム提出ルール", body: "§f1. Stellar Codexを入手\n§7初回参加時にCodexが付与されます。手に持って使用してください。\n\n§f2. チャプターとクエストを選択\n§7目標、進行状況、報酬を確認できます。\n\n§f3. 重要：アイテム提出制\n§eアイテムを所持しているだけでは完了しません。該当クエストを開き、「アイテムを提出」を押してください。押した時だけ所持品から消費され、進行状況に反映されます。\n\n§f4. 報酬を手動で受け取る\n§7必要数を提出した後、「クエスト報酬を受け取る」を押してください。" };
+  } else {
+    pages[3] = { title: "Quest Book & Submission Rules", body: "§f1. Obtain the Stellar Codex\n§7The Codex is given when you first join. Hold and use it to open the quest book.\n\n§f2. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f3. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f4. Claim rewards manually\n§7After submitting the required amount, the quest becomes complete. Press Claim Quest Reward to receive the reward. Action-based quests also require manual reward claiming." };
+  }
+  const current = Math.max(0, Math.min(page, pages.length - 1));
+  const entry = pages[current];
   const form = new ActionFormData()
-    .title("✦ 00 · 导览章节")
-    .body("§7STELLAR CIRCUIT / INTRODUCTION\n§f" + entry.title + "  §8· §b第 " + (current + 1) + " / " + INTRO_PAGES.length + " 页\n\n" + entry.body);
-  if (current > 0) form.button("§e← 上一页");
-  if (current + 1 < INTRO_PAGES.length) form.button("§e下一页 →");
-  form.button("§b✦ 打开任务导图");
-  form.button("§b⌕ 打开 JEI 配方索引");
-  form.button("§8返回章节目录");
+    .title(lang.startsWith("ja") ? "✦ 00 · ガイド" : lang.startsWith("zh") ? "✦ 00 · 导览章节" : "✦ 00 · Introduction")
+    .body("§7STELLAR CIRCUIT / INTRODUCTION\n§f" + entry.title + "  §8· §b" + (current + 1) + " / " + pages.length + "\n\n" + entry.body);
+  if (current > 0) form.button(lang.startsWith("ja") ? "§e← 前へ" : lang.startsWith("zh") ? "§e← 上一页" : "§e← Previous");
+  if (current + 1 < pages.length) form.button(lang.startsWith("ja") ? "§e次へ →" : lang.startsWith("zh") ? "§e下一页 →" : "§eNext →");
+  form.button(lang.startsWith("ja") ? "§b✦ クエストマップ" : lang.startsWith("zh") ? "§b✦ 打开任务导图" : "§b✦ Open Quest Map");
+  form.button(lang.startsWith("ja") ? "§b⌕ JEIレシピ一覧" : lang.startsWith("zh") ? "§b⌕ 打开 JEI 配方索引" : "§b⌕ Open JEI Index");
+  form.button(lang.startsWith("ja") ? "§8チャプター一覧へ戻る" : lang.startsWith("zh") ? "§8返回章节目录" : "§8Back to chapters");
   showCodexForm(p, form, (selection) => {
     let nav = selection;
     if (current > 0) {
       if (nav === 0) { openCodexIntro(p, current - 1); return; }
       nav--;
     }
-    if (current + 1 < INTRO_PAGES.length) {
+    if (current + 1 < pages.length) {
       if (nav === 0) { openCodexIntro(p, current + 1); return; }
       nav--;
     }
@@ -1003,6 +1012,11 @@ function buildRuin(player, kind, x, z, y) {
   const dim = player.dimension;
   const stone = kind === "sky" ? "minecraft:calcite" : "minecraft:stone_bricks";
   const cracked = "minecraft:cracked_stone_bricks";
+  if (kind !== "surface") {
+    for (let dx=-3; dx<=3; dx++) for (let dz=-3; dz<=3; dz++) for (let dy=1; dy<=4; dy++) {
+      setRuinBlock(dim,x+dx,y+dy,z+dz,"minecraft:air");
+    }
+  }
   const moss = "minecraft:mossy_stone_bricks";
   for (let dx = -4; dx <= 4; dx++) {
     for (let dz = -4; dz <= 4; dz++) {
