@@ -1,0 +1,52 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:dust_pickaxe",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_dust_pickaxe",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:dust_pickaxe"
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 120
+      },
+      "minecraft:damage": 1,
+      "minecraft:enchantable": {
+        "slot": "pickaxe",
+        "value": 9
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "sc:dust_gem"
+            ],
+            "repair_amount": 40
+          }
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "speed": 4,
+            "block": {
+              "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible')"
+            }
+          },
+          {
+            "speed": 6,
+            "block": "sc:dust_ore"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:shard_grit_from_gem"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:shard_gem"
+      }
+    },
+    "result": {
+      "item": "sc:shard_grit",
+      "count": 4
+    }
+  }
+}

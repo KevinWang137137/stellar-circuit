@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:orbit_upgrade"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "PGP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "sc:prism_gem"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "result": {
+      "item": "sc:orbit_gem",
+      "count": 1
+    }
+  }
+}

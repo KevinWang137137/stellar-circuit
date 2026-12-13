@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/sentinel"
+        "default": "textures/entity/forge_sentinel"
       },
       "geometry": {
         "default": "geometry.iron_golem"

@@ -8,13 +8,13 @@
       "crafting_table"
     ],
     "pattern": [
-      " D ",
-      "DAD",
-      " D "
+      " R ",
+      "RAR",
+      " R "
     ],
     "key": {
-      "D": {
-        "item": "sc:aether_dust"
+      "R": {
+        "item": "sc:shard_grit"
       },
       "A": {
         "item": "minecraft:apple"

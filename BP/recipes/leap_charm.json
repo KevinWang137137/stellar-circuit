@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:leap_charm"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G",
+      "I"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:orbit_gem"
+      },
+      "I": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "result": {
+      "item": "sc:leap_charm",
+      "count": 1
+    }
+  }
+}

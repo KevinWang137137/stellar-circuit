@@ -12,11 +12,11 @@
     ],
     "key": {
       "B": {
-        "item": "sc:aether_block"
+        "item": "sc:shard_block"
       }
     },
     "result": {
-      "item": "sc:aether_shard",
+      "item": "sc:shard_gem",
       "count": 9
     }
   }

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:shard_glass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GGG",
+      "G G",
+      "GGG"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:shard_grit"
+      }
+    },
+    "result": {
+      "item": "sc:shard_glass",
+      "count": 8
+    }
+  }
+}

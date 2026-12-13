@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sc:node_guardian",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/node_guardian"
+      },
+      "geometry": {
+        "default": "geometry.iron_golem"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#3DE0FF",
+        "overlay_color": "#7A5CFF"
+      }
+    }
+  }
+}

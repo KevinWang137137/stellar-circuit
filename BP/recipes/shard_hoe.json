@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:shard_hoe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GG",
+      " S",
+      " S"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:shard_gem"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "sc:shard_hoe",
+      "count": 1
+    }
+  }
+}

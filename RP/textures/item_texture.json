@@ -2,32 +2,302 @@
   "resource_pack_name": "stellar_circuit",
   "texture_name": "atlas.items",
   "texture_data": {
-    "sc_aether_shard": {
-      "textures": "textures/items/aether_shard"
+    "sc_dust_gem": {
+      "textures": "textures/items/dust_gem"
     },
-    "sc_aether_dust": {
-      "textures": "textures/items/aether_dust"
+    "sc_dust_grit": {
+      "textures": "textures/items/dust_grit"
     },
-    "sc_circuit_core": {
-      "textures": "textures/items/circuit_core"
+    "sc_dust_ration": {
+      "textures": "textures/items/dust_ration"
     },
-    "sc_lumen_silk": {
-      "textures": "textures/items/lumen_silk"
+    "sc_dust_sword": {
+      "textures": "textures/items/dust_sword"
     },
-    "sc_node_key": {
-      "textures": "textures/items/node_key"
+    "sc_dust_pickaxe": {
+      "textures": "textures/items/dust_pickaxe"
     },
-    "sc_repair_gel": {
-      "textures": "textures/items/repair_gel"
+    "sc_dust_axe": {
+      "textures": "textures/items/dust_axe"
+    },
+    "sc_dust_shovel": {
+      "textures": "textures/items/dust_shovel"
+    },
+    "sc_dust_hoe": {
+      "textures": "textures/items/dust_hoe"
+    },
+    "sc_dust_helmet": {
+      "textures": "textures/items/dust_helmet"
+    },
+    "sc_dust_chestplate": {
+      "textures": "textures/items/dust_chestplate"
+    },
+    "sc_dust_leggings": {
+      "textures": "textures/items/dust_leggings"
+    },
+    "sc_dust_boots": {
+      "textures": "textures/items/dust_boots"
+    },
+    "sc_shard_gem": {
+      "textures": "textures/items/shard_gem"
+    },
+    "sc_shard_grit": {
+      "textures": "textures/items/shard_grit"
+    },
+    "sc_shard_ration": {
+      "textures": "textures/items/shard_ration"
+    },
+    "sc_shard_sword": {
+      "textures": "textures/items/shard_sword"
+    },
+    "sc_shard_pickaxe": {
+      "textures": "textures/items/shard_pickaxe"
+    },
+    "sc_shard_axe": {
+      "textures": "textures/items/shard_axe"
+    },
+    "sc_shard_shovel": {
+      "textures": "textures/items/shard_shovel"
+    },
+    "sc_shard_hoe": {
+      "textures": "textures/items/shard_hoe"
+    },
+    "sc_shard_helmet": {
+      "textures": "textures/items/shard_helmet"
+    },
+    "sc_shard_chestplate": {
+      "textures": "textures/items/shard_chestplate"
+    },
+    "sc_shard_leggings": {
+      "textures": "textures/items/shard_leggings"
+    },
+    "sc_shard_boots": {
+      "textures": "textures/items/shard_boots"
+    },
+    "sc_lumen_gem": {
+      "textures": "textures/items/lumen_gem"
+    },
+    "sc_lumen_grit": {
+      "textures": "textures/items/lumen_grit"
+    },
+    "sc_lumen_ration": {
+      "textures": "textures/items/lumen_ration"
+    },
+    "sc_lumen_sword": {
+      "textures": "textures/items/lumen_sword"
+    },
+    "sc_lumen_pickaxe": {
+      "textures": "textures/items/lumen_pickaxe"
+    },
+    "sc_lumen_axe": {
+      "textures": "textures/items/lumen_axe"
+    },
+    "sc_lumen_shovel": {
+      "textures": "textures/items/lumen_shovel"
+    },
+    "sc_lumen_hoe": {
+      "textures": "textures/items/lumen_hoe"
+    },
+    "sc_lumen_helmet": {
+      "textures": "textures/items/lumen_helmet"
+    },
+    "sc_lumen_chestplate": {
+      "textures": "textures/items/lumen_chestplate"
+    },
+    "sc_lumen_leggings": {
+      "textures": "textures/items/lumen_leggings"
+    },
+    "sc_lumen_boots": {
+      "textures": "textures/items/lumen_boots"
+    },
+    "sc_circuit_gem": {
+      "textures": "textures/items/circuit_gem"
+    },
+    "sc_circuit_grit": {
+      "textures": "textures/items/circuit_grit"
+    },
+    "sc_circuit_ration": {
+      "textures": "textures/items/circuit_ration"
+    },
+    "sc_circuit_sword": {
+      "textures": "textures/items/circuit_sword"
+    },
+    "sc_circuit_pickaxe": {
+      "textures": "textures/items/circuit_pickaxe"
+    },
+    "sc_circuit_axe": {
+      "textures": "textures/items/circuit_axe"
+    },
+    "sc_circuit_shovel": {
+      "textures": "textures/items/circuit_shovel"
+    },
+    "sc_circuit_hoe": {
+      "textures": "textures/items/circuit_hoe"
+    },
+    "sc_circuit_helmet": {
+      "textures": "textures/items/circuit_helmet"
+    },
+    "sc_circuit_chestplate": {
+      "textures": "textures/items/circuit_chestplate"
+    },
+    "sc_circuit_leggings": {
+      "textures": "textures/items/circuit_leggings"
+    },
+    "sc_circuit_boots": {
+      "textures": "textures/items/circuit_boots"
+    },
+    "sc_prism_gem": {
+      "textures": "textures/items/prism_gem"
+    },
+    "sc_prism_grit": {
+      "textures": "textures/items/prism_grit"
+    },
+    "sc_prism_ration": {
+      "textures": "textures/items/prism_ration"
+    },
+    "sc_prism_sword": {
+      "textures": "textures/items/prism_sword"
+    },
+    "sc_prism_pickaxe": {
+      "textures": "textures/items/prism_pickaxe"
+    },
+    "sc_prism_axe": {
+      "textures": "textures/items/prism_axe"
+    },
+    "sc_prism_shovel": {
+      "textures": "textures/items/prism_shovel"
+    },
+    "sc_prism_hoe": {
+      "textures": "textures/items/prism_hoe"
+    },
+    "sc_prism_helmet": {
+      "textures": "textures/items/prism_helmet"
+    },
+    "sc_prism_chestplate": {
+      "textures": "textures/items/prism_chestplate"
+    },
+    "sc_prism_leggings": {
+      "textures": "textures/items/prism_leggings"
+    },
+    "sc_prism_boots": {
+      "textures": "textures/items/prism_boots"
+    },
+    "sc_orbit_gem": {
+      "textures": "textures/items/orbit_gem"
+    },
+    "sc_orbit_grit": {
+      "textures": "textures/items/orbit_grit"
+    },
+    "sc_orbit_ration": {
+      "textures": "textures/items/orbit_ration"
+    },
+    "sc_orbit_sword": {
+      "textures": "textures/items/orbit_sword"
+    },
+    "sc_orbit_pickaxe": {
+      "textures": "textures/items/orbit_pickaxe"
+    },
+    "sc_orbit_axe": {
+      "textures": "textures/items/orbit_axe"
+    },
+    "sc_orbit_shovel": {
+      "textures": "textures/items/orbit_shovel"
+    },
+    "sc_orbit_hoe": {
+      "textures": "textures/items/orbit_hoe"
+    },
+    "sc_orbit_helmet": {
+      "textures": "textures/items/orbit_helmet"
+    },
+    "sc_orbit_chestplate": {
+      "textures": "textures/items/orbit_chestplate"
+    },
+    "sc_orbit_leggings": {
+      "textures": "textures/items/orbit_leggings"
+    },
+    "sc_orbit_boots": {
+      "textures": "textures/items/orbit_boots"
+    },
+    "sc_titan_gem": {
+      "textures": "textures/items/titan_gem"
+    },
+    "sc_titan_grit": {
+      "textures": "textures/items/titan_grit"
+    },
+    "sc_titan_ration": {
+      "textures": "textures/items/titan_ration"
+    },
+    "sc_titan_sword": {
+      "textures": "textures/items/titan_sword"
+    },
+    "sc_titan_pickaxe": {
+      "textures": "textures/items/titan_pickaxe"
+    },
+    "sc_titan_axe": {
+      "textures": "textures/items/titan_axe"
+    },
+    "sc_titan_shovel": {
+      "textures": "textures/items/titan_shovel"
+    },
+    "sc_titan_hoe": {
+      "textures": "textures/items/titan_hoe"
+    },
+    "sc_titan_helmet": {
+      "textures": "textures/items/titan_helmet"
+    },
+    "sc_titan_chestplate": {
+      "textures": "textures/items/titan_chestplate"
+    },
+    "sc_titan_leggings": {
+      "textures": "textures/items/titan_leggings"
+    },
+    "sc_titan_boots": {
+      "textures": "textures/items/titan_boots"
     },
     "sc_quest_codex": {
       "textures": "textures/items/quest_codex"
     },
+    "sc_repair_gel": {
+      "textures": "textures/items/repair_gel"
+    },
+    "sc_node_key": {
+      "textures": "textures/items/node_key"
+    },
     "sc_aether_apple": {
       "textures": "textures/items/aether_apple"
     },
+    "sc_hover_boots": {
+      "textures": "textures/items/hover_boots"
+    },
     "sc_arc_wand": {
       "textures": "textures/items/arc_wand"
+    },
+    "sc_frost_wand": {
+      "textures": "textures/items/frost_wand"
+    },
+    "sc_solar_wand": {
+      "textures": "textures/items/solar_wand"
+    },
+    "sc_grave_wand": {
+      "textures": "textures/items/grave_wand"
+    },
+    "sc_pulse_charm": {
+      "textures": "textures/items/pulse_charm"
+    },
+    "sc_ward_charm": {
+      "textures": "textures/items/ward_charm"
+    },
+    "sc_haste_charm": {
+      "textures": "textures/items/haste_charm"
+    },
+    "sc_glow_charm": {
+      "textures": "textures/items/glow_charm"
+    },
+    "sc_leap_charm": {
+      "textures": "textures/items/leap_charm"
+    },
+    "sc_feast_charm": {
+      "textures": "textures/items/feast_charm"
     },
     "sc_phase_sword": {
       "textures": "textures/items/phase_sword"
@@ -35,8 +305,38 @@
     "sc_phase_pickaxe": {
       "textures": "textures/items/phase_pickaxe"
     },
-    "sc_hover_boots": {
-      "textures": "textures/items/hover_boots"
+    "sc_beacon_seed": {
+      "textures": "textures/items/beacon_seed"
+    },
+    "sc_orbit_map": {
+      "textures": "textures/items/orbit_map"
+    },
+    "sc_broken_relay": {
+      "textures": "textures/items/broken_relay"
+    },
+    "sc_charged_cell": {
+      "textures": "textures/items/charged_cell"
+    },
+    "sc_rune_ink": {
+      "textures": "textures/items/rune_ink"
+    },
+    "sc_silk_spool": {
+      "textures": "textures/items/silk_spool"
+    },
+    "sc_ion_battery": {
+      "textures": "textures/items/ion_battery"
+    },
+    "sc_comet_chip": {
+      "textures": "textures/items/comet_chip"
+    },
+    "sc_star_thread": {
+      "textures": "textures/items/star_thread"
+    },
+    "sc_null_flask": {
+      "textures": "textures/items/null_flask"
+    },
+    "sc_echo_bell": {
+      "textures": "textures/items/echo_bell"
     }
   }
 }

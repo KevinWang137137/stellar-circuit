@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:dust_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B"
+    ],
+    "key": {
+      "B": {
+        "item": "sc:dust_block"
+      }
+    },
+    "result": {
+      "item": "sc:dust_gem",
+      "count": 9
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:titan_grit_from_gem"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:titan_gem"
+      }
+    },
+    "result": {
+      "item": "sc:titan_grit",
+      "count": 4
+    }
+  }
+}

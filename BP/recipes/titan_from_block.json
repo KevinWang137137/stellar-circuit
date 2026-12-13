@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:titan_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B"
+    ],
+    "key": {
+      "B": {
+        "item": "sc:titan_block"
+      }
+    },
+    "result": {
+      "item": "sc:titan_gem",
+      "count": 9
+    }
+  }
+}

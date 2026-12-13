@@ -24,16 +24,6 @@
         "slot": "armor_feet",
         "value": 18
       },
-      "minecraft:repairable": {
-        "repair_items": [
-          {
-            "items": [
-              "sc:lumen_silk"
-            ],
-            "repair_amount": 80
-          }
-        ]
-      },
       "minecraft:glint": true
     }
   }

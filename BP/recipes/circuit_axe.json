@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:circuit_axe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GG",
+      "GS",
+      " S"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:circuit_gem"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "sc:circuit_axe",
+      "count": 1
+    }
+  }
+}

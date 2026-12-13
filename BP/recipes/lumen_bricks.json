@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:lumen_bricks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GG",
+      "GG"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:lumen_gem"
+      }
+    },
+    "result": {
+      "item": "sc:lumen_bricks",
+      "count": 4
+    }
+  }
+}

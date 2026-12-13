@@ -13,8 +13,7 @@
       "minecraft:display_name": {
         "value": "item.sc:quest_codex"
       },
-      "minecraft:glint": true,
-      "minecraft:hand_equipped": false
+      "minecraft:glint": true
     }
   }
 }

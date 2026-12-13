@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:dust_leggings",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_dust_leggings",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:dust_leggings"
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 1
+      },
+      "minecraft:durability": {
+        "max_durability": 120
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_legs",
+        "value": 9
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "sc:dust_gem"
+            ],
+            "repair_amount": 30
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:orbit_map",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_orbit_map",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:orbit_map"
+      }
+    }
+  }
+}

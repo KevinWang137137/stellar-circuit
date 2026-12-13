@@ -8,16 +8,16 @@
       "crafting_table"
     ],
     "pattern": [
-      "  C",
-      " D ",
+      "  G",
+      " R ",
       "S  "
     ],
     "key": {
-      "C": {
-        "item": "sc:circuit_core"
+      "G": {
+        "item": "sc:circuit_gem"
       },
-      "D": {
-        "item": "sc:aether_dust"
+      "R": {
+        "item": "sc:shard_grit"
       },
       "S": {
         "item": "minecraft:stick"

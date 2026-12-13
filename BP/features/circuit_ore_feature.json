@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "sc:circuit_ore_feature"
+    },
+    "count": 8,
+    "places_block": "sc:circuit_ore",
+    "replace_rules": [
+      {
+        "places_block": "sc:circuit_ore",
+        "may_replace": [
+          "minecraft:stone",
+          "minecraft:deepslate"
+        ]
+      }
+    ]
+  }
+}

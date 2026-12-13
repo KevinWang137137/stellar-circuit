@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:circuit_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G G",
+      "GGG",
+      "GGG"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:circuit_gem"
+      }
+    },
+    "result": {
+      "item": "sc:circuit_chestplate",
+      "count": 1
+    }
+  }
+}

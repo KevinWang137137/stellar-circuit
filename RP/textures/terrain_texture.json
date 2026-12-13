@@ -2,20 +2,170 @@
   "resource_pack_name": "stellar_circuit",
   "texture_name": "atlas.terrain",
   "texture_data": {
-    "sc_aether_ore": {
-      "textures": "textures/blocks/aether_ore"
+    "sc_dust_ore": {
+      "textures": "textures/blocks/dust_ore"
     },
-    "sc_aether_block": {
-      "textures": "textures/blocks/aether_block"
+    "sc_dust_block": {
+      "textures": "textures/blocks/dust_block"
     },
-    "sc_circuit_plating": {
-      "textures": "textures/blocks/circuit_plating"
+    "sc_dust_bricks": {
+      "textures": "textures/blocks/dust_bricks"
+    },
+    "sc_dust_lamp": {
+      "textures": "textures/blocks/dust_lamp"
+    },
+    "sc_dust_glass": {
+      "textures": "textures/blocks/dust_glass"
+    },
+    "sc_shard_ore": {
+      "textures": "textures/blocks/shard_ore"
+    },
+    "sc_shard_block": {
+      "textures": "textures/blocks/shard_block"
+    },
+    "sc_shard_bricks": {
+      "textures": "textures/blocks/shard_bricks"
+    },
+    "sc_shard_lamp": {
+      "textures": "textures/blocks/shard_lamp"
+    },
+    "sc_shard_glass": {
+      "textures": "textures/blocks/shard_glass"
+    },
+    "sc_lumen_ore": {
+      "textures": "textures/blocks/lumen_ore"
+    },
+    "sc_lumen_block": {
+      "textures": "textures/blocks/lumen_block"
+    },
+    "sc_lumen_bricks": {
+      "textures": "textures/blocks/lumen_bricks"
     },
     "sc_lumen_lamp": {
       "textures": "textures/blocks/lumen_lamp"
     },
-    "sc_rune_brick": {
-      "textures": "textures/blocks/rune_brick"
+    "sc_lumen_glass": {
+      "textures": "textures/blocks/lumen_glass"
+    },
+    "sc_circuit_ore": {
+      "textures": "textures/blocks/circuit_ore"
+    },
+    "sc_circuit_block": {
+      "textures": "textures/blocks/circuit_block"
+    },
+    "sc_circuit_bricks": {
+      "textures": "textures/blocks/circuit_bricks"
+    },
+    "sc_circuit_lamp": {
+      "textures": "textures/blocks/circuit_lamp"
+    },
+    "sc_circuit_glass": {
+      "textures": "textures/blocks/circuit_glass"
+    },
+    "sc_prism_ore": {
+      "textures": "textures/blocks/prism_ore"
+    },
+    "sc_prism_block": {
+      "textures": "textures/blocks/prism_block"
+    },
+    "sc_prism_bricks": {
+      "textures": "textures/blocks/prism_bricks"
+    },
+    "sc_prism_lamp": {
+      "textures": "textures/blocks/prism_lamp"
+    },
+    "sc_prism_glass": {
+      "textures": "textures/blocks/prism_glass"
+    },
+    "sc_orbit_ore": {
+      "textures": "textures/blocks/orbit_ore"
+    },
+    "sc_orbit_block": {
+      "textures": "textures/blocks/orbit_block"
+    },
+    "sc_orbit_bricks": {
+      "textures": "textures/blocks/orbit_bricks"
+    },
+    "sc_orbit_lamp": {
+      "textures": "textures/blocks/orbit_lamp"
+    },
+    "sc_orbit_glass": {
+      "textures": "textures/blocks/orbit_glass"
+    },
+    "sc_titan_ore": {
+      "textures": "textures/blocks/titan_ore"
+    },
+    "sc_titan_block": {
+      "textures": "textures/blocks/titan_block"
+    },
+    "sc_titan_bricks": {
+      "textures": "textures/blocks/titan_bricks"
+    },
+    "sc_titan_lamp": {
+      "textures": "textures/blocks/titan_lamp"
+    },
+    "sc_titan_glass": {
+      "textures": "textures/blocks/titan_glass"
+    },
+    "sc_relay_coil": {
+      "textures": "textures/blocks/relay_coil"
+    },
+    "sc_capacitor_bank": {
+      "textures": "textures/blocks/capacitor_bank"
+    },
+    "sc_rune_altar": {
+      "textures": "textures/blocks/rune_altar"
+    },
+    "sc_signal_pylon": {
+      "textures": "textures/blocks/signal_pylon"
+    },
+    "sc_void_grate": {
+      "textures": "textures/blocks/void_grate"
+    },
+    "sc_star_tile": {
+      "textures": "textures/blocks/star_tile"
+    },
+    "sc_ion_vent": {
+      "textures": "textures/blocks/ion_vent"
+    },
+    "sc_phase_pane_block": {
+      "textures": "textures/blocks/phase_pane_block"
+    },
+    "sc_memory_lattice": {
+      "textures": "textures/blocks/memory_lattice"
+    },
+    "sc_gravity_plate": {
+      "textures": "textures/blocks/gravity_plate"
+    },
+    "sc_echo_stone": {
+      "textures": "textures/blocks/echo_stone"
+    },
+    "sc_pulse_brick": {
+      "textures": "textures/blocks/pulse_brick"
+    },
+    "sc_aurora_glass": {
+      "textures": "textures/blocks/aurora_glass"
+    },
+    "sc_scrap_plating": {
+      "textures": "textures/blocks/scrap_plating"
+    },
+    "sc_gilded_circuit": {
+      "textures": "textures/blocks/gilded_circuit"
+    },
+    "sc_null_lamp": {
+      "textures": "textures/blocks/null_lamp"
+    },
+    "sc_helix_pillar": {
+      "textures": "textures/blocks/helix_pillar"
+    },
+    "sc_comet_crate": {
+      "textures": "textures/blocks/comet_crate"
+    },
+    "sc_filament_mesh": {
+      "textures": "textures/blocks/filament_mesh"
+    },
+    "sc_ward_stone": {
+      "textures": "textures/blocks/ward_stone"
     }
   }
 }

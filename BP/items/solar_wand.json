@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:solar_wand",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_solar_wand",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:solar_wand"
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 360
+      },
+      "minecraft:damage": 6,
+      "minecraft:cooldown": {
+        "category": "sc_wand",
+        "duration": 0.8
+      }
+    }
+  }
+}

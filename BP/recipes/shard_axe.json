@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:shard_axe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GG",
+      "GS",
+      " S"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:shard_gem"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "sc:shard_axe",
+      "count": 1
+    }
+  }
+}

@@ -9,20 +9,20 @@
     ],
     "pattern": [
       " G ",
-      "GLG",
+      "GTG",
       " G "
     ],
     "key": {
       "G": {
-        "item": "minecraft:glowstone_dust"
+        "item": "sc:lumen_gem"
       },
-      "L": {
-        "item": "sc:lumen_silk"
+      "T": {
+        "item": "minecraft:torch"
       }
     },
     "result": {
       "item": "sc:lumen_lamp",
-      "count": 2
+      "count": 1
     }
   }
 }

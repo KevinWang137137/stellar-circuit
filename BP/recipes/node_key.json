@@ -14,10 +14,10 @@
     ],
     "key": {
       "C": {
-        "item": "sc:circuit_core"
+        "item": "sc:circuit_gem"
       },
       "S": {
-        "item": "sc:aether_shard"
+        "item": "sc:shard_gem"
       }
     },
     "result": {

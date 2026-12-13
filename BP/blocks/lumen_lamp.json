@@ -9,12 +9,12 @@
     },
     "components": {
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 0.6
+        "seconds_to_destroy": 0.5
       },
       "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 4
+        "explosion_resistance": 3
       },
-      "minecraft:map_color": "#66CCFF",
+      "minecraft:map_color": "#77CCFF",
       "minecraft:material_instances": {
         "*": {
           "texture": "sc_lumen_lamp",
@@ -22,8 +22,7 @@
           "face_dimming": true
         }
       },
-      "minecraft:friction": 0.6,
-      "minecraft:light_emission": 15
+      "minecraft:light_emission": 7
     }
   }
 }

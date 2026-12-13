@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/wisp"
+        "default": "textures/entity/circuit_wisp"
       },
       "geometry": {
         "default": "geometry.allay"

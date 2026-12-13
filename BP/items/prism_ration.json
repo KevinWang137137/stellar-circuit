@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:prism_ration",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_prism_ration",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.sc:prism_ration"
+      },
+      "minecraft:food": {
+        "nutrition": 7,
+        "saturation_modifier": 0.4,
+        "can_always_eat": true
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.4,
+        "movement_modifier": 0.4
+      }
+    }
+  }
+}

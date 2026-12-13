@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:circuit_sword",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_circuit_sword",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:circuit_sword"
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 480
+      },
+      "minecraft:damage": 7,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 12
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "sc:circuit_gem"
+            ],
+            "repair_amount": 160
+          }
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": false,
+        "destroy_speeds": [
+          {
+            "speed": 2,
+            "block": {
+              "tags": "q.any_tag('minecraft:is_sword_item_destructible')"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

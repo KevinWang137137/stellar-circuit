@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "sc:dust_ore_feature"
+    },
+    "count": 5,
+    "places_block": "sc:dust_ore",
+    "replace_rules": [
+      {
+        "places_block": "sc:dust_ore",
+        "may_replace": [
+          "minecraft:stone",
+          "minecraft:deepslate"
+        ]
+      }
+    ]
+  }
+}

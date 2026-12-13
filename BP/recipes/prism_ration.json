@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:prism_ration"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "R",
+      "A"
+    ],
+    "key": {
+      "R": {
+        "item": "sc:prism_grit"
+      },
+      "A": {
+        "item": "minecraft:bread"
+      }
+    },
+    "result": {
+      "item": "sc:prism_ration",
+      "count": 1
+    }
+  }
+}

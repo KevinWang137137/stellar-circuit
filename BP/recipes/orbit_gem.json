@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:orbit_gem"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "RR",
+      "RR"
+    ],
+    "key": {
+      "R": {
+        "item": "sc:orbit_grit"
+      }
+    },
+    "result": {
+      "item": "sc:orbit_gem",
+      "count": 1
+    }
+  }
+}

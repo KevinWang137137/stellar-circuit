@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:titan_helmet",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_titan_helmet",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:titan_helmet"
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 7
+      },
+      "minecraft:durability": {
+        "max_durability": 840
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_head",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "sc:titan_gem"
+            ],
+            "repair_amount": 210
+          }
+        ]
+      }
+    }
+  }
+}

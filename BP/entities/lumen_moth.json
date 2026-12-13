@@ -10,8 +10,8 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "sc_moth",
-          "mob"
+          "mob",
+          "sc_lumen_moth"
         ]
       },
       "minecraft:health": {
@@ -31,18 +31,16 @@
         "is_pushable_by_piston": true
       },
       "minecraft:knockback_resistance": {
-        "value": 0.2
+        "value": 0.15
       },
-      "minecraft:nameable": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/lumen_moth.json"
       },
       "minecraft:experience_reward": {
-        "on_death": "query.last_hit_by_player ? 3 : 0"
+        "on_death": "query.last_hit_by_player ? 2 : 0"
       },
       "minecraft:breathable": {
         "breathes_air": true,
-        "breathes_water": false,
         "suffocate_time": 0
       },
       "minecraft:despawn": {
@@ -55,20 +53,6 @@
       "minecraft:behavior.random_look_around": {
         "priority": 8
       },
-      "minecraft:behavior.avoid_mob_type": {
-        "priority": 2,
-        "entity_types": [
-          {
-            "filters": {
-              "test": "is_family",
-              "subject": "other",
-              "value": "player"
-            },
-            "max_dist": 8,
-            "sprint_speed_multiplier": 1.4
-          }
-        ]
-      },
       "minecraft:can_fly": {},
       "minecraft:navigation.float": {
         "can_path_over_water": true
@@ -79,6 +63,20 @@
         "xz_dist": 8,
         "y_dist": 4,
         "y_offset": 1
+      },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 2,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 8,
+            "sprint_speed_multiplier": 1.3
+          }
+        ]
       }
     }
   }

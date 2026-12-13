@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/moth"
+        "default": "textures/entity/lumen_moth"
       },
       "geometry": {
         "default": "geometry.phantom"

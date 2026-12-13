@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:silk_spool"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SSS",
+      "S S",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "sc:star_thread"
+      }
+    },
+    "result": {
+      "item": "sc:silk_spool",
+      "count": 1
+    }
+  }
+}

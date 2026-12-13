@@ -8,22 +8,15 @@
       "crafting_table"
     ],
     "pattern": [
-      "BLB",
-      "BPB",
-      "BSB"
+      "B",
+      "S"
     ],
     "key": {
       "B": {
         "item": "minecraft:book"
       },
-      "L": {
-        "item": "sc:lumen_silk"
-      },
-      "P": {
-        "item": "minecraft:paper"
-      },
       "S": {
-        "item": "sc:aether_shard"
+        "item": "sc:shard_gem"
       }
     },
     "result": {

@@ -8,19 +8,16 @@
       "crafting_table"
     ],
     "pattern": [
-      "DSD",
-      "SBS",
-      "DSD"
+      "RRR",
+      "RSR",
+      "RRR"
     ],
     "key": {
-      "D": {
-        "item": "sc:aether_dust"
+      "R": {
+        "item": "sc:dust_grit"
       },
       "S": {
         "item": "minecraft:slime_ball"
-      },
-      "B": {
-        "item": "minecraft:honey_bottle"
       }
     },
     "result": {

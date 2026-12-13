@@ -1,55 +1,40 @@
 # Stellar Circuit
 
-A Bedrock add-on that fuses fantasy runes with orbital tech. It includes a behavior pack and a resource pack.
+Fantasy runes mixed with orbital scrap, for Minecraft Bedrock. This is a **0.2.0 pre-release**. Models are still reused from vanilla mobs, and textures are generated pixels. The goal of this build is volume: a long craft ladder, many mobs, and a 16-step quest.
+
+## Counts
+
+- Blocks: 55
+- Items: 112
+- Mobs: 18
+- Registered content (blocks + items + mobs): 185
+
+Recipes, loot tables, and ore features sit on top of that.
 
 ## Install
 
-1. Download `StellarCircuit.mcaddon` from the GitHub release.
-2. Open it with Minecraft Bedrock (or drop the packs into `games/com.mojang/behavior_packs` and `resource_packs`).
-3. Create or edit a world and enable both **Stellar Circuit Behavior** and **Stellar Circuit Resources**.
-4. Turn on the **Beta APIs** experiment. The quest tracker, Arc Wand, and Hover Boots need it.
-5. Use Minecraft 1.21.50 or newer. Aether Ore only generates in newly created chunks.
+1. Import `StellarCircuit.mcaddon`.
+2. Enable **Stellar Circuit Behavior** and **Stellar Circuit Resources** on the world.
+3. Turn on the **Beta APIs** experiment. Quests, wands, charms, rations, and hover boots need it.
+4. Minecraft 1.21.50 or newer. Ores appear only in newly generated chunks.
 
-## Contents
+## What you get
 
-### Mobs
+Seven material tiers, weak to strong: Dust, Shard, Lumen, Circuit, Prism, Orbit, Titan. Each tier has ore, storage block, bricks, lamp, glass, gem, grit, ration, and a full tool and armor set.
 
-- Circuit Wisp: a small flying hostile. Drops Aether Shards and Aether Dust. Spawns at night.
-- Forge Sentinel: a high-health melee guard. Drops a Circuit Core and sometimes a Node Key.
-- Lumen Moth: a flying mob that flees from players. Drops Lumen Silk.
+Extra machines and decor: relay coils, capacitor banks, a rune altar, signal pylons, ward stone, null lamps, and more.
 
-### Blocks
+Eighteen mobs, from Circuit Wisps up to the rare Core Titan. Nights in new areas get crowded.
 
-- Aether Ore: underground in the Overworld. Drops shards when mined.
-- Aether Block, Circuit Plating, Rune Brick, and Lumen Lamp (full brightness).
+Four wands (arc, frost, solar, grave), six inventory charms, hover boots, and the Stellar Codex.
 
-### Items and gear
+## Quest chain
 
-- Aether Shard, Aether Dust, Circuit Core, Lumen Silk, Repair Gel, Node Key
-- Arc Wand: a melee weapon. Use it to deal magic damage and knockback to the mob in front of you (short cooldown).
-- Phase Sword and Phase Pickaxe. The pickaxe mines Aether Ore faster. Both can be enchanted and repaired with gel or crafting materials.
-- Hover Boots: Slow Falling and Speed while worn.
-- Aether Apple: Night Vision and a short Regeneration.
-- Stellar Codex: use it to see the current quest and kill or build counters.
+Sixteen steps. The codex prints the current one. Progress is collecting, crafting, placing, eating, landing a wand hit, and killing specific mobs. It does not replace vanilla advancement.
 
-### Quest chain (8 steps, advances automatically)
+## Still unfinished
 
-1. Collect 8 Aether Shards.
-2. Craft a Circuit Core.
-3. Kill 3 Circuit Wisps.
-4. Craft an Arc Wand.
-5. Kill 1 Forge Sentinel.
-6. Craft a Phase Pickaxe.
-7. Place 12 Circuit Plating blocks.
-8. Craft Hover Boots.
-
-You get an intro message when you enter the world. Everything is also in the creative inventory.
-
-## Crafting
-
-- Circuit Core: shards and Aether Dust around a gold ingot.
-- Arc Wand: diagonal core, dust, and stick.
-- Phase Pickaxe: three cores and two sticks, like a diamond pickaxe.
-- Hover Boots: Lumen Silk and shards, like a boot recipe.
-- Stellar Codex: book, paper, Lumen Silk, and a shard.
-- 9 shards make an Aether Block. The block crafts back into 9 shards.
+- No custom geometry or sounds.
+- No trading, structures, or dimensions.
+- Some flying mobs use simple float AI.
+- Balance is flat on purpose so the ladder is readable.

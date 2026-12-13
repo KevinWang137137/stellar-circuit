@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:prism_lamp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " G ",
+      "GTG",
+      " G "
+    ],
+    "key": {
+      "G": {
+        "item": "sc:prism_gem"
+      },
+      "T": {
+        "item": "minecraft:torch"
+      }
+    },
+    "result": {
+      "item": "sc:prism_lamp",
+      "count": 1
+    }
+  }
+}

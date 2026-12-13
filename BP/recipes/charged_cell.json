@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:charged_cell"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " R ",
+      "RCR",
+      " R "
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "C": {
+        "item": "sc:circuit_grit"
+      }
+    },
+    "result": {
+      "item": "sc:charged_cell",
+      "count": 1
+    }
+  }
+}

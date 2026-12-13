@@ -18,24 +18,10 @@
         "max_durability": 420
       },
       "minecraft:damage": 7,
-      "minecraft:enchantable": {
-        "slot": "sword",
-        "value": 18
-      },
-      "minecraft:repairable": {
-        "repair_items": [
-          {
-            "items": [
-              "sc:aether_shard"
-            ],
-            "repair_amount": 80
-          }
-        ]
-      },
       "minecraft:glint": true,
       "minecraft:cooldown": {
         "category": "sc_wand",
-        "duration": 0.8
+        "duration": 0.6
       }
     }
   }

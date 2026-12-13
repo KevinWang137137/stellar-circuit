@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:shard_axe",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sc_shard_axe",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.sc:shard_axe"
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 240
+      },
+      "minecraft:damage": 5,
+      "minecraft:enchantable": {
+        "slot": "axe",
+        "value": 10
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "sc:shard_gem"
+            ],
+            "repair_amount": 80
+          }
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "speed": 5,
+            "block": {
+              "tags": "q.any_tag('minecraft:is_axe_item_destructible')"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

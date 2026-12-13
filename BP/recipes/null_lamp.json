@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:null_lamp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G",
+      "O",
+      "G"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:orbit_glass"
+      },
+      "O": {
+        "item": "sc:orbit_lamp"
+      }
+    },
+    "result": {
+      "item": "sc:null_lamp",
+      "count": 2
+    }
+  }
+}

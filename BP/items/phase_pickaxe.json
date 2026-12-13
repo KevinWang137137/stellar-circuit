@@ -22,17 +22,6 @@
         "slot": "pickaxe",
         "value": 14
       },
-      "minecraft:repairable": {
-        "repair_items": [
-          {
-            "items": [
-              "sc:repair_gel",
-              "sc:circuit_core"
-            ],
-            "repair_amount": 200
-          }
-        ]
-      },
       "minecraft:digger": {
         "use_efficiency": true,
         "destroy_speeds": [
@@ -44,7 +33,7 @@
           },
           {
             "speed": 12,
-            "block": "sc:aether_ore"
+            "block": "sc:shard_ore"
           }
         ]
       }

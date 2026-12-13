@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:prism_gem"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "RR",
+      "RR"
+    ],
+    "key": {
+      "R": {
+        "item": "sc:prism_grit"
+      }
+    },
+    "result": {
+      "item": "sc:prism_gem",
+      "count": 1
+    }
+  }
+}

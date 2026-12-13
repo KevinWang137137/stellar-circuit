@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:ion_battery"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "C",
+      "G",
+      "C"
+    ],
+    "key": {
+      "C": {
+        "item": "sc:charged_cell"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "result": {
+      "item": "sc:ion_battery",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:shard_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GGG",
+      "G G"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:shard_gem"
+      }
+    },
+    "result": {
+      "item": "sc:shard_helmet",
+      "count": 1
+    }
+  }
+}

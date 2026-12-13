@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:beacon_seed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G",
+      "B"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:titan_gem"
+      },
+      "B": {
+        "item": "minecraft:beacon"
+      }
+    },
+    "result": {
+      "item": "sc:beacon_seed",
+      "count": 1
+    }
+  }
+}

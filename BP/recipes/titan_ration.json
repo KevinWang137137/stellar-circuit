@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:titan_ration"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "R",
+      "A"
+    ],
+    "key": {
+      "R": {
+        "item": "sc:titan_grit"
+      },
+      "A": {
+        "item": "minecraft:bread"
+      }
+    },
+    "result": {
+      "item": "sc:titan_ration",
+      "count": 1
+    }
+  }
+}

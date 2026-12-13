@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sc:orbit_bricks",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.4
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:map_color": "#77CCFF",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sc_orbit_bricks",
+          "render_method": "opaque",
+          "face_dimming": true
+        }
+      }
+    }
+  }
+}

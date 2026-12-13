@@ -10,9 +10,9 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "sc_wisp",
           "monster",
-          "mob"
+          "mob",
+          "sc_circuit_wisp"
         ]
       },
       "minecraft:health": {
@@ -21,7 +21,7 @@
       },
       "minecraft:collision_box": {
         "width": 0.6,
-        "height": 1.2
+        "height": 1.1
       },
       "minecraft:movement": {
         "value": 0.28
@@ -32,18 +32,16 @@
         "is_pushable_by_piston": true
       },
       "minecraft:knockback_resistance": {
-        "value": 0.2
+        "value": 0.15
       },
-      "minecraft:nameable": {},
       "minecraft:loot": {
         "table": "loot_tables/entities/circuit_wisp.json"
       },
       "minecraft:experience_reward": {
-        "on_death": "query.last_hit_by_player ? 4 : 0"
+        "on_death": "query.last_hit_by_player ? 2 : 0"
       },
       "minecraft:breathable": {
         "breathes_air": true,
-        "breathes_water": false,
         "suffocate_time": 0
       },
       "minecraft:despawn": {
@@ -55,9 +53,6 @@
       },
       "minecraft:behavior.random_look_around": {
         "priority": 8
-      },
-      "minecraft:scale": {
-        "value": 0.7
       },
       "minecraft:can_fly": {},
       "minecraft:navigation.float": {
@@ -94,7 +89,7 @@
       },
       "minecraft:behavior.melee_attack": {
         "priority": 3,
-        "speed_multiplier": 1.15,
+        "speed_multiplier": 1.1,
         "track_target": true
       }
     }

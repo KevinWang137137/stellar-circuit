@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:orbit_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G G",
+      "G G"
+    ],
+    "key": {
+      "G": {
+        "item": "sc:orbit_gem"
+      }
+    },
+    "result": {
+      "item": "sc:orbit_boots",
+      "count": 1
+    }
+  }
+}

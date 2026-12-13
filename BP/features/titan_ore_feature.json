@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "sc:titan_ore_feature"
+    },
+    "count": 11,
+    "places_block": "sc:titan_ore",
+    "replace_rules": [
+      {
+        "places_block": "sc:titan_ore",
+        "may_replace": [
+          "minecraft:stone",
+          "minecraft:deepslate"
+        ]
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "minecraft:spawn_rules": {
     "description": {
       "identifier": "sc:lumen_moth",
-      "population_control": "monster"
+      "population_control": "ambient"
     },
     "conditions": [
       {
@@ -11,7 +11,7 @@
         "minecraft:spawns_underground": {},
         "minecraft:brightness_filter": {
           "min": 0,
-          "max": 7,
+          "max": 15,
           "adjust_for_weather": true
         },
         "minecraft:weight": {
