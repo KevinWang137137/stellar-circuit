@@ -134,8 +134,19 @@ function itemName(id) {
   return String(id || "").replace(/^(sc|minecraft):/, "").split("_").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 }
 const BLOCK_TEXTURE_ITEMS = new Set([
-  "ward_stone", "circuit_block", "lumen_lamp", "orbit_lamp", "orbit_glass",
-  "rune_altar", "signal_pylon", "capacitor_bank", "relay_coil", "null_lamp"
+  "aurora_glass", "capacitor_bank", "circuit_block", "circuit_bricks", "circuit_glass", "circuit_lamp",
+  "comet_crate", "dust_block", "dust_bricks", "dust_glass", "dust_lamp", "echo_stone", "filament_mesh",
+  "gilded_circuit", "gravity_plate", "helix_pillar", "ion_vent", "lumen_block", "lumen_bricks",
+  "lumen_glass", "lumen_lamp", "memory_lattice", "null_lamp", "orbit_block", "orbit_bricks",
+  "orbit_glass", "orbit_lamp", "phase_pane_block", "prism_block", "prism_bricks", "prism_glass",
+  "prism_lamp", "pulse_brick", "relay_coil", "rune_altar", "scrap_plating", "shard_block",
+  "shard_bricks", "shard_glass", "shard_lamp", "signal_pylon", "star_tile", "titan_block",
+  "titan_bricks", "titan_glass", "titan_lamp", "void_grate", "ward_stone"
+]);
+const MOB_IDS = new Set([
+  "circuit_wisp", "forge_sentinel", "lumen_moth", "shard_crawler", "rune_stalker", "plasma_bat",
+  "node_guardian", "dust_wraith", "coil_serpent", "prism_beetle", "orbit_drone", "core_titan",
+  "comet_hound", "filament_leech", "helix_sentry", "scrap_golem", "void_moth", "aurora_sprite"
 ]);
 const VANILLA_ITEM_ICONS = {
   "minecraft:redstone": "textures/items/redstone_dust",
@@ -163,6 +174,7 @@ function itemIcon(id) {
   if (VANILLA_ITEM_ICONS[id]) return VANILLA_ITEM_ICONS[id];
   if (id.startsWith("sc:")) {
     const name = id.slice(3);
+    if (MOB_IDS.has(name)) return undefined;
     return BLOCK_TEXTURE_ITEMS.has(name) ? "textures/blocks/" + name + ".png" : "textures/items/" + name + ".png";
   }
   return undefined;
