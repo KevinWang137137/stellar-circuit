@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Pre-release 0.3.0. 185 pieces of content and 300+ parallel quests. Enable the resource pack and Beta APIs.",
+    "description": "Pre-release 0.3.1. 185 pieces of content and a 393-step personal quest chain. Stellar Codex UI and automatic quest rewards.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       0,
       3,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         3,
-        0
+        1
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         3,
-        0
+        1
       ]
     }
   ],
@@ -49,6 +49,10 @@
     {
       "module_name": "@minecraft/server",
       "version": "1.14.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.3.0"
     }
   ]
 }

@@ -1,0 +1,102 @@
+name: Build and publish Stellar Circuit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/release-version.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stellar-circuit-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate manifests and quest chain
+        id: release
+        shell: pwsh
+        run: |
+          $version = (Get-Content .github/release-version.txt -Raw).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') {
+            throw "Invalid release version: $version"
+          }
+
+          $bp = Get-Content BP/manifest.json -Raw | ConvertFrom-Json
+          $rp = Get-Content RP/manifest.json -Raw | ConvertFrom-Json
+          if (($bp.header.version -join '.') -ne $version) {
+            throw "Behavior Pack version does not match release version $version"
+          }
+          $resourceDependency = @($bp.dependencies | Where-Object { $_.uuid -eq $rp.header.uuid })
+          if ($resourceDependency.Count -ne 1) {
+            throw "Behavior Pack must depend on the Resource Pack UUID."
+          }
+          if (($resourceDependency[0].version -join '.') -ne ($rp.header.version -join '.')) {
+            throw "Behavior Pack Resource Pack dependency version mismatch."
+          }
+          if ($bp.modules.Count -lt 2 -or $rp.modules.Count -lt 1) {
+            throw "Pack manifests are missing required modules."
+          }
+
+          node --check BP/scripts/main.js
+          if ($LASTEXITCODE -ne 0) { throw "JavaScript syntax validation failed." }
+
+          node -e 'const fs=require("fs"); const s=fs.readFileSync("BP/scripts/main.js","utf8"); const m=s.match(/const QUESTS = (\[[\s\S]*?\]);/); if(!m) throw new Error("QUESTS array not found"); const q=JSON.parse(m[1]); if(q.length!==393) throw new Error("Expected 393 quests, found "+q.length); console.log("Validated "+q.length+" quests.");'
+          if ($LASTEXITCODE -ne 0) { throw "Quest chain validation failed." }
+
+          New-Item -ItemType Directory -Force release | Out-Null
+          $zipPath = "release/Stellar-Circuit-v$version.zip"
+          $addonPath = "release/Stellar-Circuit-v$version.mcaddon"
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          if (Test-Path $addonPath) { Remove-Item $addonPath -Force }
+          Compress-Archive -Path BP,RP -DestinationPath $zipPath -CompressionLevel Optimal
+          Move-Item $zipPath $addonPath
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $addonPath))
+          try {
+            foreach ($required in @("BP/manifest.json", "RP/manifest.json", "BP/scripts/main.js")) {
+              if ($null -eq $archive.GetEntry($required)) {
+                throw "MCADDON missing required file: $required"
+              }
+            }
+          } finally {
+            $archive.Dispose()
+          }
+
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "addon=$addonPath" >> $env:GITHUB_OUTPUT
+
+      - name: Publish GitHub pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.release.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Stellar Circuit v${{ steps.release.outputs.version }}
+          prerelease: true
+          draft: false
+          overwrite_files: true
+          files: ${{ steps.release.outputs.addon }}
+          body: |
+            # Stellar Circuit v${{ steps.release.outputs.version }}
+
+            Fantasy runes meet orbital technology in this Minecraft Bedrock add-on.
+
+            - Behavior Pack + Resource Pack bundled as one importable .mcaddon.
+            - Includes the 393-step quest chain.
+            - Validates both manifests, pack dependency linkage, JavaScript syntax, quest count, and archive structure before publishing.
+
+            This is a pre-release. In-game testing on the target Bedrock version is still required.
