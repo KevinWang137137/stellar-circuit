@@ -340,6 +340,15 @@
     },
     "sc_dust_fragment": {
       "textures": "textures/items/dust_grit"
+    },
+    "sc_relic_low": {
+      "textures": "textures/items/dust_gem"
+    },
+    "sc_relic_mid": {
+      "textures": "textures/items/prism_gem"
+    },
+    "sc_relic_high": {
+      "textures": "textures/items/titan_gem"
     }
   }
 }
