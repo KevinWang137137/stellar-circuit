@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Pre-release 0.3.1. 185 pieces of content and a 393-step personal quest chain. Stellar Codex UI and automatic quest rewards.",
+    "description": "Stellar Circuit 0.5.0 preview. Adds a searchable JEI-style item and recipe browser integrated with the 396-step quest codex.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       0,
-      3,
-      1
+      5,
+      0
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "abadf9c7-fba8-4d2d-9da9-f74b43ecad6b",
       "version": [
         0,
-        3,
-        1
+        5,
+        0
       ]
     },
     {
@@ -32,8 +32,8 @@
       "entry": "scripts/main.js",
       "version": [
         0,
-        3,
-        1
+        5,
+        0
       ]
     }
   ],
@@ -42,7 +42,7 @@
       "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
       "version": [
         0,
-        3,
+        5,
         0
       ]
     },

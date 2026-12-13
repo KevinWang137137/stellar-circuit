@@ -166,6 +166,9 @@
     },
     "sc_ward_stone": {
       "textures": "textures/blocks/ward_stone"
+    },
+    "sc_dust_workbench": {
+      "textures": "textures/blocks/dust_block"
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:helix_pillar"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " Q ",
+      " Q ",
+      " Q "
+    ],
+    "key": {
+      "Q": {
+        "item": "minecraft:quartz_block"
+      }
+    },
+    "result": {
+      "item": "sc:helix_pillar",
+      "count": 3
+    }
+  }
+}

@@ -54,7 +54,7 @@ jobs:
           node --check BP/scripts/main.js
           if ($LASTEXITCODE -ne 0) { throw "JavaScript syntax validation failed." }
 
-          node -e 'const fs=require("fs"); const s=fs.readFileSync("BP/scripts/main.js","utf8"); const m=s.match(/const QUESTS = (\[[\s\S]*?\]);/); if(!m) throw new Error("QUESTS array not found"); const q=JSON.parse(m[1]); if(q.length!==393) throw new Error("Expected 393 quests, found "+q.length); console.log("Validated "+q.length+" quests.");'
+          node -e 'const fs=require("fs"); const s=fs.readFileSync("BP/scripts/main.js","utf8"); const m=s.match(/const QUESTS = (\[[\s\S]*?\]);/); if(!m) throw new Error("QUESTS array not found"); const q=JSON.parse(m[1]); if(q.length!==396) throw new Error("Expected 396 quests, found "+q.length); console.log("Validated "+q.length+" quests.");'
           if ($LASTEXITCODE -ne 0) { throw "Quest chain validation failed." }
 
           New-Item -ItemType Directory -Force release | Out-Null
@@ -96,7 +96,9 @@ jobs:
             Fantasy runes meet orbital technology in this Minecraft Bedrock add-on.
 
             - Behavior Pack + Resource Pack bundled as one importable .mcaddon.
-            - Includes the 393-step quest chain.
+            - Includes the 396-step quest chain and the integrated JEI-style item index.
+            - Adds an Introduction chapter and clickable chapter progression map, including the seven-tier resource line and three side branches.
+            - Search indexed item names or namespaced IDs and browse recipes, ingredient uses, and recursive recipe links from quest targets.
             - Validates both manifests, pack dependency linkage, JavaScript syntax, quest count, and archive structure before publishing.
 
             This is a pre-release. In-game testing on the target Bedrock version is still required.

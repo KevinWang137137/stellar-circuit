@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:ward_stone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SRS",
+      "RWR",
+      "SRS"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stone_bricks"
+      },
+      "R": {
+        "item": "sc:rune_ink"
+      },
+      "W": {
+        "item": "sc:ward_charm"
+      }
+    },
+    "result": {
+      "item": "sc:ward_stone",
+      "count": 1
+    }
+  }
+}

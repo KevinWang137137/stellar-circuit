@@ -5,15 +5,15 @@
       "identifier": "sc:dust_gem"
     },
     "tags": [
-      "crafting_table"
+      "stellar_circuit"
     ],
     "pattern": [
-      "RR",
-      "RR"
+      "FF",
+      "FF"
     ],
     "key": {
-      "R": {
-        "item": "sc:dust_grit"
+      "F": {
+        "item": "sc:dust_fragment"
       }
     },
     "result": {

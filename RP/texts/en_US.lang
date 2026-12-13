@@ -1,5 +1,5 @@
 pack.name=Stellar Circuit
-pack.description=A large fantasy-tech Bedrock add-on. Pre-release.
+pack.description=Stellar Circuit 0.5.0 preview. Fantasy technology with a JEI-style item and recipe browser.
 item.sc:dust_gem.name=Aether Dust Gem
 item.sc:dust_grit.name=Aether Dust Grit
 item.sc:dust_ration.name=Aether Dust Ration
@@ -203,3 +203,6 @@ entity.sc:void_moth.name=Void Moth
 item.spawn_egg.entity.sc:void_moth.name=Void Moth Spawn Egg
 entity.sc:helix_sentry.name=Helix Sentry
 item.spawn_egg.entity.sc:helix_sentry.name=Helix Sentry Spawn Egg
+
+item.sc:dust_fragment.name=Dust Fragment
+tile.sc:dust_workbench.name=Dust Workbench

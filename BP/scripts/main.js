@@ -1,7 +1,7 @@
 import { world, system, EquipmentSlot, EntityDamageCause, ItemStack } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 
-const QUESTS = [[0, "have", "sc:dust_grit", 8, "Collect 8 Dust Grit.", "Dust tier"], [1, "have", "sc:dust_grit", 32, "Collect 32 Dust Grit.", "Dust tier"], [2, "have", "sc:dust_grit", 64, "Collect 64 Dust Grit.", "Dust tier"], [3, "have", "sc:dust_gem", 1, "Craft a Dust Gem.", "Dust tier"], [4, "have", "sc:dust_gem", 4, "Have 4 Dust Gems at once.", "Dust tier"], [5, "have", "sc:dust_gem", 9, "Have 9 Dust Gems at once.", "Dust tier"], [6, "have", "sc:dust_block", 1, "Craft a Block of Dust.", "Dust tier"], [7, "have", "sc:dust_block", 8, "Have 8 Blocks of Dust.", "Dust tier"], [8, "have", "sc:dust_bricks", 16, "Craft 16 Dust Bricks.", "Dust tier"], [9, "have", "sc:dust_bricks", 64, "Have 64 Dust Bricks.", "Dust tier"], [10, "have", "sc:dust_lamp", 4, "Craft 4 Dust Lamps.", "Dust tier"], [11, "have", "sc:dust_glass", 8, "Craft 8 Dust Glass.", "Dust tier"], [12, "have", "sc:dust_ration", 4, "Craft 4 Dust Rations.", "Dust tier"], [13, "have", "sc:dust_sword", 1, "Craft a Dust Sword.", "Dust tier"], [14, "have", "sc:dust_pickaxe", 1, "Craft a Dust Pickaxe.", "Dust tier"], [15, "have", "sc:dust_axe", 1, "Craft a Dust Axe.", "Dust tier"], [16, "have", "sc:dust_shovel", 1, "Craft a Dust Shovel.", "Dust tier"], [17, "have", "sc:dust_hoe", 1, "Craft a Dust Hoe.", "Dust tier"], [18, "have", "sc:dust_helmet", 1, "Craft a Dust Helmet.", "Dust tier"], [19, "have", "sc:dust_chestplate", 1, "Craft a Dust Chestplate.", "Dust tier"], [20, "have", "sc:dust_leggings", 1, "Craft a Dust Leggings.", "Dust tier"], [21, "have", "sc:dust_boots", 1, "Craft a Dust Boots.", "Dust tier"], [22, "have_all", "sc:dust_helmet,sc:dust_chestplate,sc:dust_leggings,sc:dust_boots", 1, "Own a full set of Dust armor at the same time.", "Dust tier"], [23, "eat", "sc:dust_ration", 1, "Eat a Dust Ration.", "Dust tier"], [24, "eat", "sc:dust_ration", 5, "Eat 5 Dust Rations.", "Dust tier"], [25, "place", "sc:dust_bricks", 16, "Place 16 Dust Bricks.", "Dust tier"], [26, "place", "sc:dust_bricks", 64, "Place 64 Dust Bricks.", "Dust tier"], [27, "place", "sc:dust_lamp", 8, "Place 8 Dust Lamps.", "Dust tier"], [28, "place", "sc:dust_block", 8, "Place 8 Blocks of Dust.", "Dust tier"], [29, "place", "sc:dust_glass", 16, "Place 16 Dust Glass.", "Dust tier"], [30, "have", "sc:shard_grit", 8, "Collect 8 Shard Grit.", "Shard tier"], [31, "have", "sc:shard_grit", 32, "Collect 32 Shard Grit.", "Shard tier"], [32, "have", "sc:shard_grit", 64, "Collect 64 Shard Grit.", "Shard tier"], [33, "have", "sc:shard_gem", 1, "Craft a Shard Gem.", "Shard tier"], [34, "have", "sc:shard_gem", 4, "Have 4 Shard Gems at once.", "Shard tier"], [35, "have", "sc:shard_gem", 9, "Have 9 Shard Gems at once.", "Shard tier"], [36, "have", "sc:shard_block", 1, "Craft a Block of Shard.", "Shard tier"], [37, "have", "sc:shard_block", 8, "Have 8 Blocks of Shard.", "Shard tier"], [38, "have", "sc:shard_bricks", 16, "Craft 16 Shard Bricks.", "Shard tier"], [39, "have", "sc:shard_bricks", 64, "Have 64 Shard Bricks.", "Shard tier"], [40, "have", "sc:shard_lamp", 4, "Craft 4 Shard Lamps.", "Shard tier"], [41, "have", "sc:shard_glass", 8, "Craft 8 Shard Glass.", "Shard tier"], [42, "have", "sc:shard_ration", 4, "Craft 4 Shard Rations.", "Shard tier"], [43, "have", "sc:shard_sword", 1, "Craft a Shard Sword.", "Shard tier"], [44, "have", "sc:shard_pickaxe", 1, "Craft a Shard Pickaxe.", "Shard tier"], [45, "have", "sc:shard_axe", 1, "Craft a Shard Axe.", "Shard tier"], [46, "have", "sc:shard_shovel", 1, "Craft a Shard Shovel.", "Shard tier"], [47, "have", "sc:shard_hoe", 1, "Craft a Shard Hoe.", "Shard tier"], [48, "have", "sc:shard_helmet", 1, "Craft a Shard Helmet.", "Shard tier"], [49, "have", "sc:shard_chestplate", 1, "Craft a Shard Chestplate.", "Shard tier"], [50, "have", "sc:shard_leggings", 1, "Craft a Shard Leggings.", "Shard tier"], [51, "have", "sc:shard_boots", 1, "Craft a Shard Boots.", "Shard tier"], [52, "have_all", "sc:shard_helmet,sc:shard_chestplate,sc:shard_leggings,sc:shard_boots", 1, "Own a full set of Shard armor at the same time.", "Shard tier"], [53, "eat", "sc:shard_ration", 1, "Eat a Shard Ration.", "Shard tier"], [54, "eat", "sc:shard_ration", 5, "Eat 5 Shard Rations.", "Shard tier"], [55, "place", "sc:shard_bricks", 16, "Place 16 Shard Bricks.", "Shard tier"], [56, "place", "sc:shard_bricks", 64, "Place 64 Shard Bricks.", "Shard tier"], [57, "place", "sc:shard_lamp", 8, "Place 8 Shard Lamps.", "Shard tier"], [58, "place", "sc:shard_block", 8, "Place 8 Blocks of Shard.", "Shard tier"], [59, "place", "sc:shard_glass", 16, "Place 16 Shard Glass.", "Shard tier"], [60, "have", "sc:lumen_grit", 8, "Collect 8 Lumen Grit.", "Lumen tier"], [61, "have", "sc:lumen_grit", 32, "Collect 32 Lumen Grit.", "Lumen tier"], [62, "have", "sc:lumen_grit", 64, "Collect 64 Lumen Grit.", "Lumen tier"], [63, "have", "sc:lumen_gem", 1, "Craft a Lumen Gem.", "Lumen tier"], [64, "have", "sc:lumen_gem", 4, "Have 4 Lumen Gems at once.", "Lumen tier"], [65, "have", "sc:lumen_gem", 9, "Have 9 Lumen Gems at once.", "Lumen tier"], [66, "have", "sc:lumen_block", 1, "Craft a Block of Lumen.", "Lumen tier"], [67, "have", "sc:lumen_block", 8, "Have 8 Blocks of Lumen.", "Lumen tier"], [68, "have", "sc:lumen_bricks", 16, "Craft 16 Lumen Bricks.", "Lumen tier"], [69, "have", "sc:lumen_bricks", 64, "Have 64 Lumen Bricks.", "Lumen tier"], [70, "have", "sc:lumen_lamp", 4, "Craft 4 Lumen Lamps.", "Lumen tier"], [71, "have", "sc:lumen_glass", 8, "Craft 8 Lumen Glass.", "Lumen tier"], [72, "have", "sc:lumen_ration", 4, "Craft 4 Lumen Rations.", "Lumen tier"], [73, "have", "sc:lumen_sword", 1, "Craft a Lumen Sword.", "Lumen tier"], [74, "have", "sc:lumen_pickaxe", 1, "Craft a Lumen Pickaxe.", "Lumen tier"], [75, "have", "sc:lumen_axe", 1, "Craft a Lumen Axe.", "Lumen tier"], [76, "have", "sc:lumen_shovel", 1, "Craft a Lumen Shovel.", "Lumen tier"], [77, "have", "sc:lumen_hoe", 1, "Craft a Lumen Hoe.", "Lumen tier"], [78, "have", "sc:lumen_helmet", 1, "Craft a Lumen Helmet.", "Lumen tier"], [79, "have", "sc:lumen_chestplate", 1, "Craft a Lumen Chestplate.", "Lumen tier"], [80, "have", "sc:lumen_leggings", 1, "Craft a Lumen Leggings.", "Lumen tier"], [81, "have", "sc:lumen_boots", 1, "Craft a Lumen Boots.", "Lumen tier"], [82, "have_all", "sc:lumen_helmet,sc:lumen_chestplate,sc:lumen_leggings,sc:lumen_boots", 1, "Own a full set of Lumen armor at the same time.", "Lumen tier"], [83, "eat", "sc:lumen_ration", 1, "Eat a Lumen Ration.", "Lumen tier"], [84, "eat", "sc:lumen_ration", 5, "Eat 5 Lumen Rations.", "Lumen tier"], [85, "place", "sc:lumen_bricks", 16, "Place 16 Lumen Bricks.", "Lumen tier"], [86, "place", "sc:lumen_bricks", 64, "Place 64 Lumen Bricks.", "Lumen tier"], [87, "place", "sc:lumen_lamp", 8, "Place 8 Lumen Lamps.", "Lumen tier"], [88, "place", "sc:lumen_block", 8, "Place 8 Blocks of Lumen.", "Lumen tier"], [89, "place", "sc:lumen_glass", 16, "Place 16 Lumen Glass.", "Lumen tier"], [90, "have", "sc:circuit_grit", 8, "Collect 8 Circuit Grit.", "Circuit tier"], [91, "have", "sc:circuit_grit", 32, "Collect 32 Circuit Grit.", "Circuit tier"], [92, "have", "sc:circuit_grit", 64, "Collect 64 Circuit Grit.", "Circuit tier"], [93, "have", "sc:circuit_gem", 1, "Craft a Circuit Gem.", "Circuit tier"], [94, "have", "sc:circuit_gem", 4, "Have 4 Circuit Gems at once.", "Circuit tier"], [95, "have", "sc:circuit_gem", 9, "Have 9 Circuit Gems at once.", "Circuit tier"], [96, "have", "sc:circuit_block", 1, "Craft a Block of Circuit.", "Circuit tier"], [97, "have", "sc:circuit_block", 8, "Have 8 Blocks of Circuit.", "Circuit tier"], [98, "have", "sc:circuit_bricks", 16, "Craft 16 Circuit Bricks.", "Circuit tier"], [99, "have", "sc:circuit_bricks", 64, "Have 64 Circuit Bricks.", "Circuit tier"], [100, "have", "sc:circuit_lamp", 4, "Craft 4 Circuit Lamps.", "Circuit tier"], [101, "have", "sc:circuit_glass", 8, "Craft 8 Circuit Glass.", "Circuit tier"], [102, "have", "sc:circuit_ration", 4, "Craft 4 Circuit Rations.", "Circuit tier"], [103, "have", "sc:circuit_sword", 1, "Craft a Circuit Sword.", "Circuit tier"], [104, "have", "sc:circuit_pickaxe", 1, "Craft a Circuit Pickaxe.", "Circuit tier"], [105, "have", "sc:circuit_axe", 1, "Craft a Circuit Axe.", "Circuit tier"], [106, "have", "sc:circuit_shovel", 1, "Craft a Circuit Shovel.", "Circuit tier"], [107, "have", "sc:circuit_hoe", 1, "Craft a Circuit Hoe.", "Circuit tier"], [108, "have", "sc:circuit_helmet", 1, "Craft a Circuit Helmet.", "Circuit tier"], [109, "have", "sc:circuit_chestplate", 1, "Craft a Circuit Chestplate.", "Circuit tier"], [110, "have", "sc:circuit_leggings", 1, "Craft a Circuit Leggings.", "Circuit tier"], [111, "have", "sc:circuit_boots", 1, "Craft a Circuit Boots.", "Circuit tier"], [112, "have_all", "sc:circuit_helmet,sc:circuit_chestplate,sc:circuit_leggings,sc:circuit_boots", 1, "Own a full set of Circuit armor at the same time.", "Circuit tier"], [113, "eat", "sc:circuit_ration", 1, "Eat a Circuit Ration.", "Circuit tier"], [114, "eat", "sc:circuit_ration", 5, "Eat 5 Circuit Rations.", "Circuit tier"], [115, "place", "sc:circuit_bricks", 16, "Place 16 Circuit Bricks.", "Circuit tier"], [116, "place", "sc:circuit_bricks", 64, "Place 64 Circuit Bricks.", "Circuit tier"], [117, "place", "sc:circuit_lamp", 8, "Place 8 Circuit Lamps.", "Circuit tier"], [118, "place", "sc:circuit_block", 8, "Place 8 Blocks of Circuit.", "Circuit tier"], [119, "place", "sc:circuit_glass", 16, "Place 16 Circuit Glass.", "Circuit tier"], [120, "have", "sc:prism_grit", 8, "Collect 8 Prism Grit.", "Prism tier"], [121, "have", "sc:prism_grit", 32, "Collect 32 Prism Grit.", "Prism tier"], [122, "have", "sc:prism_grit", 64, "Collect 64 Prism Grit.", "Prism tier"], [123, "have", "sc:prism_gem", 1, "Craft a Prism Gem.", "Prism tier"], [124, "have", "sc:prism_gem", 4, "Have 4 Prism Gems at once.", "Prism tier"], [125, "have", "sc:prism_gem", 9, "Have 9 Prism Gems at once.", "Prism tier"], [126, "have", "sc:prism_block", 1, "Craft a Block of Prism.", "Prism tier"], [127, "have", "sc:prism_block", 8, "Have 8 Blocks of Prism.", "Prism tier"], [128, "have", "sc:prism_bricks", 16, "Craft 16 Prism Bricks.", "Prism tier"], [129, "have", "sc:prism_bricks", 64, "Have 64 Prism Bricks.", "Prism tier"], [130, "have", "sc:prism_lamp", 4, "Craft 4 Prism Lamps.", "Prism tier"], [131, "have", "sc:prism_glass", 8, "Craft 8 Prism Glass.", "Prism tier"], [132, "have", "sc:prism_ration", 4, "Craft 4 Prism Rations.", "Prism tier"], [133, "have", "sc:prism_sword", 1, "Craft a Prism Sword.", "Prism tier"], [134, "have", "sc:prism_pickaxe", 1, "Craft a Prism Pickaxe.", "Prism tier"], [135, "have", "sc:prism_axe", 1, "Craft a Prism Axe.", "Prism tier"], [136, "have", "sc:prism_shovel", 1, "Craft a Prism Shovel.", "Prism tier"], [137, "have", "sc:prism_hoe", 1, "Craft a Prism Hoe.", "Prism tier"], [138, "have", "sc:prism_helmet", 1, "Craft a Prism Helmet.", "Prism tier"], [139, "have", "sc:prism_chestplate", 1, "Craft a Prism Chestplate.", "Prism tier"], [140, "have", "sc:prism_leggings", 1, "Craft a Prism Leggings.", "Prism tier"], [141, "have", "sc:prism_boots", 1, "Craft a Prism Boots.", "Prism tier"], [142, "have_all", "sc:prism_helmet,sc:prism_chestplate,sc:prism_leggings,sc:prism_boots", 1, "Own a full set of Prism armor at the same time.", "Prism tier"], [143, "eat", "sc:prism_ration", 1, "Eat a Prism Ration.", "Prism tier"], [144, "eat", "sc:prism_ration", 5, "Eat 5 Prism Rations.", "Prism tier"], [145, "place", "sc:prism_bricks", 16, "Place 16 Prism Bricks.", "Prism tier"], [146, "place", "sc:prism_bricks", 64, "Place 64 Prism Bricks.", "Prism tier"], [147, "place", "sc:prism_lamp", 8, "Place 8 Prism Lamps.", "Prism tier"], [148, "place", "sc:prism_block", 8, "Place 8 Blocks of Prism.", "Prism tier"], [149, "place", "sc:prism_glass", 16, "Place 16 Prism Glass.", "Prism tier"], [150, "have", "sc:orbit_grit", 8, "Collect 8 Orbit Grit.", "Orbit tier"], [151, "have", "sc:orbit_grit", 32, "Collect 32 Orbit Grit.", "Orbit tier"], [152, "have", "sc:orbit_grit", 64, "Collect 64 Orbit Grit.", "Orbit tier"], [153, "have", "sc:orbit_gem", 1, "Craft a Orbit Gem.", "Orbit tier"], [154, "have", "sc:orbit_gem", 4, "Have 4 Orbit Gems at once.", "Orbit tier"], [155, "have", "sc:orbit_gem", 9, "Have 9 Orbit Gems at once.", "Orbit tier"], [156, "have", "sc:orbit_block", 1, "Craft a Block of Orbit.", "Orbit tier"], [157, "have", "sc:orbit_block", 8, "Have 8 Blocks of Orbit.", "Orbit tier"], [158, "have", "sc:orbit_bricks", 16, "Craft 16 Orbit Bricks.", "Orbit tier"], [159, "have", "sc:orbit_bricks", 64, "Have 64 Orbit Bricks.", "Orbit tier"], [160, "have", "sc:orbit_lamp", 4, "Craft 4 Orbit Lamps.", "Orbit tier"], [161, "have", "sc:orbit_glass", 8, "Craft 8 Orbit Glass.", "Orbit tier"], [162, "have", "sc:orbit_ration", 4, "Craft 4 Orbit Rations.", "Orbit tier"], [163, "have", "sc:orbit_sword", 1, "Craft a Orbit Sword.", "Orbit tier"], [164, "have", "sc:orbit_pickaxe", 1, "Craft a Orbit Pickaxe.", "Orbit tier"], [165, "have", "sc:orbit_axe", 1, "Craft a Orbit Axe.", "Orbit tier"], [166, "have", "sc:orbit_shovel", 1, "Craft a Orbit Shovel.", "Orbit tier"], [167, "have", "sc:orbit_hoe", 1, "Craft a Orbit Hoe.", "Orbit tier"], [168, "have", "sc:orbit_helmet", 1, "Craft a Orbit Helmet.", "Orbit tier"], [169, "have", "sc:orbit_chestplate", 1, "Craft a Orbit Chestplate.", "Orbit tier"], [170, "have", "sc:orbit_leggings", 1, "Craft a Orbit Leggings.", "Orbit tier"], [171, "have", "sc:orbit_boots", 1, "Craft a Orbit Boots.", "Orbit tier"], [172, "have_all", "sc:orbit_helmet,sc:orbit_chestplate,sc:orbit_leggings,sc:orbit_boots", 1, "Own a full set of Orbit armor at the same time.", "Orbit tier"], [173, "eat", "sc:orbit_ration", 1, "Eat a Orbit Ration.", "Orbit tier"], [174, "eat", "sc:orbit_ration", 5, "Eat 5 Orbit Rations.", "Orbit tier"], [175, "place", "sc:orbit_bricks", 16, "Place 16 Orbit Bricks.", "Orbit tier"], [176, "place", "sc:orbit_bricks", 64, "Place 64 Orbit Bricks.", "Orbit tier"], [177, "place", "sc:orbit_lamp", 8, "Place 8 Orbit Lamps.", "Orbit tier"], [178, "place", "sc:orbit_block", 8, "Place 8 Blocks of Orbit.", "Orbit tier"], [179, "place", "sc:orbit_glass", 16, "Place 16 Orbit Glass.", "Orbit tier"], [180, "have", "sc:titan_grit", 8, "Collect 8 Titan Grit.", "Titan tier"], [181, "have", "sc:titan_grit", 32, "Collect 32 Titan Grit.", "Titan tier"], [182, "have", "sc:titan_grit", 64, "Collect 64 Titan Grit.", "Titan tier"], [183, "have", "sc:titan_gem", 1, "Craft a Titan Gem.", "Titan tier"], [184, "have", "sc:titan_gem", 4, "Have 4 Titan Gems at once.", "Titan tier"], [185, "have", "sc:titan_gem", 9, "Have 9 Titan Gems at once.", "Titan tier"], [186, "have", "sc:titan_block", 1, "Craft a Block of Titan.", "Titan tier"], [187, "have", "sc:titan_block", 8, "Have 8 Blocks of Titan.", "Titan tier"], [188, "have", "sc:titan_bricks", 16, "Craft 16 Titan Bricks.", "Titan tier"], [189, "have", "sc:titan_bricks", 64, "Have 64 Titan Bricks.", "Titan tier"], [190, "have", "sc:titan_lamp", 4, "Craft 4 Titan Lamps.", "Titan tier"], [191, "have", "sc:titan_glass", 8, "Craft 8 Titan Glass.", "Titan tier"], [192, "have", "sc:titan_ration", 4, "Craft 4 Titan Rations.", "Titan tier"], [193, "have", "sc:titan_sword", 1, "Craft a Titan Sword.", "Titan tier"], [194, "have", "sc:titan_pickaxe", 1, "Craft a Titan Pickaxe.", "Titan tier"], [195, "have", "sc:titan_axe", 1, "Craft a Titan Axe.", "Titan tier"], [196, "have", "sc:titan_shovel", 1, "Craft a Titan Shovel.", "Titan tier"], [197, "have", "sc:titan_hoe", 1, "Craft a Titan Hoe.", "Titan tier"], [198, "have", "sc:titan_helmet", 1, "Craft a Titan Helmet.", "Titan tier"], [199, "have", "sc:titan_chestplate", 1, "Craft a Titan Chestplate.", "Titan tier"], [200, "have", "sc:titan_leggings", 1, "Craft a Titan Leggings.", "Titan tier"], [201, "have", "sc:titan_boots", 1, "Craft a Titan Boots.", "Titan tier"], [202, "have_all", "sc:titan_helmet,sc:titan_chestplate,sc:titan_leggings,sc:titan_boots", 1, "Own a full set of Titan armor at the same time.", "Titan tier"], [203, "eat", "sc:titan_ration", 1, "Eat a Titan Ration.", "Titan tier"], [204, "eat", "sc:titan_ration", 5, "Eat 5 Titan Rations.", "Titan tier"], [205, "place", "sc:titan_bricks", 16, "Place 16 Titan Bricks.", "Titan tier"], [206, "place", "sc:titan_bricks", 64, "Place 64 Titan Bricks.", "Titan tier"], [207, "place", "sc:titan_lamp", 8, "Place 8 Titan Lamps.", "Titan tier"], [208, "place", "sc:titan_block", 8, "Place 8 Blocks of Titan.", "Titan tier"], [209, "place", "sc:titan_glass", 16, "Place 16 Titan Glass.", "Titan tier"], [210, "kill", "sc:circuit_wisp", 1, "Defeat 1 Circuit Wisps.", "Hunting"], [211, "kill", "sc:circuit_wisp", 5, "Defeat 5 Circuit Wisps.", "Hunting"], [212, "kill", "sc:circuit_wisp", 10, "Defeat 10 Circuit Wisps.", "Hunting"], [213, "kill", "sc:circuit_wisp", 25, "Defeat 25 Circuit Wisps.", "Hunting"], [214, "kill", "sc:forge_sentinel", 1, "Defeat 1 Forge Sentinels.", "Hunting"], [215, "kill", "sc:forge_sentinel", 5, "Defeat 5 Forge Sentinels.", "Hunting"], [216, "kill", "sc:forge_sentinel", 10, "Defeat 10 Forge Sentinels.", "Hunting"], [217, "kill", "sc:forge_sentinel", 25, "Defeat 25 Forge Sentinels.", "Hunting"], [218, "kill", "sc:lumen_moth", 1, "Defeat 1 Lumen Moths.", "Hunting"], [219, "kill", "sc:lumen_moth", 5, "Defeat 5 Lumen Moths.", "Hunting"], [220, "kill", "sc:lumen_moth", 10, "Defeat 10 Lumen Moths.", "Hunting"], [221, "kill", "sc:lumen_moth", 25, "Defeat 25 Lumen Moths.", "Hunting"], [222, "kill", "sc:shard_crawler", 1, "Defeat 1 Shard Crawlers.", "Hunting"], [223, "kill", "sc:shard_crawler", 5, "Defeat 5 Shard Crawlers.", "Hunting"], [224, "kill", "sc:shard_crawler", 10, "Defeat 10 Shard Crawlers.", "Hunting"], [225, "kill", "sc:shard_crawler", 25, "Defeat 25 Shard Crawlers.", "Hunting"], [226, "kill", "sc:rune_stalker", 1, "Defeat 1 Rune Stalkers.", "Hunting"], [227, "kill", "sc:rune_stalker", 5, "Defeat 5 Rune Stalkers.", "Hunting"], [228, "kill", "sc:rune_stalker", 10, "Defeat 10 Rune Stalkers.", "Hunting"], [229, "kill", "sc:rune_stalker", 25, "Defeat 25 Rune Stalkers.", "Hunting"], [230, "kill", "sc:plasma_bat", 1, "Defeat 1 Plasma Bats.", "Hunting"], [231, "kill", "sc:plasma_bat", 5, "Defeat 5 Plasma Bats.", "Hunting"], [232, "kill", "sc:plasma_bat", 10, "Defeat 10 Plasma Bats.", "Hunting"], [233, "kill", "sc:plasma_bat", 25, "Defeat 25 Plasma Bats.", "Hunting"], [234, "kill", "sc:node_guardian", 1, "Defeat 1 Node Guardians.", "Hunting"], [235, "kill", "sc:node_guardian", 5, "Defeat 5 Node Guardians.", "Hunting"], [236, "kill", "sc:node_guardian", 10, "Defeat 10 Node Guardians.", "Hunting"], [237, "kill", "sc:node_guardian", 25, "Defeat 25 Node Guardians.", "Hunting"], [238, "kill", "sc:dust_wraith", 1, "Defeat 1 Dust Wraiths.", "Hunting"], [239, "kill", "sc:dust_wraith", 5, "Defeat 5 Dust Wraiths.", "Hunting"], [240, "kill", "sc:dust_wraith", 10, "Defeat 10 Dust Wraiths.", "Hunting"], [241, "kill", "sc:dust_wraith", 25, "Defeat 25 Dust Wraiths.", "Hunting"], [242, "kill", "sc:coil_serpent", 1, "Defeat 1 Coil Serpents.", "Hunting"], [243, "kill", "sc:coil_serpent", 5, "Defeat 5 Coil Serpents.", "Hunting"], [244, "kill", "sc:coil_serpent", 10, "Defeat 10 Coil Serpents.", "Hunting"], [245, "kill", "sc:coil_serpent", 25, "Defeat 25 Coil Serpents.", "Hunting"], [246, "kill", "sc:prism_beetle", 1, "Defeat 1 Prism Beetles.", "Hunting"], [247, "kill", "sc:prism_beetle", 5, "Defeat 5 Prism Beetles.", "Hunting"], [248, "kill", "sc:prism_beetle", 10, "Defeat 10 Prism Beetles.", "Hunting"], [249, "kill", "sc:prism_beetle", 25, "Defeat 25 Prism Beetles.", "Hunting"], [250, "kill", "sc:orbit_drone", 1, "Defeat 1 Orbit Drones.", "Hunting"], [251, "kill", "sc:orbit_drone", 5, "Defeat 5 Orbit Drones.", "Hunting"], [252, "kill", "sc:orbit_drone", 10, "Defeat 10 Orbit Drones.", "Hunting"], [253, "kill", "sc:orbit_drone", 25, "Defeat 25 Orbit Drones.", "Hunting"], [254, "kill", "sc:core_titan", 1, "Defeat 1 Core Titans.", "Hunting"], [255, "kill", "sc:core_titan", 5, "Defeat 5 Core Titans.", "Hunting"], [256, "kill", "sc:core_titan", 10, "Defeat 10 Core Titans.", "Hunting"], [257, "kill", "sc:core_titan", 25, "Defeat 25 Core Titans.", "Hunting"], [258, "kill", "sc:filament_leech", 1, "Defeat 1 Filament Leeches.", "Hunting"], [259, "kill", "sc:filament_leech", 5, "Defeat 5 Filament Leeches.", "Hunting"], [260, "kill", "sc:filament_leech", 10, "Defeat 10 Filament Leeches.", "Hunting"], [261, "kill", "sc:filament_leech", 25, "Defeat 25 Filament Leeches.", "Hunting"], [262, "kill", "sc:aurora_sprite", 1, "Defeat 1 Aurora Sprites.", "Hunting"], [263, "kill", "sc:aurora_sprite", 5, "Defeat 5 Aurora Sprites.", "Hunting"], [264, "kill", "sc:aurora_sprite", 10, "Defeat 10 Aurora Sprites.", "Hunting"], [265, "kill", "sc:aurora_sprite", 25, "Defeat 25 Aurora Sprites.", "Hunting"], [266, "kill", "sc:scrap_golem", 1, "Defeat 1 Scrap Golems.", "Hunting"], [267, "kill", "sc:scrap_golem", 5, "Defeat 5 Scrap Golems.", "Hunting"], [268, "kill", "sc:scrap_golem", 10, "Defeat 10 Scrap Golems.", "Hunting"], [269, "kill", "sc:scrap_golem", 25, "Defeat 25 Scrap Golems.", "Hunting"], [270, "kill", "sc:comet_hound", 1, "Defeat 1 Comet Hounds.", "Hunting"], [271, "kill", "sc:comet_hound", 5, "Defeat 5 Comet Hounds.", "Hunting"], [272, "kill", "sc:comet_hound", 10, "Defeat 10 Comet Hounds.", "Hunting"], [273, "kill", "sc:comet_hound", 25, "Defeat 25 Comet Hounds.", "Hunting"], [274, "kill", "sc:void_moth", 1, "Defeat 1 Void Moths.", "Hunting"], [275, "kill", "sc:void_moth", 5, "Defeat 5 Void Moths.", "Hunting"], [276, "kill", "sc:void_moth", 10, "Defeat 10 Void Moths.", "Hunting"], [277, "kill", "sc:void_moth", 25, "Defeat 25 Void Moths.", "Hunting"], [278, "kill", "sc:helix_sentry", 1, "Defeat 1 Helix Sentries.", "Hunting"], [279, "kill", "sc:helix_sentry", 5, "Defeat 5 Helix Sentries.", "Hunting"], [280, "kill", "sc:helix_sentry", 10, "Defeat 10 Helix Sentries.", "Hunting"], [281, "kill", "sc:helix_sentry", 25, "Defeat 25 Helix Sentries.", "Hunting"], [282, "killany", "sc", 10, "Defeat 10 Stellar mobs of any kind.", "Hunting"], [283, "killany", "sc", 25, "Defeat 25 Stellar mobs of any kind.", "Hunting"], [284, "killany", "sc", 50, "Defeat 50 Stellar mobs of any kind.", "Hunting"], [285, "killany", "sc", 100, "Defeat 100 Stellar mobs of any kind.", "Hunting"], [286, "killany", "sc", 200, "Defeat 200 Stellar mobs of any kind.", "Hunting"], [287, "have", "sc:relay_coil", 1, "Craft Relay Coils.", "Machines"], [288, "place", "sc:relay_coil", 4, "Place 4 Relay Coils.", "Machines"], [289, "place", "sc:relay_coil", 16, "Place 16 Relay Coils.", "Machines"], [290, "have", "sc:capacitor_bank", 1, "Craft Capacitor Banks.", "Machines"], [291, "place", "sc:capacitor_bank", 4, "Place 4 Capacitor Banks.", "Machines"], [292, "place", "sc:capacitor_bank", 16, "Place 16 Capacitor Banks.", "Machines"], [293, "have", "sc:rune_altar", 1, "Craft Rune Altars.", "Machines"], [294, "place", "sc:rune_altar", 4, "Place 4 Rune Altars.", "Machines"], [295, "place", "sc:rune_altar", 16, "Place 16 Rune Altars.", "Machines"], [296, "have", "sc:signal_pylon", 1, "Craft Signal Pylons.", "Machines"], [297, "place", "sc:signal_pylon", 4, "Place 4 Signal Pylons.", "Machines"], [298, "place", "sc:signal_pylon", 16, "Place 16 Signal Pylons.", "Machines"], [299, "have", "sc:void_grate", 1, "Craft Void Grates.", "Machines"], [300, "place", "sc:void_grate", 4, "Place 4 Void Grates.", "Machines"], [301, "place", "sc:void_grate", 16, "Place 16 Void Grates.", "Machines"], [302, "have", "sc:star_tile", 1, "Craft Star Tiles.", "Machines"], [303, "place", "sc:star_tile", 4, "Place 4 Star Tiles.", "Machines"], [304, "place", "sc:star_tile", 16, "Place 16 Star Tiles.", "Machines"], [305, "have", "sc:ion_vent", 1, "Craft Ion Vents.", "Machines"], [306, "place", "sc:ion_vent", 4, "Place 4 Ion Vents.", "Machines"], [307, "place", "sc:ion_vent", 16, "Place 16 Ion Vents.", "Machines"], [308, "have", "sc:phase_pane_block", 1, "Craft Phase Pane Blocks.", "Machines"], [309, "place", "sc:phase_pane_block", 4, "Place 4 Phase Pane Blocks.", "Machines"], [310, "place", "sc:phase_pane_block", 16, "Place 16 Phase Pane Blocks.", "Machines"], [311, "have", "sc:memory_lattice", 1, "Craft Memory Lattice.", "Machines"], [312, "place", "sc:memory_lattice", 4, "Place 4 Memory Lattice.", "Machines"], [313, "place", "sc:memory_lattice", 16, "Place 16 Memory Lattice.", "Machines"], [314, "have", "sc:gravity_plate", 1, "Craft Gravity Plates.", "Machines"], [315, "place", "sc:gravity_plate", 4, "Place 4 Gravity Plates.", "Machines"], [316, "place", "sc:gravity_plate", 16, "Place 16 Gravity Plates.", "Machines"], [317, "have", "sc:echo_stone", 1, "Craft Echo Stone.", "Machines"], [318, "place", "sc:echo_stone", 4, "Place 4 Echo Stone.", "Machines"], [319, "place", "sc:echo_stone", 16, "Place 16 Echo Stone.", "Machines"], [320, "have", "sc:pulse_brick", 1, "Craft Pulse Bricks.", "Machines"], [321, "place", "sc:pulse_brick", 4, "Place 4 Pulse Bricks.", "Machines"], [322, "place", "sc:pulse_brick", 16, "Place 16 Pulse Bricks.", "Machines"], [323, "have", "sc:aurora_glass", 1, "Craft Aurora Glass.", "Machines"], [324, "place", "sc:aurora_glass", 4, "Place 4 Aurora Glass.", "Machines"], [325, "place", "sc:aurora_glass", 16, "Place 16 Aurora Glass.", "Machines"], [326, "have", "sc:scrap_plating", 1, "Craft Scrap Plating.", "Machines"], [327, "place", "sc:scrap_plating", 4, "Place 4 Scrap Plating.", "Machines"], [328, "place", "sc:scrap_plating", 16, "Place 16 Scrap Plating.", "Machines"], [329, "have", "sc:gilded_circuit", 1, "Craft Gilded Circuits.", "Machines"], [330, "place", "sc:gilded_circuit", 4, "Place 4 Gilded Circuits.", "Machines"], [331, "place", "sc:gilded_circuit", 16, "Place 16 Gilded Circuits.", "Machines"], [332, "have", "sc:null_lamp", 1, "Craft Null Lamps.", "Machines"], [333, "place", "sc:null_lamp", 4, "Place 4 Null Lamps.", "Machines"], [334, "place", "sc:null_lamp", 16, "Place 16 Null Lamps.", "Machines"], [335, "have", "sc:helix_pillar", 1, "Craft Helix Pillars.", "Machines"], [336, "place", "sc:helix_pillar", 4, "Place 4 Helix Pillars.", "Machines"], [337, "place", "sc:helix_pillar", 16, "Place 16 Helix Pillars.", "Machines"], [338, "have", "sc:comet_crate", 1, "Craft Comet Crates.", "Machines"], [339, "place", "sc:comet_crate", 4, "Place 4 Comet Crates.", "Machines"], [340, "place", "sc:comet_crate", 16, "Place 16 Comet Crates.", "Machines"], [341, "have", "sc:filament_mesh", 1, "Craft Filament Mesh.", "Machines"], [342, "place", "sc:filament_mesh", 4, "Place 4 Filament Mesh.", "Machines"], [343, "place", "sc:filament_mesh", 16, "Place 16 Filament Mesh.", "Machines"], [344, "have", "sc:ward_stone", 1, "Craft Ward Stone.", "Machines"], [345, "place", "sc:ward_stone", 4, "Place 4 Ward Stone.", "Machines"], [346, "place", "sc:ward_stone", 16, "Place 16 Ward Stone.", "Machines"], [347, "have", "sc:repair_gel", 1, "Craft Repair Gel.", "Devices"], [348, "have", "sc:aether_apple", 1, "Craft an Aether Apple.", "Devices"], [349, "have", "sc:arc_wand", 1, "Craft an Arc Wand.", "Devices"], [350, "have", "sc:frost_wand", 1, "Craft a Frost Wand.", "Devices"], [351, "have", "sc:solar_wand", 1, "Craft a Solar Wand.", "Devices"], [352, "have", "sc:grave_wand", 1, "Craft a Grave Wand.", "Devices"], [353, "have", "sc:hover_boots", 1, "Craft Hover Boots.", "Devices"], [354, "have", "sc:phase_sword", 1, "Craft a Phase Sword.", "Devices"], [355, "have", "sc:phase_pickaxe", 1, "Craft a Phase Pickaxe.", "Devices"], [356, "have", "sc:quest_codex", 1, "Craft a Stellar Codex.", "Devices"], [357, "have", "sc:node_key", 1, "Craft a Node Key.", "Devices"], [358, "have", "sc:pulse_charm", 1, "Craft a Pulse Charm.", "Devices"], [359, "have", "sc:ward_charm", 1, "Craft a Ward Charm.", "Devices"], [360, "have", "sc:haste_charm", 1, "Craft a Haste Charm.", "Devices"], [361, "have", "sc:glow_charm", 1, "Craft a Glow Charm.", "Devices"], [362, "have", "sc:leap_charm", 1, "Craft a Leap Charm.", "Devices"], [363, "have", "sc:feast_charm", 1, "Craft a Feast Charm.", "Devices"], [364, "have", "sc:charged_cell", 1, "Craft a Charged Cell.", "Devices"], [365, "have", "sc:ion_battery", 1, "Craft an Ion Battery.", "Devices"], [366, "have", "sc:silk_spool", 1, "Craft a Silk Spool.", "Devices"], [367, "have", "sc:star_thread", 1, "Craft Star Thread.", "Devices"], [368, "have", "sc:comet_chip", 1, "Craft a Comet Chip.", "Devices"], [369, "have", "sc:rune_ink", 1, "Craft Rune Ink.", "Devices"], [370, "have", "sc:orbit_map", 1, "Craft an Orbit Map.", "Devices"], [371, "have", "sc:beacon_seed", 1, "Craft a Beacon Seed.", "Devices"], [372, "have", "sc:echo_bell", 1, "Craft an Echo Bell.", "Devices"], [373, "have", "sc:null_flask", 1, "Craft a Null Flask.", "Devices"], [374, "have", "sc:broken_relay", 1, "Craft a Broken Relay.", "Devices"], [375, "eat", "sc:aether_apple", 1, "Eat an Aether Apple.", "Devices"], [376, "eat", "sc:aether_apple", 5, "Eat 5 Aether Apples.", "Devices"], [377, "wand", "sc:arc_wand", 1, "Land 1 Arc Wand hits.", "Devices"], [378, "wand", "sc:arc_wand", 5, "Land 5 Arc Wand hits.", "Devices"], [379, "wand", "sc:arc_wand", 15, "Land 15 Arc Wand hits.", "Devices"], [380, "wand", "sc:arc_wand", 40, "Land 40 Arc Wand hits.", "Devices"], [381, "wand", "sc:frost_wand", 1, "Land 1 Frost Wand hits.", "Devices"], [382, "wand", "sc:frost_wand", 5, "Land 5 Frost Wand hits.", "Devices"], [383, "wand", "sc:frost_wand", 15, "Land 15 Frost Wand hits.", "Devices"], [384, "wand", "sc:frost_wand", 40, "Land 40 Frost Wand hits.", "Devices"], [385, "wand", "sc:solar_wand", 1, "Land 1 Solar Wand hits.", "Devices"], [386, "wand", "sc:solar_wand", 5, "Land 5 Solar Wand hits.", "Devices"], [387, "wand", "sc:solar_wand", 15, "Land 15 Solar Wand hits.", "Devices"], [388, "wand", "sc:solar_wand", 40, "Land 40 Solar Wand hits.", "Devices"], [389, "wand", "sc:grave_wand", 1, "Land 1 Grave Wand hits.", "Devices"], [390, "wand", "sc:grave_wand", 5, "Land 5 Grave Wand hits.", "Devices"], [391, "wand", "sc:grave_wand", 15, "Land 15 Grave Wand hits.", "Devices"], [392, "wand", "sc:grave_wand", 40, "Land 40 Grave Wand hits.", "Devices"]];
+const QUESTS = [[0,"have","sc:dust_grit",8,"Collect 8 Dust Grit.","Dust tier"],[1,"have","sc:dust_grit",32,"Collect 32 Dust Grit.","Dust tier"],[2,"have","sc:dust_grit",64,"Collect 64 Dust Grit.","Dust tier"],[393,"have","sc:dust_grit",4,"Collect 4 Dust Grit to refine your first Dust Fragments.","Dust tier"],[394,"have","sc:dust_fragment",1,"Compress 4 Dust Grit into a Dust Fragment.","Dust tier"],[395,"have","sc:dust_workbench",1,"Craft your first Dust Workbench from 4 Dust Fragments.","Dust tier"],[3,"have","sc:dust_gem",1,"Craft a Dust Gem.","Dust tier"],[4,"have","sc:dust_gem",4,"Have 4 Dust Gems at once.","Dust tier"],[5,"have","sc:dust_gem",9,"Have 9 Dust Gems at once.","Dust tier"],[6,"have","sc:dust_block",1,"Craft a Block of Dust.","Dust tier"],[7,"have","sc:dust_block",8,"Have 8 Blocks of Dust.","Dust tier"],[8,"have","sc:dust_bricks",16,"Craft 16 Dust Bricks.","Dust tier"],[9,"have","sc:dust_bricks",64,"Have 64 Dust Bricks.","Dust tier"],[10,"have","sc:dust_lamp",4,"Craft 4 Dust Lamps.","Dust tier"],[11,"have","sc:dust_glass",8,"Craft 8 Dust Glass.","Dust tier"],[12,"have","sc:dust_ration",4,"Craft 4 Dust Rations.","Dust tier"],[13,"have","sc:dust_sword",1,"Craft a Dust Sword.","Dust tier"],[14,"have","sc:dust_pickaxe",1,"Craft a Dust Pickaxe.","Dust tier"],[15,"have","sc:dust_axe",1,"Craft a Dust Axe.","Dust tier"],[16,"have","sc:dust_shovel",1,"Craft a Dust Shovel.","Dust tier"],[17,"have","sc:dust_hoe",1,"Craft a Dust Hoe.","Dust tier"],[18,"have","sc:dust_helmet",1,"Craft a Dust Helmet.","Dust tier"],[19,"have","sc:dust_chestplate",1,"Craft a Dust Chestplate.","Dust tier"],[20,"have","sc:dust_leggings",1,"Craft a Dust Leggings.","Dust tier"],[21,"have","sc:dust_boots",1,"Craft a Dust Boots.","Dust tier"],[22,"have_all","sc:dust_helmet,sc:dust_chestplate,sc:dust_leggings,sc:dust_boots",1,"Own a full set of Dust armor at the same time.","Dust tier"],[23,"eat","sc:dust_ration",1,"Eat a Dust Ration.","Dust tier"],[24,"eat","sc:dust_ration",5,"Eat 5 Dust Rations.","Dust tier"],[25,"place","sc:dust_bricks",16,"Place 16 Dust Bricks.","Dust tier"],[26,"place","sc:dust_bricks",64,"Place 64 Dust Bricks.","Dust tier"],[27,"place","sc:dust_lamp",8,"Place 8 Dust Lamps.","Dust tier"],[28,"place","sc:dust_block",8,"Place 8 Blocks of Dust.","Dust tier"],[29,"place","sc:dust_glass",16,"Place 16 Dust Glass.","Dust tier"],[30,"have","sc:shard_grit",8,"Collect 8 Shard Grit.","Shard tier"],[31,"have","sc:shard_grit",32,"Collect 32 Shard Grit.","Shard tier"],[32,"have","sc:shard_grit",64,"Collect 64 Shard Grit.","Shard tier"],[33,"have","sc:shard_gem",1,"Craft a Shard Gem.","Shard tier"],[34,"have","sc:shard_gem",4,"Have 4 Shard Gems at once.","Shard tier"],[35,"have","sc:shard_gem",9,"Have 9 Shard Gems at once.","Shard tier"],[36,"have","sc:shard_block",1,"Craft a Block of Shard.","Shard tier"],[37,"have","sc:shard_block",8,"Have 8 Blocks of Shard.","Shard tier"],[38,"have","sc:shard_bricks",16,"Craft 16 Shard Bricks.","Shard tier"],[39,"have","sc:shard_bricks",64,"Have 64 Shard Bricks.","Shard tier"],[40,"have","sc:shard_lamp",4,"Craft 4 Shard Lamps.","Shard tier"],[41,"have","sc:shard_glass",8,"Craft 8 Shard Glass.","Shard tier"],[42,"have","sc:shard_ration",4,"Craft 4 Shard Rations.","Shard tier"],[43,"have","sc:shard_sword",1,"Craft a Shard Sword.","Shard tier"],[44,"have","sc:shard_pickaxe",1,"Craft a Shard Pickaxe.","Shard tier"],[45,"have","sc:shard_axe",1,"Craft a Shard Axe.","Shard tier"],[46,"have","sc:shard_shovel",1,"Craft a Shard Shovel.","Shard tier"],[47,"have","sc:shard_hoe",1,"Craft a Shard Hoe.","Shard tier"],[48,"have","sc:shard_helmet",1,"Craft a Shard Helmet.","Shard tier"],[49,"have","sc:shard_chestplate",1,"Craft a Shard Chestplate.","Shard tier"],[50,"have","sc:shard_leggings",1,"Craft a Shard Leggings.","Shard tier"],[51,"have","sc:shard_boots",1,"Craft a Shard Boots.","Shard tier"],[52,"have_all","sc:shard_helmet,sc:shard_chestplate,sc:shard_leggings,sc:shard_boots",1,"Own a full set of Shard armor at the same time.","Shard tier"],[53,"eat","sc:shard_ration",1,"Eat a Shard Ration.","Shard tier"],[54,"eat","sc:shard_ration",5,"Eat 5 Shard Rations.","Shard tier"],[55,"place","sc:shard_bricks",16,"Place 16 Shard Bricks.","Shard tier"],[56,"place","sc:shard_bricks",64,"Place 64 Shard Bricks.","Shard tier"],[57,"place","sc:shard_lamp",8,"Place 8 Shard Lamps.","Shard tier"],[58,"place","sc:shard_block",8,"Place 8 Blocks of Shard.","Shard tier"],[59,"place","sc:shard_glass",16,"Place 16 Shard Glass.","Shard tier"],[60,"have","sc:lumen_grit",8,"Collect 8 Lumen Grit.","Lumen tier"],[61,"have","sc:lumen_grit",32,"Collect 32 Lumen Grit.","Lumen tier"],[62,"have","sc:lumen_grit",64,"Collect 64 Lumen Grit.","Lumen tier"],[63,"have","sc:lumen_gem",1,"Craft a Lumen Gem.","Lumen tier"],[64,"have","sc:lumen_gem",4,"Have 4 Lumen Gems at once.","Lumen tier"],[65,"have","sc:lumen_gem",9,"Have 9 Lumen Gems at once.","Lumen tier"],[66,"have","sc:lumen_block",1,"Craft a Block of Lumen.","Lumen tier"],[67,"have","sc:lumen_block",8,"Have 8 Blocks of Lumen.","Lumen tier"],[68,"have","sc:lumen_bricks",16,"Craft 16 Lumen Bricks.","Lumen tier"],[69,"have","sc:lumen_bricks",64,"Have 64 Lumen Bricks.","Lumen tier"],[70,"have","sc:lumen_lamp",4,"Craft 4 Lumen Lamps.","Lumen tier"],[71,"have","sc:lumen_glass",8,"Craft 8 Lumen Glass.","Lumen tier"],[72,"have","sc:lumen_ration",4,"Craft 4 Lumen Rations.","Lumen tier"],[73,"have","sc:lumen_sword",1,"Craft a Lumen Sword.","Lumen tier"],[74,"have","sc:lumen_pickaxe",1,"Craft a Lumen Pickaxe.","Lumen tier"],[75,"have","sc:lumen_axe",1,"Craft a Lumen Axe.","Lumen tier"],[76,"have","sc:lumen_shovel",1,"Craft a Lumen Shovel.","Lumen tier"],[77,"have","sc:lumen_hoe",1,"Craft a Lumen Hoe.","Lumen tier"],[78,"have","sc:lumen_helmet",1,"Craft a Lumen Helmet.","Lumen tier"],[79,"have","sc:lumen_chestplate",1,"Craft a Lumen Chestplate.","Lumen tier"],[80,"have","sc:lumen_leggings",1,"Craft a Lumen Leggings.","Lumen tier"],[81,"have","sc:lumen_boots",1,"Craft a Lumen Boots.","Lumen tier"],[82,"have_all","sc:lumen_helmet,sc:lumen_chestplate,sc:lumen_leggings,sc:lumen_boots",1,"Own a full set of Lumen armor at the same time.","Lumen tier"],[83,"eat","sc:lumen_ration",1,"Eat a Lumen Ration.","Lumen tier"],[84,"eat","sc:lumen_ration",5,"Eat 5 Lumen Rations.","Lumen tier"],[85,"place","sc:lumen_bricks",16,"Place 16 Lumen Bricks.","Lumen tier"],[86,"place","sc:lumen_bricks",64,"Place 64 Lumen Bricks.","Lumen tier"],[87,"place","sc:lumen_lamp",8,"Place 8 Lumen Lamps.","Lumen tier"],[88,"place","sc:lumen_block",8,"Place 8 Blocks of Lumen.","Lumen tier"],[89,"place","sc:lumen_glass",16,"Place 16 Lumen Glass.","Lumen tier"],[90,"have","sc:circuit_grit",8,"Collect 8 Circuit Grit.","Circuit tier"],[91,"have","sc:circuit_grit",32,"Collect 32 Circuit Grit.","Circuit tier"],[92,"have","sc:circuit_grit",64,"Collect 64 Circuit Grit.","Circuit tier"],[93,"have","sc:circuit_gem",1,"Craft a Circuit Gem.","Circuit tier"],[94,"have","sc:circuit_gem",4,"Have 4 Circuit Gems at once.","Circuit tier"],[95,"have","sc:circuit_gem",9,"Have 9 Circuit Gems at once.","Circuit tier"],[96,"have","sc:circuit_block",1,"Craft a Block of Circuit.","Circuit tier"],[97,"have","sc:circuit_block",8,"Have 8 Blocks of Circuit.","Circuit tier"],[98,"have","sc:circuit_bricks",16,"Craft 16 Circuit Bricks.","Circuit tier"],[99,"have","sc:circuit_bricks",64,"Have 64 Circuit Bricks.","Circuit tier"],[100,"have","sc:circuit_lamp",4,"Craft 4 Circuit Lamps.","Circuit tier"],[101,"have","sc:circuit_glass",8,"Craft 8 Circuit Glass.","Circuit tier"],[102,"have","sc:circuit_ration",4,"Craft 4 Circuit Rations.","Circuit tier"],[103,"have","sc:circuit_sword",1,"Craft a Circuit Sword.","Circuit tier"],[104,"have","sc:circuit_pickaxe",1,"Craft a Circuit Pickaxe.","Circuit tier"],[105,"have","sc:circuit_axe",1,"Craft a Circuit Axe.","Circuit tier"],[106,"have","sc:circuit_shovel",1,"Craft a Circuit Shovel.","Circuit tier"],[107,"have","sc:circuit_hoe",1,"Craft a Circuit Hoe.","Circuit tier"],[108,"have","sc:circuit_helmet",1,"Craft a Circuit Helmet.","Circuit tier"],[109,"have","sc:circuit_chestplate",1,"Craft a Circuit Chestplate.","Circuit tier"],[110,"have","sc:circuit_leggings",1,"Craft a Circuit Leggings.","Circuit tier"],[111,"have","sc:circuit_boots",1,"Craft a Circuit Boots.","Circuit tier"],[112,"have_all","sc:circuit_helmet,sc:circuit_chestplate,sc:circuit_leggings,sc:circuit_boots",1,"Own a full set of Circuit armor at the same time.","Circuit tier"],[113,"eat","sc:circuit_ration",1,"Eat a Circuit Ration.","Circuit tier"],[114,"eat","sc:circuit_ration",5,"Eat 5 Circuit Rations.","Circuit tier"],[115,"place","sc:circuit_bricks",16,"Place 16 Circuit Bricks.","Circuit tier"],[116,"place","sc:circuit_bricks",64,"Place 64 Circuit Bricks.","Circuit tier"],[117,"place","sc:circuit_lamp",8,"Place 8 Circuit Lamps.","Circuit tier"],[118,"place","sc:circuit_block",8,"Place 8 Blocks of Circuit.","Circuit tier"],[119,"place","sc:circuit_glass",16,"Place 16 Circuit Glass.","Circuit tier"],[120,"have","sc:prism_grit",8,"Collect 8 Prism Grit.","Prism tier"],[121,"have","sc:prism_grit",32,"Collect 32 Prism Grit.","Prism tier"],[122,"have","sc:prism_grit",64,"Collect 64 Prism Grit.","Prism tier"],[123,"have","sc:prism_gem",1,"Craft a Prism Gem.","Prism tier"],[124,"have","sc:prism_gem",4,"Have 4 Prism Gems at once.","Prism tier"],[125,"have","sc:prism_gem",9,"Have 9 Prism Gems at once.","Prism tier"],[126,"have","sc:prism_block",1,"Craft a Block of Prism.","Prism tier"],[127,"have","sc:prism_block",8,"Have 8 Blocks of Prism.","Prism tier"],[128,"have","sc:prism_bricks",16,"Craft 16 Prism Bricks.","Prism tier"],[129,"have","sc:prism_bricks",64,"Have 64 Prism Bricks.","Prism tier"],[130,"have","sc:prism_lamp",4,"Craft 4 Prism Lamps.","Prism tier"],[131,"have","sc:prism_glass",8,"Craft 8 Prism Glass.","Prism tier"],[132,"have","sc:prism_ration",4,"Craft 4 Prism Rations.","Prism tier"],[133,"have","sc:prism_sword",1,"Craft a Prism Sword.","Prism tier"],[134,"have","sc:prism_pickaxe",1,"Craft a Prism Pickaxe.","Prism tier"],[135,"have","sc:prism_axe",1,"Craft a Prism Axe.","Prism tier"],[136,"have","sc:prism_shovel",1,"Craft a Prism Shovel.","Prism tier"],[137,"have","sc:prism_hoe",1,"Craft a Prism Hoe.","Prism tier"],[138,"have","sc:prism_helmet",1,"Craft a Prism Helmet.","Prism tier"],[139,"have","sc:prism_chestplate",1,"Craft a Prism Chestplate.","Prism tier"],[140,"have","sc:prism_leggings",1,"Craft a Prism Leggings.","Prism tier"],[141,"have","sc:prism_boots",1,"Craft a Prism Boots.","Prism tier"],[142,"have_all","sc:prism_helmet,sc:prism_chestplate,sc:prism_leggings,sc:prism_boots",1,"Own a full set of Prism armor at the same time.","Prism tier"],[143,"eat","sc:prism_ration",1,"Eat a Prism Ration.","Prism tier"],[144,"eat","sc:prism_ration",5,"Eat 5 Prism Rations.","Prism tier"],[145,"place","sc:prism_bricks",16,"Place 16 Prism Bricks.","Prism tier"],[146,"place","sc:prism_bricks",64,"Place 64 Prism Bricks.","Prism tier"],[147,"place","sc:prism_lamp",8,"Place 8 Prism Lamps.","Prism tier"],[148,"place","sc:prism_block",8,"Place 8 Blocks of Prism.","Prism tier"],[149,"place","sc:prism_glass",16,"Place 16 Prism Glass.","Prism tier"],[150,"have","sc:orbit_grit",8,"Collect 8 Orbit Grit.","Orbit tier"],[151,"have","sc:orbit_grit",32,"Collect 32 Orbit Grit.","Orbit tier"],[152,"have","sc:orbit_grit",64,"Collect 64 Orbit Grit.","Orbit tier"],[153,"have","sc:orbit_gem",1,"Craft a Orbit Gem.","Orbit tier"],[154,"have","sc:orbit_gem",4,"Have 4 Orbit Gems at once.","Orbit tier"],[155,"have","sc:orbit_gem",9,"Have 9 Orbit Gems at once.","Orbit tier"],[156,"have","sc:orbit_block",1,"Craft a Block of Orbit.","Orbit tier"],[157,"have","sc:orbit_block",8,"Have 8 Blocks of Orbit.","Orbit tier"],[158,"have","sc:orbit_bricks",16,"Craft 16 Orbit Bricks.","Orbit tier"],[159,"have","sc:orbit_bricks",64,"Have 64 Orbit Bricks.","Orbit tier"],[160,"have","sc:orbit_lamp",4,"Craft 4 Orbit Lamps.","Orbit tier"],[161,"have","sc:orbit_glass",8,"Craft 8 Orbit Glass.","Orbit tier"],[162,"have","sc:orbit_ration",4,"Craft 4 Orbit Rations.","Orbit tier"],[163,"have","sc:orbit_sword",1,"Craft a Orbit Sword.","Orbit tier"],[164,"have","sc:orbit_pickaxe",1,"Craft a Orbit Pickaxe.","Orbit tier"],[165,"have","sc:orbit_axe",1,"Craft a Orbit Axe.","Orbit tier"],[166,"have","sc:orbit_shovel",1,"Craft a Orbit Shovel.","Orbit tier"],[167,"have","sc:orbit_hoe",1,"Craft a Orbit Hoe.","Orbit tier"],[168,"have","sc:orbit_helmet",1,"Craft a Orbit Helmet.","Orbit tier"],[169,"have","sc:orbit_chestplate",1,"Craft a Orbit Chestplate.","Orbit tier"],[170,"have","sc:orbit_leggings",1,"Craft a Orbit Leggings.","Orbit tier"],[171,"have","sc:orbit_boots",1,"Craft a Orbit Boots.","Orbit tier"],[172,"have_all","sc:orbit_helmet,sc:orbit_chestplate,sc:orbit_leggings,sc:orbit_boots",1,"Own a full set of Orbit armor at the same time.","Orbit tier"],[173,"eat","sc:orbit_ration",1,"Eat a Orbit Ration.","Orbit tier"],[174,"eat","sc:orbit_ration",5,"Eat 5 Orbit Rations.","Orbit tier"],[175,"place","sc:orbit_bricks",16,"Place 16 Orbit Bricks.","Orbit tier"],[176,"place","sc:orbit_bricks",64,"Place 64 Orbit Bricks.","Orbit tier"],[177,"place","sc:orbit_lamp",8,"Place 8 Orbit Lamps.","Orbit tier"],[178,"place","sc:orbit_block",8,"Place 8 Blocks of Orbit.","Orbit tier"],[179,"place","sc:orbit_glass",16,"Place 16 Orbit Glass.","Orbit tier"],[180,"have","sc:titan_grit",8,"Collect 8 Titan Grit.","Titan tier"],[181,"have","sc:titan_grit",32,"Collect 32 Titan Grit.","Titan tier"],[182,"have","sc:titan_grit",64,"Collect 64 Titan Grit.","Titan tier"],[183,"have","sc:titan_gem",1,"Craft a Titan Gem.","Titan tier"],[184,"have","sc:titan_gem",4,"Have 4 Titan Gems at once.","Titan tier"],[185,"have","sc:titan_gem",9,"Have 9 Titan Gems at once.","Titan tier"],[186,"have","sc:titan_block",1,"Craft a Block of Titan.","Titan tier"],[187,"have","sc:titan_block",8,"Have 8 Blocks of Titan.","Titan tier"],[188,"have","sc:titan_bricks",16,"Craft 16 Titan Bricks.","Titan tier"],[189,"have","sc:titan_bricks",64,"Have 64 Titan Bricks.","Titan tier"],[190,"have","sc:titan_lamp",4,"Craft 4 Titan Lamps.","Titan tier"],[191,"have","sc:titan_glass",8,"Craft 8 Titan Glass.","Titan tier"],[192,"have","sc:titan_ration",4,"Craft 4 Titan Rations.","Titan tier"],[193,"have","sc:titan_sword",1,"Craft a Titan Sword.","Titan tier"],[194,"have","sc:titan_pickaxe",1,"Craft a Titan Pickaxe.","Titan tier"],[195,"have","sc:titan_axe",1,"Craft a Titan Axe.","Titan tier"],[196,"have","sc:titan_shovel",1,"Craft a Titan Shovel.","Titan tier"],[197,"have","sc:titan_hoe",1,"Craft a Titan Hoe.","Titan tier"],[198,"have","sc:titan_helmet",1,"Craft a Titan Helmet.","Titan tier"],[199,"have","sc:titan_chestplate",1,"Craft a Titan Chestplate.","Titan tier"],[200,"have","sc:titan_leggings",1,"Craft a Titan Leggings.","Titan tier"],[201,"have","sc:titan_boots",1,"Craft a Titan Boots.","Titan tier"],[202,"have_all","sc:titan_helmet,sc:titan_chestplate,sc:titan_leggings,sc:titan_boots",1,"Own a full set of Titan armor at the same time.","Titan tier"],[203,"eat","sc:titan_ration",1,"Eat a Titan Ration.","Titan tier"],[204,"eat","sc:titan_ration",5,"Eat 5 Titan Rations.","Titan tier"],[205,"place","sc:titan_bricks",16,"Place 16 Titan Bricks.","Titan tier"],[206,"place","sc:titan_bricks",64,"Place 64 Titan Bricks.","Titan tier"],[207,"place","sc:titan_lamp",8,"Place 8 Titan Lamps.","Titan tier"],[208,"place","sc:titan_block",8,"Place 8 Blocks of Titan.","Titan tier"],[209,"place","sc:titan_glass",16,"Place 16 Titan Glass.","Titan tier"],[210,"kill","sc:circuit_wisp",1,"Defeat 1 Circuit Wisps.","Hunting"],[211,"kill","sc:circuit_wisp",5,"Defeat 5 Circuit Wisps.","Hunting"],[212,"kill","sc:circuit_wisp",10,"Defeat 10 Circuit Wisps.","Hunting"],[213,"kill","sc:circuit_wisp",25,"Defeat 25 Circuit Wisps.","Hunting"],[214,"kill","sc:forge_sentinel",1,"Defeat 1 Forge Sentinels.","Hunting"],[215,"kill","sc:forge_sentinel",5,"Defeat 5 Forge Sentinels.","Hunting"],[216,"kill","sc:forge_sentinel",10,"Defeat 10 Forge Sentinels.","Hunting"],[217,"kill","sc:forge_sentinel",25,"Defeat 25 Forge Sentinels.","Hunting"],[218,"kill","sc:lumen_moth",1,"Defeat 1 Lumen Moths.","Hunting"],[219,"kill","sc:lumen_moth",5,"Defeat 5 Lumen Moths.","Hunting"],[220,"kill","sc:lumen_moth",10,"Defeat 10 Lumen Moths.","Hunting"],[221,"kill","sc:lumen_moth",25,"Defeat 25 Lumen Moths.","Hunting"],[222,"kill","sc:shard_crawler",1,"Defeat 1 Shard Crawlers.","Hunting"],[223,"kill","sc:shard_crawler",5,"Defeat 5 Shard Crawlers.","Hunting"],[224,"kill","sc:shard_crawler",10,"Defeat 10 Shard Crawlers.","Hunting"],[225,"kill","sc:shard_crawler",25,"Defeat 25 Shard Crawlers.","Hunting"],[226,"kill","sc:rune_stalker",1,"Defeat 1 Rune Stalkers.","Hunting"],[227,"kill","sc:rune_stalker",5,"Defeat 5 Rune Stalkers.","Hunting"],[228,"kill","sc:rune_stalker",10,"Defeat 10 Rune Stalkers.","Hunting"],[229,"kill","sc:rune_stalker",25,"Defeat 25 Rune Stalkers.","Hunting"],[230,"kill","sc:plasma_bat",1,"Defeat 1 Plasma Bats.","Hunting"],[231,"kill","sc:plasma_bat",5,"Defeat 5 Plasma Bats.","Hunting"],[232,"kill","sc:plasma_bat",10,"Defeat 10 Plasma Bats.","Hunting"],[233,"kill","sc:plasma_bat",25,"Defeat 25 Plasma Bats.","Hunting"],[234,"kill","sc:node_guardian",1,"Defeat 1 Node Guardians.","Hunting"],[235,"kill","sc:node_guardian",5,"Defeat 5 Node Guardians.","Hunting"],[236,"kill","sc:node_guardian",10,"Defeat 10 Node Guardians.","Hunting"],[237,"kill","sc:node_guardian",25,"Defeat 25 Node Guardians.","Hunting"],[238,"kill","sc:dust_wraith",1,"Defeat 1 Dust Wraiths.","Hunting"],[239,"kill","sc:dust_wraith",5,"Defeat 5 Dust Wraiths.","Hunting"],[240,"kill","sc:dust_wraith",10,"Defeat 10 Dust Wraiths.","Hunting"],[241,"kill","sc:dust_wraith",25,"Defeat 25 Dust Wraiths.","Hunting"],[242,"kill","sc:coil_serpent",1,"Defeat 1 Coil Serpents.","Hunting"],[243,"kill","sc:coil_serpent",5,"Defeat 5 Coil Serpents.","Hunting"],[244,"kill","sc:coil_serpent",10,"Defeat 10 Coil Serpents.","Hunting"],[245,"kill","sc:coil_serpent",25,"Defeat 25 Coil Serpents.","Hunting"],[246,"kill","sc:prism_beetle",1,"Defeat 1 Prism Beetles.","Hunting"],[247,"kill","sc:prism_beetle",5,"Defeat 5 Prism Beetles.","Hunting"],[248,"kill","sc:prism_beetle",10,"Defeat 10 Prism Beetles.","Hunting"],[249,"kill","sc:prism_beetle",25,"Defeat 25 Prism Beetles.","Hunting"],[250,"kill","sc:orbit_drone",1,"Defeat 1 Orbit Drones.","Hunting"],[251,"kill","sc:orbit_drone",5,"Defeat 5 Orbit Drones.","Hunting"],[252,"kill","sc:orbit_drone",10,"Defeat 10 Orbit Drones.","Hunting"],[253,"kill","sc:orbit_drone",25,"Defeat 25 Orbit Drones.","Hunting"],[254,"kill","sc:core_titan",1,"Defeat 1 Core Titans.","Hunting"],[255,"kill","sc:core_titan",5,"Defeat 5 Core Titans.","Hunting"],[256,"kill","sc:core_titan",10,"Defeat 10 Core Titans.","Hunting"],[257,"kill","sc:core_titan",25,"Defeat 25 Core Titans.","Hunting"],[258,"kill","sc:filament_leech",1,"Defeat 1 Filament Leeches.","Hunting"],[259,"kill","sc:filament_leech",5,"Defeat 5 Filament Leeches.","Hunting"],[260,"kill","sc:filament_leech",10,"Defeat 10 Filament Leeches.","Hunting"],[261,"kill","sc:filament_leech",25,"Defeat 25 Filament Leeches.","Hunting"],[262,"kill","sc:aurora_sprite",1,"Defeat 1 Aurora Sprites.","Hunting"],[263,"kill","sc:aurora_sprite",5,"Defeat 5 Aurora Sprites.","Hunting"],[264,"kill","sc:aurora_sprite",10,"Defeat 10 Aurora Sprites.","Hunting"],[265,"kill","sc:aurora_sprite",25,"Defeat 25 Aurora Sprites.","Hunting"],[266,"kill","sc:scrap_golem",1,"Defeat 1 Scrap Golems.","Hunting"],[267,"kill","sc:scrap_golem",5,"Defeat 5 Scrap Golems.","Hunting"],[268,"kill","sc:scrap_golem",10,"Defeat 10 Scrap Golems.","Hunting"],[269,"kill","sc:scrap_golem",25,"Defeat 25 Scrap Golems.","Hunting"],[270,"kill","sc:comet_hound",1,"Defeat 1 Comet Hounds.","Hunting"],[271,"kill","sc:comet_hound",5,"Defeat 5 Comet Hounds.","Hunting"],[272,"kill","sc:comet_hound",10,"Defeat 10 Comet Hounds.","Hunting"],[273,"kill","sc:comet_hound",25,"Defeat 25 Comet Hounds.","Hunting"],[274,"kill","sc:void_moth",1,"Defeat 1 Void Moths.","Hunting"],[275,"kill","sc:void_moth",5,"Defeat 5 Void Moths.","Hunting"],[276,"kill","sc:void_moth",10,"Defeat 10 Void Moths.","Hunting"],[277,"kill","sc:void_moth",25,"Defeat 25 Void Moths.","Hunting"],[278,"kill","sc:helix_sentry",1,"Defeat 1 Helix Sentries.","Hunting"],[279,"kill","sc:helix_sentry",5,"Defeat 5 Helix Sentries.","Hunting"],[280,"kill","sc:helix_sentry",10,"Defeat 10 Helix Sentries.","Hunting"],[281,"kill","sc:helix_sentry",25,"Defeat 25 Helix Sentries.","Hunting"],[282,"killany","sc",10,"Defeat 10 Stellar mobs of any kind.","Hunting"],[283,"killany","sc",25,"Defeat 25 Stellar mobs of any kind.","Hunting"],[284,"killany","sc",50,"Defeat 50 Stellar mobs of any kind.","Hunting"],[285,"killany","sc",100,"Defeat 100 Stellar mobs of any kind.","Hunting"],[286,"killany","sc",200,"Defeat 200 Stellar mobs of any kind.","Hunting"],[287,"have","sc:relay_coil",1,"Craft Relay Coils.","Machines"],[288,"place","sc:relay_coil",4,"Place 4 Relay Coils.","Machines"],[289,"place","sc:relay_coil",16,"Place 16 Relay Coils.","Machines"],[290,"have","sc:capacitor_bank",1,"Craft Capacitor Banks.","Machines"],[291,"place","sc:capacitor_bank",4,"Place 4 Capacitor Banks.","Machines"],[292,"place","sc:capacitor_bank",16,"Place 16 Capacitor Banks.","Machines"],[293,"have","sc:rune_altar",1,"Craft Rune Altars.","Machines"],[294,"place","sc:rune_altar",4,"Place 4 Rune Altars.","Machines"],[295,"place","sc:rune_altar",16,"Place 16 Rune Altars.","Machines"],[296,"have","sc:signal_pylon",1,"Craft Signal Pylons.","Machines"],[297,"place","sc:signal_pylon",4,"Place 4 Signal Pylons.","Machines"],[298,"place","sc:signal_pylon",16,"Place 16 Signal Pylons.","Machines"],[299,"have","sc:void_grate",1,"Craft Void Grates.","Machines"],[300,"place","sc:void_grate",4,"Place 4 Void Grates.","Machines"],[301,"place","sc:void_grate",16,"Place 16 Void Grates.","Machines"],[302,"have","sc:star_tile",1,"Craft Star Tiles.","Machines"],[303,"place","sc:star_tile",4,"Place 4 Star Tiles.","Machines"],[304,"place","sc:star_tile",16,"Place 16 Star Tiles.","Machines"],[305,"have","sc:ion_vent",1,"Craft Ion Vents.","Machines"],[306,"place","sc:ion_vent",4,"Place 4 Ion Vents.","Machines"],[307,"place","sc:ion_vent",16,"Place 16 Ion Vents.","Machines"],[308,"have","sc:phase_pane_block",1,"Craft Phase Pane Blocks.","Machines"],[309,"place","sc:phase_pane_block",4,"Place 4 Phase Pane Blocks.","Machines"],[310,"place","sc:phase_pane_block",16,"Place 16 Phase Pane Blocks.","Machines"],[311,"have","sc:memory_lattice",1,"Craft Memory Lattice.","Machines"],[312,"place","sc:memory_lattice",4,"Place 4 Memory Lattice.","Machines"],[313,"place","sc:memory_lattice",16,"Place 16 Memory Lattice.","Machines"],[314,"have","sc:gravity_plate",1,"Craft Gravity Plates.","Machines"],[315,"place","sc:gravity_plate",4,"Place 4 Gravity Plates.","Machines"],[316,"place","sc:gravity_plate",16,"Place 16 Gravity Plates.","Machines"],[317,"have","sc:echo_stone",1,"Craft Echo Stone.","Machines"],[318,"place","sc:echo_stone",4,"Place 4 Echo Stone.","Machines"],[319,"place","sc:echo_stone",16,"Place 16 Echo Stone.","Machines"],[320,"have","sc:pulse_brick",1,"Craft Pulse Bricks.","Machines"],[321,"place","sc:pulse_brick",4,"Place 4 Pulse Bricks.","Machines"],[322,"place","sc:pulse_brick",16,"Place 16 Pulse Bricks.","Machines"],[323,"have","sc:aurora_glass",1,"Craft Aurora Glass.","Machines"],[324,"place","sc:aurora_glass",4,"Place 4 Aurora Glass.","Machines"],[325,"place","sc:aurora_glass",16,"Place 16 Aurora Glass.","Machines"],[326,"have","sc:scrap_plating",1,"Craft Scrap Plating.","Machines"],[327,"place","sc:scrap_plating",4,"Place 4 Scrap Plating.","Machines"],[328,"place","sc:scrap_plating",16,"Place 16 Scrap Plating.","Machines"],[329,"have","sc:gilded_circuit",1,"Craft Gilded Circuits.","Machines"],[330,"place","sc:gilded_circuit",4,"Place 4 Gilded Circuits.","Machines"],[331,"place","sc:gilded_circuit",16,"Place 16 Gilded Circuits.","Machines"],[332,"have","sc:null_lamp",1,"Craft Null Lamps.","Machines"],[333,"place","sc:null_lamp",4,"Place 4 Null Lamps.","Machines"],[334,"place","sc:null_lamp",16,"Place 16 Null Lamps.","Machines"],[335,"have","sc:helix_pillar",1,"Craft Helix Pillars.","Machines"],[336,"place","sc:helix_pillar",4,"Place 4 Helix Pillars.","Machines"],[337,"place","sc:helix_pillar",16,"Place 16 Helix Pillars.","Machines"],[338,"have","sc:comet_crate",1,"Craft Comet Crates.","Machines"],[339,"place","sc:comet_crate",4,"Place 4 Comet Crates.","Machines"],[340,"place","sc:comet_crate",16,"Place 16 Comet Crates.","Machines"],[341,"have","sc:filament_mesh",1,"Craft Filament Mesh.","Machines"],[342,"place","sc:filament_mesh",4,"Place 4 Filament Mesh.","Machines"],[343,"place","sc:filament_mesh",16,"Place 16 Filament Mesh.","Machines"],[344,"have","sc:ward_stone",1,"Craft Ward Stone.","Machines"],[345,"place","sc:ward_stone",4,"Place 4 Ward Stone.","Machines"],[346,"place","sc:ward_stone",16,"Place 16 Ward Stone.","Machines"],[347,"have","sc:repair_gel",1,"Craft Repair Gel.","Devices"],[348,"have","sc:aether_apple",1,"Craft an Aether Apple.","Devices"],[349,"have","sc:arc_wand",1,"Craft an Arc Wand.","Devices"],[350,"have","sc:frost_wand",1,"Craft a Frost Wand.","Devices"],[351,"have","sc:solar_wand",1,"Craft a Solar Wand.","Devices"],[352,"have","sc:grave_wand",1,"Craft a Grave Wand.","Devices"],[353,"have","sc:hover_boots",1,"Craft Hover Boots.","Devices"],[354,"have","sc:phase_sword",1,"Craft a Phase Sword.","Devices"],[355,"have","sc:phase_pickaxe",1,"Craft a Phase Pickaxe.","Devices"],[356,"have","sc:quest_codex",1,"Craft a Stellar Codex.","Devices"],[357,"have","sc:node_key",1,"Craft a Node Key.","Devices"],[358,"have","sc:pulse_charm",1,"Craft a Pulse Charm.","Devices"],[359,"have","sc:ward_charm",1,"Craft a Ward Charm.","Devices"],[360,"have","sc:haste_charm",1,"Craft a Haste Charm.","Devices"],[361,"have","sc:glow_charm",1,"Craft a Glow Charm.","Devices"],[362,"have","sc:leap_charm",1,"Craft a Leap Charm.","Devices"],[363,"have","sc:feast_charm",1,"Craft a Feast Charm.","Devices"],[364,"have","sc:charged_cell",1,"Craft a Charged Cell.","Devices"],[365,"have","sc:ion_battery",1,"Craft an Ion Battery.","Devices"],[366,"have","sc:silk_spool",1,"Craft a Silk Spool.","Devices"],[367,"have","sc:star_thread",1,"Craft Star Thread.","Devices"],[368,"have","sc:comet_chip",1,"Craft a Comet Chip.","Devices"],[369,"have","sc:rune_ink",1,"Craft Rune Ink.","Devices"],[370,"have","sc:orbit_map",1,"Craft an Orbit Map.","Devices"],[371,"have","sc:beacon_seed",1,"Craft a Beacon Seed.","Devices"],[372,"have","sc:echo_bell",1,"Craft an Echo Bell.","Devices"],[373,"have","sc:null_flask",1,"Craft a Null Flask.","Devices"],[374,"have","sc:broken_relay",1,"Craft a Broken Relay.","Devices"],[375,"eat","sc:aether_apple",1,"Eat an Aether Apple.","Devices"],[376,"eat","sc:aether_apple",5,"Eat 5 Aether Apples.","Devices"],[377,"wand","sc:arc_wand",1,"Land 1 Arc Wand hits.","Devices"],[378,"wand","sc:arc_wand",5,"Land 5 Arc Wand hits.","Devices"],[379,"wand","sc:arc_wand",15,"Land 15 Arc Wand hits.","Devices"],[380,"wand","sc:arc_wand",40,"Land 40 Arc Wand hits.","Devices"],[381,"wand","sc:frost_wand",1,"Land 1 Frost Wand hits.","Devices"],[382,"wand","sc:frost_wand",5,"Land 5 Frost Wand hits.","Devices"],[383,"wand","sc:frost_wand",15,"Land 15 Frost Wand hits.","Devices"],[384,"wand","sc:frost_wand",40,"Land 40 Frost Wand hits.","Devices"],[385,"wand","sc:solar_wand",1,"Land 1 Solar Wand hits.","Devices"],[386,"wand","sc:solar_wand",5,"Land 5 Solar Wand hits.","Devices"],[387,"wand","sc:solar_wand",15,"Land 15 Solar Wand hits.","Devices"],[388,"wand","sc:solar_wand",40,"Land 40 Solar Wand hits.","Devices"],[389,"wand","sc:grave_wand",1,"Land 1 Grave Wand hits.","Devices"],[390,"wand","sc:grave_wand",5,"Land 5 Grave Wand hits.","Devices"],[391,"wand","sc:grave_wand",15,"Land 15 Grave Wand hits.","Devices"],[392,"wand","sc:grave_wand",40,"Land 40 Grave Wand hits.","Devices"]];
 const TOTAL = QUESTS.length;
 const MASK = "sc:mask";
 
@@ -129,34 +129,430 @@ function showCodexForm(p, form, handler) {
     try { p.onScreenDisplay.setActionBar("§cCodex unavailable. Close other forms and try again."); } catch (e) {}
   });
 }
+
+function itemName(id) {
+  return String(id || "").replace(/^(sc|minecraft):/, "").split("_").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+}
+const BLOCK_TEXTURE_ITEMS = new Set([
+  "aurora_glass", "capacitor_bank", "circuit_block", "circuit_bricks", "circuit_glass", "circuit_lamp",
+  "comet_crate", "dust_block", "dust_bricks", "dust_glass", "dust_lamp", "echo_stone", "filament_mesh",
+  "gilded_circuit", "gravity_plate", "helix_pillar", "ion_vent", "lumen_block", "lumen_bricks",
+  "lumen_glass", "lumen_lamp", "memory_lattice", "null_lamp", "orbit_block", "orbit_bricks",
+  "orbit_glass", "orbit_lamp", "phase_pane_block", "prism_block", "prism_bricks", "prism_glass",
+  "prism_lamp", "pulse_brick", "relay_coil", "rune_altar", "scrap_plating", "shard_block",
+  "shard_bricks", "shard_glass", "shard_lamp", "signal_pylon", "star_tile", "titan_block",
+  "titan_bricks", "titan_glass", "titan_lamp", "void_grate", "ward_stone", "dust_workbench"
+]);
+const MOB_IDS = new Set([
+  "circuit_wisp", "forge_sentinel", "lumen_moth", "shard_crawler", "rune_stalker", "plasma_bat",
+  "node_guardian", "dust_wraith", "coil_serpent", "prism_beetle", "orbit_drone", "core_titan",
+  "comet_hound", "filament_leech", "helix_sentry", "scrap_golem", "void_moth", "aurora_sprite"
+]);
+const VANILLA_ITEM_ICONS = {
+  "minecraft:redstone": "textures/items/redstone_dust",
+  "minecraft:torch": "textures/blocks/torch_on",
+  "minecraft:brewing_stand": "textures/items/brewing_stand",
+  "minecraft:ink_sac": "textures/items/ink_sac",
+  "minecraft:glass_bottle": "textures/items/potion_bottle_empty",
+  "minecraft:map": "textures/items/map_filled",
+  "minecraft:beacon": "textures/blocks/beacon",
+  "minecraft:apple": "textures/items/apple",
+  "minecraft:bread": "textures/items/bread",
+  "minecraft:stick": "textures/items/stick",
+  "minecraft:book": "textures/items/book_normal",
+  "minecraft:gold_ingot": "textures/items/gold_ingot",
+  "minecraft:iron_ingot": "textures/items/iron_ingot",
+  "minecraft:iron_nugget": "textures/items/iron_nugget",
+  "minecraft:slime_ball": "textures/items/slimeball",
+  "minecraft:ice": "textures/blocks/ice",
+  "minecraft:blaze_powder": "textures/items/blaze_powder",
+  "minecraft:bone": "textures/items/bone",
+  "minecraft:quartz": "textures/items/quartz",
+  "minecraft:string": "textures/items/string"
+};
+function itemIcon(id) {
+  if (!id) return undefined;
+  if (VANILLA_ITEM_ICONS[id]) return VANILLA_ITEM_ICONS[id];
+  if (id.startsWith("sc:")) {
+    const name = id.slice(3);
+    if (MOB_IDS.has(name)) return undefined;
+    return BLOCK_TEXTURE_ITEMS.has(name) ? "textures/blocks/" + name + ".png" : "textures/items/" + name + ".png";
+  }
+  return undefined;
+}
+function addItemButton(form, label, id) {
+  const icon = itemIcon(id);
+  if (icon) form.button(label, icon);
+  else form.button(label);
+}
+function progressBar(value, max, width) {
+  const filled = max > 0 ? Math.max(0, Math.min(width, Math.round(value / max * width))) : 0;
+  return "§b" + "■".repeat(filled) + "§8" + "□".repeat(width - filled) + "§r";
+}
+function questTargetIds(q) {
+  return q[2] ? q[2].split(",") : [];
+}
+function questItemIcon(q) {
+  const ids = questTargetIds(q);
+  return ids.length === 1 ? ids[0] : undefined;
+}
+
+/* Recipe data mirrors the add-on's BP/recipes files. Each ingredient button is
+   clickable and opens that ingredient's own recipe when one is available. */
+const RECIPE_BOOK = Object.create(null);
+function addRecipe(output, pattern, key, count) {
+  if (!RECIPE_BOOK[output]) RECIPE_BOOK[output] = [];
+  RECIPE_BOOK[output].push({ pattern, key, count: count || 1 });
+}
+const TIERS = ["dust", "shard", "lumen", "circuit", "prism", "orbit", "titan"];
+for (let tierIndex = 0; tierIndex < TIERS.length; tierIndex++) {
+  const tier = TIERS[tierIndex];
+  const grit = "sc:" + tier + "_grit";
+  const gem = "sc:" + tier + "_gem";
+  const prevGem = tierIndex > 0 ? "sc:" + TIERS[tierIndex - 1] + "_gem" : null;
+  if (tier === "dust") addRecipe(gem, ["FF", "FF"], { F: "sc:dust_fragment" }, 1);
+  else addRecipe(gem, ["RR", "RR"], { R: grit }, 1);
+  addRecipe(grit, ["G"], { G: gem }, 4);
+  addRecipe("sc:" + tier + "_block", ["GGG", "GGG", "GGG"], { G: gem }, 1);
+  addRecipe(gem, ["B"], { B: "sc:" + tier + "_block" }, 9);
+  addRecipe("sc:" + tier + "_bricks", ["GG", "GG"], { G: gem }, 4);
+  addRecipe("sc:" + tier + "_glass", ["GGG", "G G", "GGG"], { G: grit }, 8);
+  addRecipe("sc:" + tier + "_lamp", [" G ", "GTG", " G "], { G: gem, T: "minecraft:torch" }, 1);
+  addRecipe("sc:" + tier + "_ration", ["G", "B"], { G: grit, B: "minecraft:bread" }, 1);
+  addRecipe("sc:" + tier + "_sword", ["G", "G", "S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_pickaxe", ["GGG", " S ", " S "], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_axe", ["GG", "GS", " S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_shovel", ["G", "S", "S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_hoe", ["GG", " S", " S"], { G: gem, S: "minecraft:stick" }, 1);
+  addRecipe("sc:" + tier + "_helmet", ["GGG", "G G"], { G: gem }, 1);
+  addRecipe("sc:" + tier + "_chestplate", ["G G", "GGG", "GGG"], { G: gem }, 1);
+  addRecipe("sc:" + tier + "_leggings", ["GGG", "G G", "G G"], { G: gem }, 1);
+  addRecipe("sc:" + tier + "_boots", ["G G", "G G"], { G: gem }, 1);
+  if (prevGem) addRecipe(gem, ["PPP", "PGP", "PPP"], { P: prevGem, G: "minecraft:gold_ingot" }, 1);
+}
+addRecipe("sc:dust_fragment", ["GG", "GG"], { G: "sc:dust_grit" }, 1);
+addRecipe("sc:dust_workbench", ["FF", "FF"], { F: "sc:dust_fragment" }, 1);
+addRecipe("sc:quest_codex", ["B", "S"], { B: "minecraft:book", S: "sc:shard_gem" }, 1);
+addRecipe("sc:repair_gel", ["RRR", "RSR", "RRR"], { R: "sc:dust_grit", S: "minecraft:slime_ball" }, 2);
+addRecipe("sc:aether_apple", [" R ", "RAR", " R "], { R: "sc:shard_grit", A: "minecraft:apple" }, 1);
+addRecipe("sc:arc_wand", ["  G", " R ", "S  "], { G: "sc:circuit_gem", R: "sc:shard_grit", S: "minecraft:stick" }, 1);
+addRecipe("sc:frost_wand", ["  G", " R ", "S  "], { G: "sc:lumen_gem", R: "minecraft:ice", S: "minecraft:stick" }, 1);
+addRecipe("sc:solar_wand", ["  G", " R ", "S  "], { G: "sc:prism_gem", R: "minecraft:blaze_powder", S: "minecraft:stick" }, 1);
+addRecipe("sc:grave_wand", ["  G", " R ", "S  "], { G: "sc:orbit_gem", R: "minecraft:bone", S: "minecraft:stick" }, 1);
+addRecipe("sc:hover_boots", ["L L", "S S"], { L: "sc:lumen_gem", S: "sc:shard_gem" }, 1);
+addRecipe("sc:phase_sword", [" C ", " C ", " S "], { C: "sc:circuit_gem", S: "minecraft:stick" }, 1);
+addRecipe("sc:phase_pickaxe", ["CCC", " S ", " S "], { C: "sc:circuit_gem", S: "minecraft:stick" }, 1);
+addRecipe("sc:node_key", ["  C", " S ", "S  "], { C: "sc:circuit_gem", S: "sc:shard_gem" }, 1);
+addRecipe("sc:beacon_seed", ["G", "B"], { G: "sc:titan_gem", B: "minecraft:beacon" }, 1);
+addRecipe("sc:charged_cell", [" R ", "RCR", " R "], { R: "minecraft:redstone", C: "sc:circuit_grit" }, 1);
+addRecipe("sc:ion_battery", ["C", "G", "C"], { C: "sc:charged_cell", G: "minecraft:gold_ingot" }, 1);
+addRecipe("sc:comet_chip", ["G", "Q"], { G: "sc:prism_grit", Q: "minecraft:quartz" }, 1);
+addRecipe("sc:rune_ink", ["G", "B"], { G: "sc:shard_grit", B: "minecraft:ink_sac" }, 4);
+addRecipe("sc:echo_bell", ["I", "G"], { I: "minecraft:iron_nugget", G: "sc:lumen_grit" }, 1);
+addRecipe("sc:orbit_map", ["P", "M"], { P: "sc:orbit_gem", M: "minecraft:map" }, 1);
+addRecipe("sc:broken_relay", ["I", "R"], { I: "minecraft:iron_nugget", R: "minecraft:redstone" }, 1);
+addRecipe("sc:pulse_charm", ["G", "I"], { G: "sc:dust_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:ward_charm", ["G", "I"], { G: "sc:lumen_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:haste_charm", ["G", "I"], { G: "sc:circuit_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:glow_charm", ["G", "I"], { G: "sc:prism_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:leap_charm", ["G", "I"], { G: "sc:orbit_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:feast_charm", ["G", "I"], { G: "sc:titan_gem", I: "minecraft:iron_nugget" }, 1);
+addRecipe("sc:signal_pylon", ["L", "I", "I"], { L: "sc:lumen_lamp", I: "minecraft:iron_ingot" }, 1);
+addRecipe("sc:relay_coil", ["I", "R", "I"], { I: "minecraft:iron_ingot", R: "sc:circuit_gem" }, 1);
+addRecipe("sc:capacitor_bank", ["R", "C", "R"], { R: "minecraft:redstone", C: "sc:circuit_block" }, 1);
+addRecipe("sc:rune_altar", ["SSS", "WBW", "WWW"], { S: "sc:shard_gem", W: "sc:ward_stone", B: "minecraft:brewing_stand" }, 1);
+addRecipe("sc:null_lamp", ["G", "O", "G"], { G: "sc:orbit_glass", O: "sc:orbit_lamp" }, 2);
+addRecipe("sc:star_thread", ["S", "S"], { S: "minecraft:string" }, 2);
+addRecipe("sc:silk_spool", ["SSS", "S S", "SSS"], { S: "sc:star_thread" }, 1);
+addRecipe("sc:null_flask", ["G", "B"], { G: "sc:orbit_glass", B: "minecraft:glass_bottle" }, 1);
+
+// Practical crafting recipes for the previously undocumented machine blocks.
+addRecipe("sc:void_grate", ["I I","I I","I I"], {"I":"minecraft:iron_ingot"}, 4);
+addRecipe("sc:star_tile", ["Q Q"," S ","Q Q"], {"Q":"minecraft:quartz","S":"sc:star_thread"}, 4);
+addRecipe("sc:ion_vent", ["CIC","RCR","CIC"], {"C":"minecraft:copper_ingot","I":"minecraft:iron_ingot","R":"sc:charged_cell"}, 1);
+addRecipe("sc:phase_pane_block", ["GCG","GCG","GCG"], {"G":"minecraft:glass_pane","C":"sc:comet_chip"}, 4);
+addRecipe("sc:memory_lattice", ["ARA","RIR","ARA"], {"A":"minecraft:amethyst_shard","R":"minecraft:redstone","I":"sc:rune_ink"}, 1);
+addRecipe("sc:gravity_plate", ["III","IBI","III"], {"I":"minecraft:iron_ingot","B":"sc:ion_battery"}, 1);
+addRecipe("sc:echo_stone", ["SQS","QEQ","SQS"], {"S":"minecraft:stone","Q":"minecraft:quartz","E":"sc:echo_bell"}, 4);
+addRecipe("sc:pulse_brick", ["SCS","CSC","SCS"], {"S":"minecraft:stone_bricks","C":"sc:charged_cell"}, 4);
+addRecipe("sc:aurora_glass", ["GGG","GPG","GGG"], {"G":"minecraft:glass","P":"sc:prism_grit"}, 8);
+addRecipe("sc:scrap_plating", ["INI","ICI","INI"], {"I":"minecraft:iron_ingot","N":"minecraft:iron_nugget","C":"minecraft:copper_ingot"}, 4);
+addRecipe("sc:gilded_circuit", ["GRG","RCR","GRG"], {"G":"minecraft:gold_ingot","R":"minecraft:redstone","C":"sc:circuit_grit"}, 1);
+addRecipe("sc:helix_pillar", [" Q "," Q "," Q "], {"Q":"minecraft:quartz_block"}, 3);
+addRecipe("sc:comet_crate", ["III","ICI","III"], {"I":"minecraft:iron_ingot","C":"sc:comet_chip"}, 1);
+addRecipe("sc:filament_mesh", ["S S","SIS","S S"], {"S":"sc:star_thread","I":"minecraft:iron_nugget"}, 4);
+addRecipe("sc:ward_stone", ["SRS","RWR","SRS"], {"S":"minecraft:stone_bricks","R":"sc:rune_ink","W":"sc:ward_charm"}, 1);
+
+function jeiRecipeUses(itemId) {
+  const uses = [];
+  for (const output of Object.keys(RECIPE_BOOK)) {
+    const recipes = RECIPE_BOOK[output];
+    for (let index = 0; index < recipes.length; index++) {
+      const recipe = recipes[index];
+      if (Object.keys(recipe.key).some((symbol) => recipe.key[symbol] === itemId)) {
+        uses.push({ output, index });
+      }
+    }
+  }
+  return uses;
+}
+function jeiItemIds() {
+  const ids = new Set(Object.keys(RECIPE_BOOK));
+  for (const output of Object.keys(RECIPE_BOOK)) {
+    for (const recipe of RECIPE_BOOK[output]) {
+      for (const symbol of Object.keys(recipe.key)) ids.add(recipe.key[symbol]);
+    }
+  }
+  for (const quest of QUESTS) {
+    for (const id of questTargetIds(quest)) {
+      if (!id.startsWith("sc:") || !MOB_IDS.has(id.slice(3))) ids.add(id);
+    }
+  }
+  return [...ids].filter((id) => id && !MOB_IDS.has(id.replace(/^sc:/, "")))
+    .sort((a, b) => itemName(a).localeCompare(itemName(b)));
+}
+function openJeiItem(p, id, returnTo) {
+  const recipes = RECIPE_BOOK[id] || [];
+  const uses = jeiRecipeUses(id);
+  const form = new ActionFormData()
+    .title("✦ JEI / " + itemName(id).toUpperCase())
+    .body("§b物品档案  §8· §f" + itemName(id) +
+      "\n§7Registry ID：§f" + id +
+      "\n\n§a可合成配方：§f" + recipes.length +
+      "\n§e用途配方：§f" + uses.length +
+      "\n\n§8选择配方查看 3×3 摆放方式；材料和用途条目均可继续点击。");
+  const actions = [];
+  for (let index = 0; index < recipes.length; index++) {
+    const recipe = recipes[index];
+    addItemButton(form, "§aR §f合成配方 " + (index + 1) + "  §8→ §f产出 ×" + recipe.count, id);
+    actions.push({ output: id, index });
+  }
+  for (const use of uses) {
+    addItemButton(form, "§eU §f用于制作：§b" + itemName(use.output), use.output);
+    actions.push({ output: use.output, index: use.index });
+  }
+  form.button("§8← 返回");
+  showCodexForm(p, form, (selection) => {
+    const action = actions[selection];
+    if (action) {
+      openJeiRecipe(p, action.output, action.index, id, returnTo);
+      return;
+    }
+    if (returnTo) returnTo();
+    else openJeiCatalog(p, 0, "");
+  });
+}
+function openJeiRecipe(p, output, recipeIndex, returnItem, returnTo) {
+  const recipes = RECIPE_BOOK[output] || [];
+  const recipe = recipes[recipeIndex];
+  if (!recipe) {
+    openJeiItem(p, output, returnTo);
+    return;
+  }
+  const form = new ActionFormData()
+    .title("✦ JEI RECIPE")
+    .body("§b输出物品  §f" + itemName(output) +
+      " §8× §f" + recipe.count +
+      "\n§7Recipe " + (recipeIndex + 1) + " / " + recipes.length +
+      "\n\n§f3×3 合成网格\n" + recipeGrid(recipe.pattern) +
+      "\n\n§8点击材料图标查看该材料的配方与用途。");
+  const ingredients = Object.keys(recipe.key);
+  for (const symbol of ingredients) {
+    const id = recipe.key[symbol];
+    addItemButton(form, "§b" + symbol + " §8→ §f" + itemName(id), id);
+  }
+  form.button("§8← 返回物品档案");
+  showCodexForm(p, form, (selection) => {
+    if (selection < ingredients.length) {
+      const ingredientId = recipe.key[ingredients[selection]];
+      openJeiItem(p, ingredientId, () => openJeiRecipe(p, output, recipeIndex, returnItem, returnTo));
+      return;
+    }
+    openJeiItem(p, returnItem || output, returnTo);
+  });
+}
+function openJeiCatalog(p, page, query) {
+  const normalized = String(query || "").trim().toLowerCase();
+  const all = jeiItemIds();
+  const list = normalized ? all.filter((id) =>
+    id.toLowerCase().includes(normalized) || itemName(id).toLowerCase().includes(normalized)) : all;
+  const pageSize = 12;
+  const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
+  const currentPage = Math.max(0, Math.min(page, pageCount - 1));
+  const slice = list.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+  const form = new ActionFormData()
+    .title("✦ JEI ITEM INDEX")
+    .body("§7物品与配方索引  §8· §f" + list.length + " 项" +
+      (normalized ? "\n§b筛选：§f" + query : "") +
+      "\n§8选择物品查看合成来源与用途。\n§7第 " + (currentPage + 1) + " / " + pageCount + " 页");
+  form.button("§b⌕ 搜索 / 筛选物品");
+  for (const id of slice) addItemButton(form, "§f" + itemName(id), id);
+  if (currentPage > 0) form.button("§e← 上一页");
+  if (currentPage + 1 < pageCount) form.button("§e下一页 →");
+  form.button("§8← 返回星辉图鉴");
+  showCodexForm(p, form, (selection) => {
+    if (selection === 0) {
+      const search = new ModalFormData()
+        .title("JEI SEARCH")
+        .textField("输入物品名称或 ID", "dust / sc:dust_gem", query || "");
+      search.show(p).then((response) => {
+        if (!response || response.canceled) {
+          openJeiCatalog(p, currentPage, query);
+          return;
+        }
+        openJeiCatalog(p, 0, String(response.formValues && response.formValues[0] || ""));
+      }).catch(() => openJeiCatalog(p, currentPage, query));
+      return;
+    }
+    if (selection >= 1 && selection <= slice.length) {
+      const id = slice[selection - 1];
+      openJeiItem(p, id, () => openJeiCatalog(p, currentPage, query));
+      return;
+    }
+    let nav = selection - 1 - slice.length;
+    if (currentPage > 0) {
+      if (nav === 0) { openJeiCatalog(p, currentPage - 1, query); return; }
+      nav--;
+    }
+    if (currentPage + 1 < pageCount && nav === 0) {
+      openJeiCatalog(p, currentPage + 1, query);
+      return;
+    }
+    openCodex(p);
+  });
+}
+
+function recipeGrid(pattern) {
+  const rows = [];
+  for (let y = 0; y < 3; y++) {
+    let row = "";
+    for (let x = 0; x < 3; x++) {
+      const symbol = pattern[y] && pattern[y][x] ? pattern[y][x] : " ";
+      row += symbol === " " ? "§8[ · ]§r" : "§b[ " + symbol + " ]§r";
+      if (x < 2) row += " ";
+    }
+    rows.push(row);
+  }
+  return rows.join("\n");
+}
+const CODEX_CHAPTER_ORDER = [
+  "Dust tier", "Shard tier", "Lumen tier", "Circuit tier", "Prism tier", "Orbit tier", "Titan tier",
+  "Hunting", "Machines", "Devices"
+];
+const INTRO_PAGES = [
+  {
+    title: "欢迎来到星辉回路",
+    body: "§b✦ STELLAR CIRCUIT\n§f奇幻符文 × 轨道科技\n\n§7星辉回路为 Minecraft 基岩版增加一套围绕七级矿物成长的冒险与制作内容。\n\n§f主要内容\n§b• §f7 个矿物等级与资源成长线\n§b• §f18 种原创生物\n§b• §f55 种方块、112 种物品\n§b• §f符文装置、机械方块、武器与饰品\n§b• §f396 个个人任务目标\n\n§8本章节会介绍内容、制作路线，以及任务书和配方查询的用法。"
+  },
+  {
+    title: "资源成长路线",
+    body: "§f七级资源路线\n\n§bⅠ 尘埃 Dust\n§8   ↓\n§bⅡ 碎晶 Shard\n§8   ↓\n§bⅢ 流明 Lumen\n§8   ↓\n§bⅣ 电路 Circuit\n§8   ↓\n§bⅤ 棱镜 Prism\n§8   ↓\n§bⅥ 轨道 Orbit\n§8   ↓\n§bⅦ 泰坦 Titan\n\n§7开采对应矿石获得 Grit，再按配方加工成 Gem，并制作工具、盔甲、食物和建筑材料。高阶阶段继续沿升级配方推进。\n\n§e提示：矿石只会在新生成的区块中出现。"
+  },
+  {
+    title: "制作与探索内容",
+    body: "§f资源与装备\n§7每个矿物等级都有对应的矿石、碎粒、宝石、储存方块、砖块、灯、玻璃、食物，以及工具和盔甲。\n\n§f机械与符文\n§7可制作符文祭坛、继电线圈、电容组、信号塔、重力板、记忆晶格等装置与装饰方块。\n\n§f生物与战斗\n§7探索并对抗 Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone、Core Titan 等星辉生物。\n\n§f特殊装备\n§7四种法杖、六种护符、悬浮靴，以及其他功能性道具。"
+  },
+  {
+    title: "任务书怎么使用",
+    body: "§f1. 获取任务书\n§7首次进入世界时，系统会把 Stellar Codex 放入你的背包。手持并使用它即可打开任务书。\n\n§f2. 选择章节\n§7章节目录显示各章节的完成数量。打开「任务导图」可查看七级资源主线，以及狩猎、机械、装置支线。\n\n§f3. 查看任务\n§7点击任务条目可查看目标、当前进度、完成状态和奖励。任务进度按玩家分别保存。\n\n§f4. 领取奖励\n§7达到任务条件后会自动完成，并自动发放物品与经验，不需要手动提交。"
+  },
+  {
+    title: "JEI 配方查询",
+    body: "§f打开方式\n§7在任务书首页选择「JEI 物品与配方索引」，也可以在任务详情中点击目标物品的 JEI 查询入口。\n\n§f物品档案\n§7搜索物品名称或 ID，打开物品后可以查看它的合成来源，以及哪些配方会用到它。\n\n§f追踪材料\n§7点击配方条目查看 3×3 摆放图；再点击材料，可以继续查看材料本身的配方与用途。\n\n§8这是基于基岩版 Script API 的 JEI 风格查询界面，不是 Java 版 JEI 模组。"
+  }
+];
+function openCodexIntro(p, page) {
+  const current = Math.max(0, Math.min(page, INTRO_PAGES.length - 1));
+  const entry = INTRO_PAGES[current];
+  const form = new ActionFormData()
+    .title("✦ 00 · 导览章节")
+    .body("§7STELLAR CIRCUIT / INTRODUCTION\n§f" + entry.title + "  §8· §b第 " + (current + 1) + " / " + INTRO_PAGES.length + " 页\n\n" + entry.body);
+  if (current > 0) form.button("§e← 上一页");
+  if (current + 1 < INTRO_PAGES.length) form.button("§e下一页 →");
+  form.button("§b✦ 打开任务导图");
+  form.button("§b⌕ 打开 JEI 配方索引");
+  form.button("§8返回章节目录");
+  showCodexForm(p, form, (selection) => {
+    let nav = selection;
+    if (current > 0) {
+      if (nav === 0) { openCodexIntro(p, current - 1); return; }
+      nav--;
+    }
+    if (current + 1 < INTRO_PAGES.length) {
+      if (nav === 0) { openCodexIntro(p, current + 1); return; }
+      nav--;
+    }
+    if (nav === 0) { openCodexMap(p); return; }
+    if (nav === 1) { openJeiCatalog(p, 0, ""); return; }
+    openCodex(p);
+  });
+}
+function openCodexMap(p) {
+  const mask = maskOf(p);
+  const chapters = CODEX_CHAPTER_ORDER.filter((chapter) => QUESTS.some((q) => q[5] === chapter));
+  const form = new ActionFormData()
+    .title("✦ QUEST MAP / 任务导图")
+    .body("§7STELLAR CIRCUIT · PROGRESSION MAP\n\n§b资源主线\n§f尘埃 §8→ §f碎晶 §8→ §f流明 §8→ §f电路 §8→ §f棱镜 §8→ §f轨道 §8→ §f泰坦\n\n§b探索支线\n§f狩猎图鉴 §8· §f机械档案 §8· §f符文装置\n\n§7选择下方节点进入章节。完成度会实时显示；支线可与资源主线并行推进。");
+  for (const chapter of chapters) {
+    const list = QUESTS.filter((q) => q[5] === chapter);
+    const done = list.filter((q) => mask[q[0]] === "1").length;
+    const first = list[0];
+    const iconId = first ? questItemIcon(first) : undefined;
+    addItemButton(form,
+      (done === list.length ? "§a● " : "§b◇ ") +
+      (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + done + " / " + list.length +
+      "  " + progressBar(done, list.length, 8), iconId);
+  }
+  form.button("§8← 返回导览章节");
+  showCodexForm(p, form, (selection) => {
+    if (selection < chapters.length) { openCodexChapter(p, chapters[selection], 0); return; }
+    openCodexIntro(p, 0);
+  });
+}
+
 function openCodex(p) {
   const mask = maskOf(p);
   const done = completedCount(mask);
   const chapters = [...new Set(QUESTS.map((q) => q[5]))];
+  const orderedChapters = CODEX_CHAPTER_ORDER.filter((chapter) => chapters.includes(chapter));
   const form = new ActionFormData()
     .title("✦ STELLAR CODEX")
-    .body("§7星辉回路 · 符文与轨道科技档案\n§f总进度 §b" + done + " / " + TOTAL + "§r\n§8选择一个章节查看任务。");
-  for (const chapter of chapters) {
+    .body("§b✦ §f星辉回路 · STELLAR CIRCUIT\n§7符文档案 / 轨道科技 / 冒险记录\n\n§f全局进度  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16) + "\n\n§7先阅读导览章节，再通过任务导图进入主线或支线。");
+  form.button("§e✦ 00 · 导览章节\n§7模组内容、制作路线、任务书使用说明");
+  form.button("§b✦ 任务导图\n§7查看七级资源主线与三条支线");
+  form.button("§b⌕ JEI 物品与配方索引\n§7搜索物品、查看合成与用途");
+  for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
-    form.button((CHAPTER_LABELS[chapter] || chapter) + "\n§7" + count + " / " + list.length + " 完成");
+    const iconId = questItemIcon(list[0]);
+    addItemButton(form, (count === list.length ? "§a✓ " : "§f") + (CHAPTER_LABELS[chapter] || chapter) + "\n§7" + count + " / " + list.length + " 完成", iconId);
   }
-  showCodexForm(p, form, (selection) => openCodexChapter(p, chapters[selection], 0));
+  showCodexForm(p, form, (selection) => {
+    if (selection === 0) { openCodexIntro(p, 0); return; }
+    if (selection === 1) { openCodexMap(p); return; }
+    if (selection === 2) { openJeiCatalog(p, 0, ""); return; }
+    openCodexChapter(p, orderedChapters[selection - 3], 0);
+  });
 }
 function openCodexChapter(p, chapter, page) {
   const mask = maskOf(p);
   const list = QUESTS.filter((q) => q[5] === chapter);
-  const pageSize = 20;
+  const pageSize = 12;
   const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
   const start = page * pageSize;
   const slice = list.slice(start, start + pageSize);
   const done = list.filter((q) => mask[q[0]] === "1").length;
   const form = new ActionFormData()
-    .title(CHAPTER_LABELS[chapter] || chapter)
-    .body("§7章节进度 §b" + done + " / " + list.length + "§r  ·  第 " + (page + 1) + " / " + pageCount + " 页");
+    .title("✦ " + (CHAPTER_LABELS[chapter] || chapter))
+    .body("§7章节档案  §b" + done + " §8/ §f" + list.length + " 完成\n" + progressBar(done, list.length, 14) +
+      "\n§8任务条目带有物品图标。选择条目查看详情。\n§7第 " + (page + 1) + " / " + pageCount + " 页");
   for (const q of slice) {
     const completed = mask[q[0]] === "1";
-    form.button((completed ? "§a✓ " : "§7○ ") + "§f#" + (q[0] + 1) + " " + q[4]);
+    const current = Math.min(progressValue(p, inventoryCounts(p), q[1], q[2]), q[3]);
+    const target = questItemIcon(q);
+    const label = (completed ? "§a✓ " : "§f◇ ") + "§7#" + String(q[0] + 1).padStart(3, "0") +
+      " §f" + q[4] + "\n" + (completed ? "§a已完成" : "§e" + current + " / " + q[3]);
+    addItemButton(form, label, target);
   }
   if (page > 0) form.button("§e← 上一页");
   if (page + 1 < pageCount) form.button("§e下一页 →");
@@ -182,18 +578,89 @@ function openCodexQuest(p, q, chapter, page) {
   const value = progressValue(p, counts, q[1], q[2]);
   const progress = Math.min(value, q[3]);
   const reward = CHAPTER_REWARDS[chapter] || ["sc:dust_grit", 1, 1];
-  const status = completed ? "§a已完成" : "§e进行中";
+  const status = completed ? "§a✓ 已完成" : "§e◇ 进行中";
+  const ids = questTargetIds(q);
   const form = new ActionFormData()
-    .title("任务 #" + (q[0] + 1))
-    .body("§f" + q[4] + "\n\n§7章节：§b" + (CHAPTER_LABELS[chapter] || chapter) +
-      "\n§7进度：§f" + progress + " / " + q[3] +
-      "\n§7状态：" + status +
-      "\n\n§6完成奖励§r\n§f+" + reward[1] + " " + reward[0] + "§7 以及 §f" + reward[2] + " XP" +
-      (completed ? "\n\n§a奖励已自动发放。" : "\n\n§8达成条件后自动完成并发放奖励。"));
-  form.button("§8返回任务列表");
-  showCodexForm(p, form, () => openCodexChapter(p, chapter, page));
+    .title("✦ QUEST FILE  #" + String(q[0] + 1).padStart(3, "0"))
+    .body("§b" + (CHAPTER_LABELS[chapter] || chapter) +
+      "\n\n§f任务说明\n§7" + q[4] +
+      "\n\n§f完成进度\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
+      "\n\n§f状态  " + status +
+      "\n\n§6完成奖励\n§f+" + reward[1] + " " + itemName(reward[0]) + "  §8+ §f" + reward[2] + " XP" +
+      (completed ? "\n\n§a奖励已发放。" : "\n\n§8完成条件后自动结算。"));
+  const canOpenItem = ids.length && q[1] !== "kill" && q[1] !== "killany" && q[1] !== "eat" && q[1] !== "place" && q[1] !== "wand";
+  const recipeTargets = canOpenItem ? ids.filter((id) =>
+    (RECIPE_BOOK[id] && RECIPE_BOOK[id].length) || jeiRecipeUses(id).length) : [];
+  if (recipeTargets.length) {
+    for (const id of recipeTargets) addItemButton(form, "§b✦ JEI 查询  §f" + itemName(id), id);
+  } else if (canOpenItem) {
+    addItemButton(form, "§7物品档案  §f" + itemName(ids[0]) + " §8(配方未收录)", ids[0]);
+  }
+  form.button("§8← 返回任务列表");
+  showCodexForm(p, form, (selection) => {
+    if (selection < recipeTargets.length) {
+      openJeiItem(p, recipeTargets[selection], () => openCodexQuest(p, q, chapter, page));
+      return;
+    }
+    if (!recipeTargets.length && canOpenItem && selection === 0) {
+      openCodexItemInfo(p, ids[0], q, chapter, page);
+      return;
+    }
+    openCodexChapter(p, chapter, page);
+  });
 }
-
+function openCodexItemInfo(p, id, q, chapter, page) {
+  const form = new ActionFormData()
+    .title("✦ ITEM FILE")
+    .body("§b" + itemName(id) + "\n§7物品 ID：§f" + id + "\n\n§8此物品目前没有收录可展示的合成配方。");
+  form.button("§8← 返回任务详情");
+  showCodexForm(p, form, () => openCodexQuest(p, q, chapter, page));
+}
+function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page) {
+  const recipes = RECIPE_BOOK[output] || [];
+  if (!recipes.length) {
+    const form = new ActionFormData().title("✦ RECIPE ARCHIVE")
+      .body("§b" + itemName(output) + "\n§7当前档案没有收录该物品的配方。");
+    form.button("§8← 返回");
+    showCodexForm(p, form, () => {
+      if (parentOutput) openCodexRecipe(p, parentOutput, 0, null, q, chapter, page);
+      else if (q) openCodexQuest(p, q, chapter, page);
+      else openCodex(p);
+    });
+    return;
+  }
+  const recipe = recipes[recipeIndex] || recipes[0];
+  const form = new ActionFormData()
+    .title("✦ RECIPE / " + itemName(output).toUpperCase())
+    .body("§b合成档案  §8· §f" + itemName(output) +
+      "\n§7产出数量：§f" + recipe.count +
+      "\n\n§f工作台摆放图（字母对应下方材料）\n" + recipeGrid(recipe.pattern) +
+      "\n\n§8点击下方材料图标，可继续查看该材料的配方。");
+  const ingredients = Object.keys(recipe.key);
+  for (const symbol of ingredients) {
+    const id = recipe.key[symbol];
+    addItemButton(form, "§b" + symbol + " §8→ §f" + itemName(id), id);
+  }
+  if (recipes.length > 1) {
+    form.button("§e查看另一种配方  §7(" + (recipeIndex + 1) + "/" + recipes.length + ")");
+  }
+  form.button("§8← 返回");
+  showCodexForm(p, form, (selection) => {
+    if (selection < ingredients.length) {
+      const ingredientId = recipe.key[ingredients[selection]];
+      openCodexRecipe(p, ingredientId, 0, output, q, chapter, page);
+      return;
+    }
+    let nav = selection - ingredients.length;
+    if (recipes.length > 1) {
+      if (nav === 0) { openCodexRecipe(p, output, (recipeIndex + 1) % recipes.length, parentOutput, q, chapter, page); return; }
+      nav--;
+    }
+    if (parentOutput) openCodexRecipe(p, parentOutput, 0, null, q, chapter, page);
+    else if (q) openCodexQuest(p, q, chapter, page);
+    else openCodex(p);
+  });
+}
 world.afterEvents.playerSpawn.subscribe((ev) => {
   if (!ev.initialSpawn) return;
   const p = ev.player;

@@ -16,7 +16,7 @@
       ]
     },
     "distribution": {
-      "iterations": 9,
+      "iterations": 18,
       "coordinate_eval_order": "zyx",
       "x": {
         "distribution": "uniform",

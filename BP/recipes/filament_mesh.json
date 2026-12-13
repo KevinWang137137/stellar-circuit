@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sc:filament_mesh"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "S S",
+      "SIS",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "sc:star_thread"
+      },
+      "I": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "result": {
+      "item": "sc:filament_mesh",
+      "count": 4
+    }
+  }
+}
