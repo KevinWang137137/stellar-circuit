@@ -28,6 +28,8 @@ Eighteen mobs, from Circuit Wisps up to the rare Core Titan. Nights in new areas
 
 Four wands (arc, frost, solar, grave), six inventory charms, hover boots, and the Stellar Codex.
 
+Archaeology: mining stone and ore underground can uncover three grades of relics (low, middle, and high). A travelling archaeologist appears more frequently than the vanilla wandering trader and exchanges relics for useful resources, including raw iron, raw copper, raw gold, redstone, lapis, diamonds, emeralds, and rare Nether materials.
+
 ## Quest chain
 
 396 quest milestones across material tiers, hunting, machines, and devices. Each player receives a Stellar Codex on first spawn. Use it to browse chapter progress, paginated objectives, and individual task details through a redesigned, icon-led Bedrock form UI. The Codex now starts with an Introduction chapter covering the mod, seven-tier progression, crafting content, and how to use quests and JEI. A clickable Quest Map shows the seven-tier resource route plus Hunting, Machines, and Devices side branches with live chapter progress. Open the JEI-style item index to search materials and browse both recipes and uses. Clicking a craftable quest target opens its JEI item page directly; ingredient and usage entries are clickable for recursive recipe navigation. Completing an objective automatically grants a tier-themed material reward and experience. Progress is stored per player.
@@ -35,6 +37,6 @@ Four wands (arc, frost, solar, grave), six inventory charms, hover boots, and th
 ## Still unfinished
 
 - No custom geometry or sounds.
-- No trading, structures, or dimensions.
+- No generated custom dimensions yet; the multi-dimension system is being developed separately and depends on the target Bedrock version.
 - Some flying mobs use simple float AI.
 - Balance is flat on purpose so the ladder is readable.
