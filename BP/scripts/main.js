@@ -423,16 +423,15 @@ function openJeiRecipe(p, output, recipeIndex, returnItem, returnTo) {
     return;
   }
   const form = new ActionFormData()
-    .title("✦ JEI RECIPE")
-    .body("§b输出物品  §f" + itemName(output) +
-      " §8× §f" + recipe.count +
+    .title("✦ " + codexText(p, "recipeArchive"))
+    .body("§b" + localizedItemName(p, output) + " §8× §f" + recipe.count +
       "\n§7Recipe " + (recipeIndex + 1) + " / " + recipes.length +
-      "\n\n§f3×3 合成网格\n" + recipeGrid(recipe.pattern) +
-      "\n\n§8点击材料图标查看该材料的配方与用途。");
+      "\n\n§f" + recipeGridSize(recipe.pattern) + "×" + recipeGridSize(recipe.pattern) + " " + codexText(p, "craftingGrid") + "\n" + recipeGrid(recipe.pattern) +
+      "\n\n§8" + codexText(p, "recipeHint"));
   const ingredients = Object.keys(recipe.key);
   for (const symbol of ingredients) {
     const id = recipe.key[symbol];
-    addItemButton(form, "§b" + symbol + " §8→ §f" + itemName(id), id);
+    addItemButton(form, "§b" + symbol + " §8→ §f" + localizedItemName(p, id), id);
   }
   form.button("§8← 返回物品档案");
   showCodexForm(p, form, (selection) => {
@@ -495,16 +494,20 @@ function openJeiCatalog(p, page, query) {
   });
 }
 
+function recipeGridSize(pattern) {
+  const height = Array.isArray(pattern) ? pattern.length : 0;
+  const width = Array.isArray(pattern) ? Math.max(0, ...pattern.map((row) => String(row || "").length)) : 0;
+  return height <= 2 && width <= 2 ? 2 : 3;
+}
 function recipeGrid(pattern) {
-  const rows = [];
-  for (let y = 0; y < 3; y++) {
-    let row = "";
-    for (let x = 0; x < 3; x++) {
+  const size = recipeGridSize(pattern), rows = [];
+  for (let y = 0; y < size; y++) {
+    const cells = [];
+    for (let x = 0; x < size; x++) {
       const symbol = pattern[y] && pattern[y][x] ? pattern[y][x] : " ";
-      row += symbol === " " ? "§8[ · ]§r" : "§b[ " + symbol + " ]§r";
-      if (x < 2) row += " ";
+      cells.push(symbol === " " ? "§8[ · ]§r" : "§b[ " + symbol + " ]§r");
     }
-    rows.push(row);
+    rows.push(cells.join(" "));
   }
   return rows.join("\n");
 }
@@ -569,23 +572,38 @@ function openCodexIntro(p, page) {
     openCodex(p);
   });
 }
+function mapNode(p, chapter, mask) {
+  const list = QUESTS.filter((q) => q[5] === chapter);
+  const done = list.filter((q) => mask[q[0]] === "1").length;
+  const mark = done === list.length ? "§a✓" : done > 0 ? "§e◐" : "§7◇";
+  return mark + " §f" + chapterLabel(p, chapter) + " §8" + done + "/" + list.length;
+}
 function openCodexMap(p) {
   const mask = maskOf(p);
   const chapters = CODEX_CHAPTER_ORDER.filter((chapter) => QUESTS.some((q) => q[5] === chapter));
-  const form = new ActionFormData()
-    .title("✦ QUEST MAP / 任务导图")
-    .body("§7STELLAR CIRCUIT · PROGRESSION MAP\n\n§b资源主线\n§f尘埃 §8→ §f碎晶 §8→ §f流明 §8→ §f电路 §8→ §f棱镜 §8→ §f轨道 §8→ §f泰坦\n\n§b探索支线\n§f狩猎图鉴 §8· §f机械档案 §8· §f符文装置\n\n§7选择下方节点进入章节。完成度会实时显示；支线可与资源主线并行推进。");
+  const main = chapters.filter((chapter) => ["Dust tier","Shard tier","Lumen tier","Circuit tier","Prism tier","Orbit tier","Titan tier"].includes(chapter));
+  const side = chapters.filter((chapter) => !main.includes(chapter));
+  const graph = [];
+  main.forEach((chapter, index) => {
+    graph.push("[" + mapNode(p, chapter, mask) + "]");
+    if (index < main.length - 1) graph.push("       │\n       ▼");
+  });
+  if (side.length) {
+    graph.push("       ├──────── " + mapNode(p, side[0], mask));
+    for (let i = 1; i < side.length; i++) graph.push("       " + (i === side.length - 1 ? "└" : "├") + "──────── " + mapNode(p, side[i], mask));
+  }
+  const form = new ActionFormData().title("✦ " + codexText(p, "map"))
+    .body("§7STELLAR CIRCUIT · " + codexText(p, "progress") + "\n\n§b" + codexText(p, "mapMain") +
+      "\n" + graph.join("\n") + "\n\n§8✓ " + codexText(p, "mapComplete") +
+      "   ◐ " + codexText(p, "mapPartial") + "   ◇ " + codexText(p, "mapLocked") +
+      "\n§7" + codexText(p, "mapHint"));
   for (const chapter of chapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const done = list.filter((q) => mask[q[0]] === "1").length;
-    const first = list[0];
-    const iconId = first ? questItemIcon(first) : undefined;
-    addItemButton(form,
-      (done === list.length ? "§a● " : "§b◇ ") +
-      chapterLabel(p, chapter) + "\n§7" + done + " / " + list.length +
-      "  " + progressBar(done, list.length, 8), iconId);
+    addItemButton(form, (done === list.length ? "§a✓ " : done > 0 ? "§e◐ " : "§7◇ ") +
+      chapterLabel(p, chapter) + "  §7" + done + "/" + list.length, questItemIcon(list[0]));
   }
-  form.button("§8← 返回导览章节");
+  form.button(codexText(p, "backIntro"));
   showCodexForm(p, form, (selection) => {
     if (selection < chapters.length) { openCodexChapter(p, chapters[selection], 0); return; }
     openCodexIntro(p, 0);
@@ -687,6 +705,7 @@ const CODEX_TEXT = {
     introRuleTitle:"Important rule: item submission", introRuleBody:"Obtaining an item does NOT complete a quest. Open the Stellar Codex, enter the relevant quest, and press Submit Items. The system only consumes items after you press that button. Submit the required amount before claiming the quest reward.",
     questHave:"Submit {n} × {item}.", questAll:"Submit one of each: {items}.", questKill:"Defeat {n} × {item}.", questKillAny:"Defeat {n} Stellar creatures.", questPlace:"Place {n} × {item}.", questEat:"Consume {n} × {item}.", questWand:"Land {n} hits with {item}.",
     incomplete:"Not completed", completed:"Completed"
+    mapMain:"MAIN PROGRESSION TREE", mapComplete:"complete", mapPartial:"in progress", mapLocked:"not started", mapHint:"Select a chapter node below to open its quest list. Side branches can progress in parallel.", backIntro:"← Back to introduction", viewRecipe:"View recipe", viewUses:"View uses", itemFile:"Item file", craftingGrid:"crafting grid", recipeArchive:"Recipe archive", outputCount:"Output count", letterKey:"letters match the ingredient list", recipeHint:"Select an ingredient below to inspect its own recipes and uses.", noRecipe:"No crafting recipe is recorded for this item.", chapterArchive:"Chapter archive", chapterHint:"Select a quest node to inspect its objective and reward.", page:"Page",
   },
   zh: {
     intro:"✦ 00 · 导览章节", map:"✦ 任务导图", jei:"⌕ JEI 物品与配方索引", relic:"✧ 文物核心兑奖",
@@ -700,6 +719,7 @@ const CODEX_TEXT = {
     introRuleTitle:"重要规则：物品提交制", introRuleBody:"获得物品不等于完成任务！请打开星辉宝典，进入对应任务详情，点击「提交物品」。只有点击按钮后，系统才会扣除物品并记录提交进度。达到要求后，还需要手动领取任务奖励。",
     questHave:"提交 {n} 个{item}。", questAll:"分别提交以下物品各 1 个：{items}。", questKill:"击败 {n} 个{item}。", questKillAny:"击败 {n} 个星辉生物。", questPlace:"放置 {n} 个{item}。", questEat:"食用 {n} 个{item}。", questWand:"使用{item}命中 {n} 次。",
     incomplete:"尚未完成", completed:"已完成"
+    mapMain:"资源成长主线", mapComplete:"已完成", mapPartial:"进行中", mapLocked:"未开始", mapHint:"选择下方章节节点进入任务列表。各探索支线可以与资源主线并行推进。", backIntro:"← 返回导览章节", viewRecipe:"查看合成配方", viewUses:"查看物品用途", itemFile:"物品档案", craftingGrid:"工作台合成网格", recipeArchive:"配方档案", outputCount:"产出数量", letterKey:"字母对应下方材料列表", recipeHint:"点击下方材料，可以继续查看该材料的配方与用途。", noRecipe:"当前物品没有收录可展示的合成配方。", chapterArchive:"章节档案", chapterHint:"选择任务节点查看目标、进度和奖励。", page:"第",
   },
   ja: {
     intro:"✦ 00 · ガイド", map:"✦ クエストマップ", jei:"⌕ JEI アイテム・レシピ一覧", relic:"✧ 遺物コア交換",
@@ -713,6 +733,7 @@ const CODEX_TEXT = {
     introRuleTitle:"重要ルール：アイテム提出制", introRuleBody:"アイテムを入手しただけではクエストは完了しません。Stellar Codexで該当クエストを開き、「アイテムを提出」を押してください。提出後、報酬を手動で受け取れます。",
     questHave:"{item} を {n} 個提出する。", questAll:"次のアイテムを各1個提出する：{items}。", questKill:"{item} を {n} 体倒す。", questKillAny:"星輝の生物を {n} 体倒す。", questPlace:"{item} を {n} 個設置する。", questEat:"{item} を {n} 個食べる。", questWand:"{item} で {n} 回攻撃を命中させる。",
     incomplete:"未完了", completed:"完了"
+    mapMain:"メイン進行ルート", mapComplete:"完了", mapPartial:"進行中", mapLocked:"未開始", mapHint:"下のチャプターノードを選択してクエスト一覧を開きます。サイドルートも並行して進められます。", backIntro:"← ガイドへ戻る", viewRecipe:"レシピを見る", viewUses:"用途を見る", itemFile:"アイテム情報", craftingGrid:"作業台クラフトグリッド", recipeArchive:"レシピ記録", outputCount:"完成数", letterKey:"文字は下の素材一覧に対応", recipeHint:"素材を選択すると、その素材のレシピと用途を確認できます。", noRecipe:"このアイテムのクラフトレシピは登録されていません。", chapterArchive:"チャプター記録", chapterHint:"ノードを選択して目標、進行状況、報酬を確認します。", page:"ページ",
   },
   "zh-TW": {
     intro:"✦ 00 · 導覽章節", map:"✦ 任務導圖", jei:"⌕ JEI 物品與配方索引", relic:"✧ 文物核心兌換",
@@ -780,12 +801,12 @@ function openCodexQuest(p, q, chapter, page) {
   const value = questProgressValue(p, counts, q);
   const progress = Math.min(value, q[3]);
   const reward = CHAPTER_REWARDS[chapter] || ["sc:dust_grit", 1, 1];
-  const status = completed ? "§a✓ 已完成" : "§e◇ 进行中";
+  const status = completed ? "§a" + codexText(p, "completed") : "§e" + codexText(p, "incomplete");
   const ids = questTargetIds(q);
   const claimed = claimedMaskOf(p)[q[0]] === "1";
   const needsSubmission = q[1] === "have" || q[1] === "have_all";
   const form = new ActionFormData()
-    .title("✦ QUEST FILE  #" + String(q[0] + 1).padStart(3, "0"))
+    .title("✦ " + codexText(p, "task") + "  #" + String(q[0] + 1).padStart(3, "0"))
     .body("§b" + chapterLabel(p, chapter) +
       "\n\n§f" + codexText(p, "task") + "\n§7" + questDescription(p, q) +
       "\n\n§f" + codexText(p, "submitted") + "\n§b" + progress + " §8/ §f" + q[3] + "\n" + progressBar(progress, q[3], 12) +
@@ -810,7 +831,11 @@ function openCodexQuest(p, q, chapter, page) {
   form.button(codexText(p, "back"));
   showCodexForm(p, form, (selection) => {
     if (selection < recipeTargets.length) {
-      openJeiItem(p, recipeTargets[selection], () => openCodexQuest(p, q, chapter, page));
+      if (RECIPE_BOOK[recipeTargets[selection]] && RECIPE_BOOK[recipeTargets[selection]].length) {
+        openCodexRecipe(p, recipeTargets[selection], 0, null, q, chapter, page);
+      } else {
+        openJeiItem(p, recipeTargets[selection], () => openCodexQuest(p, q, chapter, page));
+      }
       return;
     }
     if (!recipeTargets.length && canOpenItem && selection === 0) {
@@ -837,7 +862,7 @@ function openCodexQuest(p, q, chapter, page) {
 }
 function openCodexItemInfo(p, id, q, chapter, page) {
   const form = new ActionFormData()
-    .title("✦ ITEM FILE")
+    .title("✦ " + codexText(p, "itemFile"))
     .body("§b" + itemName(id) + "\n§7物品 ID：§f" + id + "\n\n§8此物品目前没有收录可展示的合成配方。");
   form.button("§8← 返回任务详情");
   showCodexForm(p, form, () => openCodexQuest(p, q, chapter, page));
@@ -857,15 +882,15 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
   }
   const recipe = recipes[recipeIndex] || recipes[0];
   const form = new ActionFormData()
-    .title("✦ RECIPE / " + itemName(output).toUpperCase())
-    .body("§b合成档案  §8· §f" + itemName(output) +
-      "\n§7产出数量：§f" + recipe.count +
-      "\n\n§f工作台摆放图（字母对应下方材料）\n" + recipeGrid(recipe.pattern) +
-      "\n\n§8点击下方材料图标，可继续查看该材料的配方。");
+    .title("✦ " + codexText(p, "recipeArchive") + " / " + localizedItemName(p, output).toUpperCase())
+    .body("§b" + codexText(p, "recipeArchive") + "  §8· §f" + localizedItemName(p, output) +
+      "\n§7" + codexText(p, "outputCount") + "：§f" + recipe.count +
+      "\n\n§f" + recipeGridSize(recipe.pattern) + "×" + recipeGridSize(recipe.pattern) + " " + codexText(p, "craftingGrid") + "（" + codexText(p, "letterKey") + "）\n" + recipeGrid(recipe.pattern) +
+      "\n\n§8" + codexText(p, "recipeHint"));
   const ingredients = Object.keys(recipe.key);
   for (const symbol of ingredients) {
     const id = recipe.key[symbol];
-    addItemButton(form, "§b" + symbol + " §8→ §f" + itemName(id), id);
+    addItemButton(form, "§b" + symbol + " §8→ §f" + localizedItemName(p, id), id);
   }
   if (recipes.length > 1) {
     form.button("§e查看另一种配方  §7(" + (recipeIndex + 1) + "/" + recipes.length + ")");
@@ -908,6 +933,7 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
     } catch (e) {
       p.onScreenDisplay.setActionBar("§cStellar Codex could not be delivered. Check your inventory.");
     }
+    mapMain:"資源成長主線", mapComplete:"已完成", mapPartial:"進行中", mapLocked:"尚未開始", mapHint:"選擇下方章節節點進入任務列表。各探索支線可以與資源主線並行推進。", backIntro:"← 返回導覽章節", viewRecipe:"查看合成配方", viewUses:"查看物品用途", itemFile:"物品檔案", craftingGrid:"工作台合成網格", recipeArchive:"配方檔案", outputCount:"產出數量", letterKey:"字母對應下方材料列表", recipeHint:"點擊下方材料，可以繼續查看該材料的配方與用途。", noRecipe:"目前物品沒有收錄可顯示的合成配方。", chapterArchive:"章節檔案", chapterHint:"選擇任務節點查看目標、進度和獎勵。", page:"第",
   }, 40);
 });
 
