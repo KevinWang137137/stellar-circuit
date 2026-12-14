@@ -729,7 +729,7 @@ const CODEX_TEXT = {
     relicSubmit:"Submit 1 core and draw a reward", relicMissing:"You do not have a Relic Core.", relicWon:"Relic Core submitted! Reward tier: ",
     introRuleTitle:"Important rule: item submission", introRuleBody:"Obtaining an item does NOT complete a quest. Open the Stellar Codex, enter the relevant quest, and press Submit Items. The system only consumes items after you press that button. Submit the required amount before claiming the quest reward.",
     questHave:"Submit {n} × {item}.", questAll:"Submit one of each: {items}.", questKill:"Defeat {n} × {item}.", questKillAny:"Defeat {n} Stellar creatures.", questPlace:"Place {n} × {item}.", questEat:"Consume {n} × {item}.", questWand:"Land {n} hits with {item}.",
-    incomplete:"Not completed", completed:"Completed"
+    incomplete:"Not completed", completed:"Completed",
     mapMain:"MAIN PROGRESSION TREE", mapComplete:"complete", mapPartial:"in progress", mapLocked:"not started", mapHint:"Select a chapter node below to open its quest list. Side branches can progress in parallel.", backIntro:"← Back to introduction", viewRecipe:"View recipe", viewUses:"View uses", itemFile:"Item file", craftingGrid:"crafting grid", recipeArchive:"Recipe archive", outputCount:"Output count", letterKey:"letters match the ingredient list", recipeHint:"Select an ingredient below to inspect its own recipes and uses.", noRecipe:"No crafting recipe is recorded for this item.", chapterArchive:"Chapter archive", chapterHint:"Select a quest node to inspect its objective and reward.", page:"Page",
   },
   zh: {
@@ -743,7 +743,7 @@ const CODEX_TEXT = {
     relicSubmit:"提交 1 个核心并抽取奖励", relicMissing:"你没有可提交的文物核心。", relicWon:"文物核心已提交！获得奖励等级：",
     introRuleTitle:"重要规则：物品提交制", introRuleBody:"获得物品不等于完成任务！请打开星辉宝典，进入对应任务详情，点击「提交物品」。只有点击按钮后，系统才会扣除物品并记录提交进度。达到要求后，还需要手动领取任务奖励。",
     questHave:"提交 {n} 个{item}。", questAll:"分别提交以下物品各 1 个：{items}。", questKill:"击败 {n} 个{item}。", questKillAny:"击败 {n} 个星辉生物。", questPlace:"放置 {n} 个{item}。", questEat:"食用 {n} 个{item}。", questWand:"使用{item}命中 {n} 次。",
-    incomplete:"尚未完成", completed:"已完成"
+    incomplete:"尚未完成", completed:"已完成",
     mapMain:"资源成长主线", mapComplete:"已完成", mapPartial:"进行中", mapLocked:"未开始", mapHint:"选择下方章节节点进入任务列表。各探索支线可以与资源主线并行推进。", backIntro:"← 返回导览章节", viewRecipe:"查看合成配方", viewUses:"查看物品用途", itemFile:"物品档案", craftingGrid:"工作台合成网格", recipeArchive:"配方档案", outputCount:"产出数量", letterKey:"字母对应下方材料列表", recipeHint:"点击下方材料，可以继续查看该材料的配方与用途。", noRecipe:"当前物品没有收录可展示的合成配方。", chapterArchive:"章节档案", chapterHint:"选择任务节点查看目标、进度和奖励。", page:"第",
   },
   ja: {
@@ -757,7 +757,7 @@ const CODEX_TEXT = {
     relicSubmit:"コアを1個提出して報酬を抽選", relicMissing:"遺物コアを持っていません。", relicWon:"遺物コアを提出しました。報酬ランク：",
     introRuleTitle:"重要ルール：アイテム提出制", introRuleBody:"アイテムを入手しただけではクエストは完了しません。Stellar Codexで該当クエストを開き、「アイテムを提出」を押してください。提出後、報酬を手動で受け取れます。",
     questHave:"{item} を {n} 個提出する。", questAll:"次のアイテムを各1個提出する：{items}。", questKill:"{item} を {n} 体倒す。", questKillAny:"星輝の生物を {n} 体倒す。", questPlace:"{item} を {n} 個設置する。", questEat:"{item} を {n} 個食べる。", questWand:"{item} で {n} 回攻撃を命中させる。",
-    incomplete:"未完了", completed:"完了"
+    incomplete:"未完了", completed:"完了",
     mapMain:"メイン進行ルート", mapComplete:"完了", mapPartial:"進行中", mapLocked:"未開始", mapHint:"下のチャプターノードを選択してクエスト一覧を開きます。サイドルートも並行して進められます。", backIntro:"← ガイドへ戻る", viewRecipe:"レシピを見る", viewUses:"用途を見る", itemFile:"アイテム情報", craftingGrid:"作業台クラフトグリッド", recipeArchive:"レシピ記録", outputCount:"完成数", letterKey:"文字は下の素材一覧に対応", recipeHint:"素材を選択すると、その素材のレシピと用途を確認できます。", noRecipe:"このアイテムのクラフトレシピは登録されていません。", chapterArchive:"チャプター記録", chapterHint:"ノードを選択して目標、進行状況、報酬を確認します。", page:"ページ",
   },
   "zh-TW": {
@@ -771,7 +771,10 @@ const CODEX_TEXT = {
     relicSubmit:"提交 1 個核心並抽取獎勵", relicMissing:"你沒有可提交的文物核心。", relicWon:"文物核心已提交！獲得獎勵等級：",
     introRuleTitle:"重要規則：物品提交制", introRuleBody:"獲得物品不等於完成任務！請開啟星輝寶典，進入對應任務詳情，點擊「提交物品」。只有點擊按鈕後，系統才會扣除物品並記錄提交進度。達到要求後，還需要手動領取任務獎勵。",
     questHave:"提交 {n} 個{item}。", questAll:"分別提交以下物品各 1 個：{items}。", questKill:"擊敗 {n} 個{item}。", questKillAny:"擊敗 {n} 個星輝生物。", questPlace:"放置 {n} 個{item}。", questEat:"食用 {n} 個{item}。", questWand:"使用{item}命中 {n} 次。",
-    incomplete:"尚未完成", completed:"已完成"
+    incomplete:"尚未完成", completed:"已完成",
+    mapMain:"資源成長主線", mapComplete:"已完成", mapPartial:"進行中", mapLocked:"尚未開始", mapHint:"選擇下方章節節點進入任務列表。各探索支線可以與資源主線並行推進。",
+    backIntro:"← 返回導覽章節", viewRecipe:"查看合成配方", viewUses:"查看物品用途", itemFile:"物品檔案", craftingGrid:"工作台合成網格", recipeArchive:"配方檔案", outputCount:"產出數量", letterKey:"字母對應下方材料列表", recipeHint:"點擊下方材料，可以繼續查看該材料的配方與用途。", noRecipe:"目前物品沒有收錄可顯示的合成配方。",
+    chapterArchive:"章節檔案", chapterHint:"選擇任務節點查看目標、進度和獎勵。", page:"第"
   }
 };
 function codexText(p, key) {
@@ -958,7 +961,6 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
     } catch (e) {
       p.onScreenDisplay.setActionBar("§cStellar Codex could not be delivered. Check your inventory.");
     }
-    mapMain:"資源成長主線", mapComplete:"已完成", mapPartial:"進行中", mapLocked:"尚未開始", mapHint:"選擇下方章節節點進入任務列表。各探索支線可以與資源主線並行推進。", backIntro:"← 返回導覽章節", viewRecipe:"查看合成配方", viewUses:"查看物品用途", itemFile:"物品檔案", craftingGrid:"工作台合成網格", recipeArchive:"配方檔案", outputCount:"產出數量", letterKey:"字母對應下方材料列表", recipeHint:"點擊下方材料，可以繼續查看該材料的配方與用途。", noRecipe:"目前物品沒有收錄可顯示的合成配方。", chapterArchive:"章節檔案", chapterHint:"選擇任務節點查看目標、進度和獎勵。", page:"第",
   }, 40);
 });
 
