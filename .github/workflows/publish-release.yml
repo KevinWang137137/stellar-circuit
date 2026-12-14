@@ -100,7 +100,9 @@ jobs:
             - Quest completion and reward claiming are separate actions; rewards are claimed manually.
             - Adds 4:1 Low → Mid → High → Relic Core crafting and a Relic Core exchange with large random reward bundles.
             - Adds procedural surface, underground, and sky ruins with different reward profiles.
-            - Includes localized key quest-book screens and relic item names for English, Simplified Chinese, Traditional Chinese, and Japanese.
-            - Keeps the integrated JEI-style item and recipe index.
+            - Adds a connected quest progression map with a seven-tier main path and parallel Hunting, Machines, and Devices branches.
+            - Localizes the full Codex introduction, chapter, quest, and recipe interfaces for English, Simplified Chinese, Traditional Chinese, and Japanese.
+            - Displays shaped recipes in correctly sized 2×2 or 3×3 grids, preserving empty slots and ingredient positions.
+            - Includes localized item, block, and creature names and keeps the integrated JEI-style item and recipe index.
 
             This is a pre-release. In-game testing on the target Bedrock version is still required.
