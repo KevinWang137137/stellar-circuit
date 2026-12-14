@@ -352,6 +352,30 @@
     },
     "sc_relic_core": {
       "textures": "textures/items/titan_gem"
+    },
+    "sc_dust_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_shard_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_lumen_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_circuit_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_prism_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_orbit_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_titan_core": {
+      "textures": "textures/items/stellar_core"
+    },
+    "sc_stellar_core": {
+      "textures": "textures/items/stellar_core"
     }
   }
 }

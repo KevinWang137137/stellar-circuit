@@ -54,7 +54,7 @@ jobs:
           node --check BP/scripts/main.js
           if ($LASTEXITCODE -ne 0) { throw "JavaScript syntax validation failed." }
 
-          node -e 'const fs=require("fs"); const s=fs.readFileSync("BP/scripts/main.js","utf8"); const start=s.indexOf("const QUESTS = ")+15; const end=s.indexOf("];",start)+1; if(start<15||end<=start) throw new Error("QUESTS array not found"); const q=JSON.parse(s.slice(start,end)); if(q.length!==396) throw new Error("Expected 396 quests, found "+q.length); const ids=q.map(x=>x[0]); if(new Set(ids).size!==396) throw new Error("Quest IDs are not unique"); if(!s.includes("QUESTS.sort((a, b) => a[0] - b[0])") || !s.includes("function chapterQuestList") || !s.includes("const QUEST_DISPLAY_PRIORITY")) throw new Error("Stable quest IDs or presentation ordering is missing"); if(!s.includes("§f●") || !s.includes("§5●") || !s.includes("lineColor")) throw new Error("Quest map status styling is missing"); for(const feature of ["function submitQuestItems","function claimQuestReward","function openRelicCoreExchange","function buildRuin"]) if(!s.includes(feature)) throw new Error("Missing required feature: "+feature); console.log("Validated "+q.length+" stable quest IDs and connected quest-map UI.");'
+          node -e 'const fs=require("fs"); const s=fs.readFileSync("BP/scripts/main.js","utf8"); const start=s.indexOf("const QUESTS = ")+15; const end=s.indexOf("];",start)+1; if(start<15||end<=start) throw new Error("QUESTS array not found"); const q=JSON.parse(s.slice(start,end)); if(q.length!==406) throw new Error("Expected 406 quests, found "+q.length); const ids=q.map(x=>x[0]); if(new Set(ids).size!==406) throw new Error("Quest IDs are not unique"); for(let id=0;id<406;id++) if(!ids.includes(id)) throw new Error("Missing stable quest ID "+id); if(!s.includes("QUESTS.sort((a, b) => a[0] - b[0])") || !s.includes("function chapterQuestList") || !s.includes("const QUEST_DISPLAY_PRIORITY")) throw new Error("Stable quest IDs or presentation ordering is missing"); if(!s.includes("§f●") || !s.includes("§5●") || !s.includes("lineColor")) throw new Error("Quest map status styling is missing"); for(const feature of ["function submitQuestItems","function claimQuestReward","function openRelicCoreExchange","function buildRuin"]) if(!s.includes(feature)) throw new Error("Missing required feature: "+feature); console.log("Validated "+q.length+" stable quest IDs and connected quest-map UI.");'
           if ($LASTEXITCODE -ne 0) { throw "Quest chain or 0.7.0 feature validation failed." }
 
           New-Item -ItemType Directory -Force release | Out-Null
@@ -86,7 +86,7 @@ jobs:
           tag_name: v${{ steps.release.outputs.version }}
           target_commitish: ${{ github.sha }}
           name: Stellar Circuit v${{ steps.release.outputs.version }}
-          prerelease: true
+          prerelease: false
           draft: false
           overwrite_files: true
           files: ${{ steps.release.outputs.addon }}
@@ -96,7 +96,7 @@ jobs:
             Fantasy runes meet orbital technology in this Minecraft Bedrock add-on.
 
             - Behavior Pack + Resource Pack bundled as one importable .mcaddon.
-            - Preserves all 396 quest definitions and IDs; item objectives now require explicit submission in the Stellar Codex.
+            - Preserves all original 396 quest definitions and IDs, and adds 10 Stellar Finale objectives; item objectives now require explicit submission in the Stellar Codex.
             - Quest completion and reward claiming are separate actions; rewards are claimed manually.
             - Adds 4:1 Low → Mid → High → Relic Core crafting and a Relic Core exchange with large random reward bundles.
             - Adds procedural surface, underground, and sky ruins with different reward profiles.
@@ -105,5 +105,7 @@ jobs:
             - Displays shaped recipes in correctly sized 2×2 or 3×3 grids, preserving empty slots and ingredient positions.
             - Includes localized item, block, and creature names and keeps the integrated JEI-style item and recipe index.
             - Adds a dedicated star-embossed Quest Book item icon and renames the item to Quest Book in English, Simplified Chinese, Traditional Chinese, and Japanese.
+            - Adds Chapter XI, Stellar Finale, seven tier cores, and the Stellar Core.
+            - Adds a functional Stellar Forge block. New core and Forge icons are transparent placeholders pending final artwork.
 
-            This is a pre-release. In-game testing on the target Bedrock version is still required.
+            This is a full release. In-game testing on the target Bedrock version is still recommended.
