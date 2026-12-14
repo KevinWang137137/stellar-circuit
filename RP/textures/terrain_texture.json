@@ -169,6 +169,9 @@
     },
     "sc_dust_workbench": {
       "textures": "textures/blocks/dust_block"
+    },
+    "sc_stellar_forge": {
+      "textures": "textures/blocks/stellar_forge"
     }
   }
 }
