@@ -104,5 +104,6 @@ jobs:
             - Localizes the full Codex introduction, chapter, quest, and recipe interfaces for English, Simplified Chinese, Traditional Chinese, and Japanese.
             - Displays shaped recipes in correctly sized 2×2 or 3×3 grids, preserving empty slots and ingredient positions.
             - Includes localized item, block, and creature names and keeps the integrated JEI-style item and recipe index.
+            - Adds a dedicated star-embossed Quest Book item icon and renames the item to Quest Book in English, Simplified Chinese, Traditional Chinese, and Japanese.
 
             This is a pre-release. In-game testing on the target Bedrock version is still required.

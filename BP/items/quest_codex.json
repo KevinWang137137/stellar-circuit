@@ -11,7 +11,7 @@
       "minecraft:icon": "sc_quest_codex",
       "minecraft:max_stack_size": 1,
       "minecraft:display_name": {
-        "value": "item.sc:quest_codex"
+        "value": "item.sc:quest_codex.name"
       },
       "minecraft:glint": true
     }
