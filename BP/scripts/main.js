@@ -440,53 +440,40 @@ function openJeiCatalog(p, page, query) {
   const normalized = String(query || "").trim().toLowerCase();
   const all = jeiItemIds();
   const list = normalized ? all.filter((id) =>
-    id.toLowerCase().includes(normalized) || itemName(id).toLowerCase().includes(normalized)) : all;
-  const pageSize = 12;
-  const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
+    id.toLowerCase().includes(normalized) || localizedItemName(p, id).toLowerCase().includes(normalized) ||
+    itemName(id).toLowerCase().includes(normalized)) : all;
+  const pageSize = 12, pageCount = Math.max(1, Math.ceil(list.length / pageSize));
   const currentPage = Math.max(0, Math.min(page, pageCount - 1));
   const slice = list.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
-  const form = new ActionFormData()
-    .title("✦ JEI ITEM INDEX")
-    .body("§7物品与配方索引  §8· §f" + list.length + " 项" +
-      (normalized ? "\n§b筛选：§f" + query : "") +
-      "\n§8选择物品查看合成来源与用途。\n§7第 " + (currentPage + 1) + " / " + pageCount + " 页");
-  form.button("§b⌕ 搜索 / 筛选物品");
-  for (const id of slice) addItemButton(form, "§f" + itemName(id), id);
-  if (currentPage > 0) form.button("§e← 上一页");
-  if (currentPage + 1 < pageCount) form.button("§e下一页 →");
-  form.button("§8← 返回星辉图鉴");
+  const form = new ActionFormData().title("✦ " + codexText(p, "catalog"))
+    .body("§7" + codexText(p, "catalog") + "  §8· §f" + list.length +
+      (normalized ? "\n§b" + codexText(p, "filter") + "：§f" + query : "") +
+      "\n§8" + codexText(p, "catalogHint") + "\n§7" + codexText(p, "page") + " " + (currentPage + 1) + " / " + pageCount);
+  form.button("§b⌕ " + codexText(p, "search"));
+  for (const id of slice) addItemButton(form, "§f" + localizedItemName(p, id), id);
+  if (currentPage > 0) form.button("§e" + codexText(p, "previous"));
+  if (currentPage + 1 < pageCount) form.button("§e" + codexText(p, "next"));
+  form.button("§8" + codexText(p, "backCodex"));
   showCodexForm(p, form, (selection) => {
     if (selection === 0) {
-      const search = new ModalFormData()
-        .title("JEI SEARCH")
-        .textField("输入物品名称或 ID", "dust / sc:dust_gem", query || "");
+      const search = new ModalFormData().title(codexText(p, "search"))
+        .textField(codexText(p, "searchPrompt"), "dust / sc:dust_gem", query || "");
       search.show(p).then((response) => {
-        if (!response || response.canceled) {
-          openJeiCatalog(p, currentPage, query);
-          return;
-        }
+        if (!response || response.canceled) { openJeiCatalog(p, currentPage, query); return; }
         openJeiCatalog(p, 0, String(response.formValues && response.formValues[0] || ""));
       }).catch(() => openJeiCatalog(p, currentPage, query));
       return;
     }
     if (selection >= 1 && selection <= slice.length) {
-      const id = slice[selection - 1];
-      openJeiItem(p, id, () => openJeiCatalog(p, currentPage, query));
+      openJeiItem(p, slice[selection - 1], () => openJeiCatalog(p, currentPage, query));
       return;
     }
     let nav = selection - 1 - slice.length;
-    if (currentPage > 0) {
-      if (nav === 0) { openJeiCatalog(p, currentPage - 1, query); return; }
-      nav--;
-    }
-    if (currentPage + 1 < pageCount && nav === 0) {
-      openJeiCatalog(p, currentPage + 1, query);
-      return;
-    }
+    if (currentPage > 0) { if (nav === 0) { openJeiCatalog(p, currentPage - 1, query); return; } nav--; }
+    if (currentPage + 1 < pageCount && nav === 0) { openJeiCatalog(p, currentPage + 1, query); return; }
     openCodex(p);
   });
 }
-
 function recipeGridSize(pattern) {
   const height = Array.isArray(pattern) ? pattern.length : 0;
   const width = Array.isArray(pattern) ? Math.max(0, ...pattern.map((row) => String(row || "").length)) : 0;
@@ -630,12 +617,10 @@ function openCodexMap(p) {
 
 function openCodex(p) {
   claimedMaskOf(p);
-  const mask = maskOf(p);
-  const done = completedCount(mask);
+  const mask = maskOf(p), done = completedCount(mask);
   const chapters = [...new Set(QUESTS.map((q) => q[5]))];
   const orderedChapters = CODEX_CHAPTER_ORDER.filter((chapter) => chapters.includes(chapter));
-  const form = new ActionFormData()
-    .title("✦ STELLAR CODEX")
+  const form = new ActionFormData().title("✦ STELLAR CODEX")
     .body("§b✦ §fSTELLAR CIRCUIT\n§7" + codexText(p, "progress") + "  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16));
   form.button(codexText(p, "intro") + "\n§7" + codexText(p, "introDesc"));
   form.button(codexText(p, "map") + "\n§7" + codexText(p, "mapDesc"));
@@ -644,8 +629,8 @@ function openCodex(p) {
   for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
-    const iconId = questItemIcon(list[0]);
-    addItemButton(form, (count === list.length ? "§a✓ " : "§f") + chapterLabel(p, chapter) + "\n§7" + count + " / " + list.length + " 完成", iconId);
+    addItemButton(form, (count === list.length ? "§a✓ " : "§f") + chapterLabel(p, chapter) +
+      "\n§7" + count + " / " + list.length + " " + codexText(p, "completed"), questItemIcon(list[0]));
   }
   showCodexForm(p, form, (selection) => {
     if (selection === 0) { openCodexIntro(p, 0); return; }
@@ -833,7 +818,7 @@ function openCodexQuest(p, q, chapter, page) {
   const recipeTargets = canOpenItem ? ids.filter((id) =>
     (RECIPE_BOOK[id] && RECIPE_BOOK[id].length) || jeiRecipeUses(id).length) : [];
   if (recipeTargets.length) {
-    for (const id of recipeTargets) addItemButton(form, "§b✦ " + codexText(p, "viewRecipe") + " / " + codexText(p, "viewUses") + " §f" + localizedItemName(p, id), id);
+    for (const id of recipeTargets) addItemButton(form, "§b✦ " + codexText(p, RECIPE_BOOK[id] && RECIPE_BOOK[id].length ? "viewRecipe" : "viewUses") + " §f" + localizedItemName(p, id), id);
   } else if (canOpenItem) {
     addItemButton(form, "§7" + codexText(p, "itemFile") + "  §f" + localizedItemName(p, ids[0]) + " §8(" + codexText(p, "unrecordedRecipe") + ")", ids[0]);
   }
