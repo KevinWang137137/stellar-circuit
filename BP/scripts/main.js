@@ -262,7 +262,7 @@ const QUEST_DISPLAY_PRIORITY = {
   "Machines": ["void_grate", "scrap_plating", "helix_pillar", "aurora_glass", "gilded_circuit", "signal_pylon", "relay_coil", "capacitor_bank", "star_tile", "ion_vent", "phase_pane_block", "memory_lattice", "gravity_plate", "echo_stone", "pulse_brick", "comet_crate", "filament_mesh", "ward_stone", "rune_altar", "null_lamp"]
 };
 function chapterQuestList(chapter) {
-  const list = chapterQuestList(chapter);
+  const list = QUESTS.filter((q) => q[5] === chapter);
   const order = QUEST_DISPLAY_PRIORITY[chapter];
   if (!order) return list;
   const rank = Object.create(null);
