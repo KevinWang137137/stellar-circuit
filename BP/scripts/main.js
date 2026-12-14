@@ -918,9 +918,9 @@ function openCodexItemInfo(p, id, q, chapter, page) {
 function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page) {
   const recipes = RECIPE_BOOK[output] || [];
   if (!recipes.length) {
-    const form = new ActionFormData().title("✦ RECIPE ARCHIVE")
-      .body("§b" + itemName(output) + "\n§7当前档案没有收录该物品的配方。");
-    form.button("§8← 返回");
+    const form = new ActionFormData().title("✦ " + codexText(p, "recipeArchive"))
+      .body("§b" + localizedItemName(p, output) + "\n§7" + codexText(p, "noRecipe"));
+    form.button("§8" + codexText(p, "back"));
     showCodexForm(p, form, () => {
       if (parentOutput) openCodexRecipe(p, parentOutput, 0, null, q, chapter, page);
       else if (q) openCodexQuest(p, q, chapter, page);
