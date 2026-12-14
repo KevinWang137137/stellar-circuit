@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Resources",
-    "description": "Stellar Circuit 0.7.2 preview resources with the new Quest Book icon and localized item name.",
+    "description": "Stellar Circuit 0.7.3 preview resources.",
     "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
     "version": [
       0,
       7,
-      2
+      3
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         7,
-        2
+        3
       ]
     }
   ]
