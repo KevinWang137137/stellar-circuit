@@ -1,5 +1,5 @@
 pack.name=Stellar Circuit
-pack.description=Stellar Circuit 0.5.0 preview. Fantasy technology with a JEI-style item and recipe browser.
+pack.description=Stellar Circuit 0.7.1 preview resources with localized item, block, and creature names.
 item.sc:dust_gem.name=Aether Dust Gem
 item.sc:dust_grit.name=Aether Dust Grit
 item.sc:dust_ration.name=Aether Dust Ration
