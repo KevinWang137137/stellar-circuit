@@ -101,7 +101,7 @@ jobs:
             - Adds 4:1 Low → Mid → High → Relic Core crafting and a Relic Core exchange with large random reward bundles.
             - Adds procedural surface, underground, and sky ruins with different reward profiles.
             - Adds a connected quest-map interface with item-icon nodes, light completed nodes and links, dark incomplete nodes and inactive links, chapter branches, and chapter-local numbering. Keeps persistent quest IDs stable while presenting crafting prerequisites in the correct order, including Dust Workbench before Dust Gem progression.
-            - Localizes the full Codex introduction, chapter, quest, and recipe interfaces for English, Simplified Chinese, Traditional Chinese, and Japanese. Normalizes locale identifiers with hyphens and underscores to prevent Chinese clients falling back to English.
+            - Fixes client-language detection by requiring the Script API version that exposes Player.clientSystemInfo.locale; adds a persistent in-Codex language selector for Automatic, Simplified Chinese, Traditional Chinese, English, and Japanese.
             - Displays shaped recipes in correctly sized 2×2 or 3×3 grids, preserving empty slots and ingredient positions.
             - Includes localized item, block, and creature names and keeps the integrated JEI-style item and recipe index.
             - Adds a dedicated star-embossed Quest Book item icon and renames the item to Quest Book in English, Simplified Chinese, Traditional Chinese, and Japanese.
