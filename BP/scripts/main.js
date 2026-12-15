@@ -652,6 +652,7 @@ function openCodex(p) {
   form.button(codexText(p, "map") + "\n§7" + codexText(p, "mapDesc"));
   form.button(codexText(p, "jei") + "\n§7" + codexText(p, "jeiDesc"));
   form.button(codexText(p, "relic") + "\n§7" + codexText(p, "relicDesc"));
+  form.button("语言 / Language");
   for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
     const count = list.filter((q) => mask[q[0]] === "1").length;
@@ -663,7 +664,8 @@ function openCodex(p) {
     if (selection === 1) { openCodexMap(p); return; }
     if (selection === 2) { openJeiCatalog(p, 0, ""); return; }
     if (selection === 3) { openRelicCoreExchange(p); return; }
-    openCodexChapter(p, orderedChapters[selection - 4], 0);
+    if (selection === 4) { openLanguageSettings(p); return; }
+    openCodexChapter(p, orderedChapters[selection - 5], 0);
   });
 }
 function chapterLabel(p, chapter) {
@@ -713,16 +715,43 @@ function openCodexChapter(p, chapter, page) {
     openCodex(p);
   });
 }
+function normalizeLocale(raw) {
+  const value = String(raw || "en_US").replace(/-/g, "_");
+  if (/^zh_(CN|Hans|SG)$/i.test(value)) return "zh_CN";
+  if (/^zh_(TW|HK|Hant|MO)$/i.test(value)) return "zh_TW";
+  if (/^ja/i.test(value)) return "ja_JP";
+  if (/^en/i.test(value)) return "en_US";
+  return value;
+}
 function playerLocale(p) {
+  // A saved player choice takes priority, allowing localization even on clients
+  // where automatic locale detection is unavailable.
   try {
-    const info = p.clientSystemInfo || {};
-    const raw = String(info.locale || info.language || "en_US").replace(/-/g, "_");
-    if (/^zh_(CN|Hans)$/i.test(raw)) return "zh_CN";
-    if (/^zh_(TW|HK|Hant)$/i.test(raw)) return "zh_TW";
-    if (/^ja/i.test(raw)) return "ja_JP";
-    if (/^en/i.test(raw)) return "en_US";
-    return raw;
-  } catch (e) { return "en_US"; }
+    const override = p.getDynamicProperty("sc:locale_override");
+    if (typeof override === "string" && override !== "auto") return normalizeLocale(override);
+  } catch (e) {}
+  try {
+    return normalizeLocale(p.clientSystemInfo.locale);
+  } catch (e) {
+    return "en_US";
+  }
+}
+function openLanguageSettings(p) {
+  const form = new ActionFormData()
+    .title("✦ Language / 语言")
+    .body("选择任务书显示语言。自动模式会读取 Minecraft 客户端语言。\nChoose the Codex language. Automatic follows the Minecraft client language.");
+  form.button("自动跟随游戏语言 / Automatic");
+  form.button("简体中文");
+  form.button("繁體中文");
+  form.button("English");
+  form.button("日本語");
+  form.button("返回 / Back");
+  const values = ["auto", "zh_CN", "zh_TW", "en_US", "ja_JP"];
+  showCodexForm(p, form, (selection) => {
+    if (selection === 5) { openCodex(p); return; }
+    try { p.setDynamicProperty("sc:locale_override", values[selection]); } catch (e) {}
+    openCodex(p);
+  });
 }
 const CODEX_TEXT = {
   en: {
