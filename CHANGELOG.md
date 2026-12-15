@@ -1,29 +1,18 @@
 # Changelog
 
-## 0.7.1 preview
+## 0.8.2 preview
 
 ### Fixed
-- Replaced the chapter-list imitation of a quest map with a connected progression diagram: seven-tier main path plus parallel Hunting, Machines, and Devices branches.
-- Enabled Behavior Pack locale declarations for English, Simplified Chinese, Traditional Chinese, and Japanese.
-- Localized all five Codex introduction pages and added translated map, chapter, and recipe UI labels.
-- Quest detail recipe links now open the actual shaped recipe view directly when a recipe is recorded.
-- Recipe displays now choose a 2×2 grid for compact patterns and a 3×3 grid for larger patterns, preserving empty slots and ingredient positions.
-- Added localized names for the Resource Pack's items, blocks, and creatures in the supported languages.
+- Fixed the root cause of Chinese and other non-English clients falling back to English: the pack now declares the Script API version that exposes `Player.clientSystemInfo.locale`.
+- Added locale normalization for Simplified Chinese, Traditional Chinese, Japanese, and English locale variants.
+- Added a persistent language selector inside the Stellar Codex. Players can follow the game language or explicitly choose 简体中文、繁體中文、English、 or 日本語.
+- Raised the minimum Bedrock version to 1.21.90 to match the required Script API.
 
 ### Preserved
-- All 396 quest definitions and IDs.
-- Existing quest quantities, rewards, chapter membership, crafting data, progression, and archaeology settings.
+- All 435 quest IDs, objectives, rewards, chapter order, and progression requirements.
+- Existing worlds and player quest progress; language choice is stored per player.
 
-### Notes
-- This is a pre-release. The new forms and localization still require in-game testing on the target Bedrock version.
-- The add-on continues to target Bedrock 1.21.50+ and retains the existing Script API dependencies.
-
-## 0.7.0 preview
-
-### Added
-- Added manual quest item submission and separate manual reward claiming.
-- Added 4-to-1 relic crafting, Relic Core redemption, and procedurally assembled surface, underground, and sky ruins.
-
-### Preserved
-- All 396 quest entries and their existing IDs, targets, and quantities.
-- Existing seven-tier materials, recipes, progression parameters, and archaeology discovery settings.
+## 0.8.1 preview
+- Added the 29-step Survival Introduction chapter before Dust progression.
+- Added vanilla item translations and locale normalization.
+- Preserved quest IDs 0–405 and added survival quest IDs 406–434.
