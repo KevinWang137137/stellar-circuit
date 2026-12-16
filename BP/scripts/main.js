@@ -1118,37 +1118,35 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
     else openCodex(p);
   });
 }
-function deliverQuestCodex(player, attempt = 0) {
+function deliverQuestCodex(player) {
   try {
-    // Use the same typed Inventory component as quest submission.
+    // This marker belongs to the new delivery implementation. Older releases
+    // could set sc:codex_given before the item was actually inserted, so that
+    // legacy flag must not suppress this one-time repair.
+    if (player.getDynamicProperty("sc:codex_delivery_v3") === true) return;
+
     const inventory = player.getComponent(EntityComponentTypes.Inventory);
     const container = inventory && inventory.container;
-    if (!container) {
-      if (attempt < 10) {
-        system.runTimeout(() => deliverQuestCodex(player, attempt + 1), 20);
-      } else {
-        player.onScreenDisplay.setActionBar("§cQuest Book delivery failed: inventory is not ready.");
-      }
-      return;
-    }
+    if (!container) return;
 
-    // Never rely on the dynamic flag: verify the real inventory first.
+    // If an older pack already delivered the book, preserve it and mark the
+    // migration complete without creating a duplicate.
     for (let slot = 0; slot < container.size; slot++) {
       const stack = container.getItem(slot);
       if (stack && stack.typeId === "sc:quest_codex") {
         player.setDynamicProperty("sc:codex_given", true);
+        player.setDynamicProperty("sc:codex_delivery_v3", true);
         return;
       }
     }
 
-    const book = new ItemStack("sc:quest_codex", 1);
-    const leftover = container.addItem(book);
+    const leftover = container.addItem(new ItemStack("sc:quest_codex", 1));
     if (leftover) {
-      // A full inventory must not silently consume the delivery attempt.
+      // Keep the book obtainable even when every inventory slot is occupied.
       const dropped = player.dimension.spawnItem(leftover, player.location);
-      if (!dropped) throw new Error("Quest Book could not be inserted or dropped.");
+      if (!dropped) return;
     } else {
-      // Confirm insertion before recording delivery.
+      // Do not set the migration marker until the inventory confirms insertion.
       let confirmed = false;
       for (let slot = 0; slot < container.size; slot++) {
         const stack = container.getItem(slot);
@@ -1157,29 +1155,36 @@ function deliverQuestCodex(player, attempt = 0) {
           break;
         }
       }
-      if (!confirmed) throw new Error("Quest Book insertion could not be confirmed.");
+      if (!confirmed) return;
     }
 
     player.setDynamicProperty("sc:codex_given", true);
+    player.setDynamicProperty("sc:codex_delivery_v3", true);
     player.onScreenDisplay.setActionBar("§b✦ Stellar Circuit §r— Your Quest Book is ready.");
   } catch (error) {
-    if (attempt < 10) {
-      system.runTimeout(() => deliverQuestCodex(player, attempt + 1), 20);
-    } else {
-      player.onScreenDisplay.setActionBar("§cQuest Book could not be delivered. Please check your inventory.");
-    }
+    // Leave the migration marker unset. The periodic check will retry later.
+    try {
+      console.warn("[Stellar Circuit] Quest Book delivery will retry: " + error);
+    } catch (logError) {}
   }
 }
 
 world.afterEvents.playerSpawn.subscribe((ev) => {
-  const p = ev.player;
-  // Check on every spawn, not only initialSpawn. This also repairs saves where
-  // an earlier version set the delivery flag without successfully adding the book.
+  const player = ev.player;
   system.runTimeout(() => {
-    deliverQuestCodex(p);
-    scan(p, false);
-  }, 40);
+    deliverQuestCodex(player);
+    scan(player, false);
+  }, 20);
 });
+
+// A spawn event alone is not a reliable delivery guarantee across all world
+// load/respawn paths. Reconcile every online player periodically until the
+// one-time delivery marker is successfully written.
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    deliverQuestCodex(player);
+  }
+}, 40);
 
 world.afterEvents.itemUse.subscribe((ev) => {
   const p = ev.source;
