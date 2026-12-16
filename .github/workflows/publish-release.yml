@@ -37,8 +37,9 @@ jobs:
 
           $bp = Get-Content BP/manifest.json -Raw | ConvertFrom-Json
           $rp = Get-Content RP/manifest.json -Raw | ConvertFrom-Json
-          if (($bp.header.version -join '.') -ne $version) {
-            throw "Behavior Pack version does not match release version $version"
+          $manifestVersion = ($version -split '-')[0]
+          if (($bp.header.version -join '.') -ne $manifestVersion) {
+            throw "Behavior Pack version does not match release base version $manifestVersion"
           }
           $resourceDependency = @($bp.dependencies | Where-Object { $_.uuid -eq $rp.header.uuid })
           if ($resourceDependency.Count -ne 1) {
