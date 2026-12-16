@@ -1081,27 +1081,49 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
     else openCodex(p);
   });
 }
-world.afterEvents.playerSpawn.subscribe((ev) => {
-  if (!ev.initialSpawn) return;
-  const p = ev.player;
-  system.runTimeout(() => {
-    try {
-      const inv = p.getComponent("minecraft:inventory");
-      const container = inv && inv.container;
-      if (p.getDynamicProperty("sc:codex_given") !== true) {
-        const counts = inventoryCounts(p);
-        if (!counts["sc:quest_codex"] && container) {
-          const book = new ItemStack("sc:quest_codex", 1);
-          const leftover = container.addItem(book);
-          if (leftover) p.dimension.spawnItem(leftover, p.location);
-        }
-        p.setDynamicProperty("sc:codex_given", true);
-        p.onScreenDisplay.setActionBar("§b✦ Stellar Circuit §r— Your Stellar Codex is ready.");
+function deliverQuestCodex(player, attempt = 0) {
+  try {
+    const inventory = player.getComponent("minecraft:inventory");
+    const container = inventory && inventory.container;
+    if (!container) {
+      if (attempt < 5) {
+        system.runTimeout(() => deliverQuestCodex(player, attempt + 1), 20);
+      } else {
+        player.onScreenDisplay.setActionBar("§cStellar Codex delivery failed: inventory is not ready.");
       }
-      scan(p, false);
-    } catch (e) {
-      p.onScreenDisplay.setActionBar("§cStellar Codex could not be delivered. Check your inventory.");
+      return;
     }
+
+    // The dynamic flag is not proof that the item is still present. Always
+    // verify the actual inventory so upgrades and lost books can recover.
+    for (let slot = 0; slot < container.size; slot++) {
+      const stack = container.getItem(slot);
+      if (stack && stack.typeId === "sc:quest_codex") {
+        player.setDynamicProperty("sc:codex_given", true);
+        return;
+      }
+    }
+
+    const leftover = container.addItem(new ItemStack("sc:quest_codex", 1));
+    if (leftover) player.dimension.spawnItem(leftover, player.location);
+    player.setDynamicProperty("sc:codex_given", true);
+    player.onScreenDisplay.setActionBar("§b✦ Stellar Circuit §r— Your Stellar Codex is ready.");
+  } catch (error) {
+    if (attempt < 5) {
+      system.runTimeout(() => deliverQuestCodex(player, attempt + 1), 20);
+    } else {
+      player.onScreenDisplay.setActionBar("§cStellar Codex could not be delivered. Check your inventory.");
+    }
+  }
+}
+
+world.afterEvents.playerSpawn.subscribe((ev) => {
+  const p = ev.player;
+  // Check on every spawn, not only initialSpawn. This also repairs saves where
+  // an earlier version set the delivery flag without successfully adding the book.
+  system.runTimeout(() => {
+    deliverQuestCodex(p);
+    scan(p, false);
   }, 40);
 });
 
