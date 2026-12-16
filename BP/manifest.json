@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Stellar Circuit 0.8.2 — reliable language detection and manual Codex language selection.",
+    "description": "Stellar Circuit 0.8.3 — reliable language detection and manual Codex language selection.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       0,
       8,
-      2
+      3
     ],
     "min_engine_version": [
       1,
