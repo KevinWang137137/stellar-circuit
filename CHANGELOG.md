@@ -6,7 +6,7 @@
 - Use the typed Inventory component for Quest Book delivery, matching the inventory API used by quest submission.
 - Verify that the Quest Book was actually inserted; if the inventory is full, drop the remaining book instead of silently marking delivery complete.
 - Retry delivery for up to 10 seconds when the player inventory is not ready or delivery fails.
-- Bump Behavior Pack and Resource Pack versions to 0.8.3-bug-fix2 pack version metadata is aligned with the intended 0.8.3 release line.
+- Set the Behavior Pack and Resource Pack numeric manifest versions to 0.8.3, matching this bug-fix release line.
 - Preserve all 435 quest IDs, objectives, quantities, rewards, chapter order, and existing player progress.
 
 ### Notes
