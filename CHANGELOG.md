@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.3 preview
+
+### Fixed
+- Made Quest Codex delivery retry when the player inventory is not ready.
+- Verify the actual inventory on every player spawn instead of trusting a stale delivery flag; missing books are restored, including in existing worlds.
+- Preserve the existing 435 quests, quest progress, rewards, language settings, and progression.
+
 ## 0.8.2 preview
 
 ### Fixed
