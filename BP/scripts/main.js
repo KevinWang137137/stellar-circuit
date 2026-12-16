@@ -63,7 +63,8 @@ function takeFromInventorySnapshot(snapshot, typeId, amount) {
     if (!stack || stack.typeId !== typeId) continue;
     const removed = Math.min(stack.amount, remaining);
     const nextAmount = stack.amount - removed;
-    snapshot.container.setItem(entry.slot, nextAmount > 0 ? new ItemStack(typeId, nextAmount) : undefined);
+    stack.amount = nextAmount;
+    snapshot.container.setItem(entry.slot, nextAmount > 0 ? stack : undefined);
     remaining -= removed;
     entry.amount -= removed;
   }
