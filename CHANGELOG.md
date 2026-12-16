@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.3-bug-fix1 preview
+
+### Fixed
+- Reworked quest item submission to read the player's inventory through the typed Inventory component, take one consistent inventory snapshot, and validate/remove exact item stacks from that same container.
+- Unified inventory counting and item removal so the submitted quantity is not calculated from a separate inventory read.
+- Preserved all 435 quest IDs, objectives, quantities, rewards, chapter order, and existing player progress.
+
+### Notes
+- Automated validation does not replace an in-game Bedrock test; treat this as a targeted bug-fix preview until verified in-game.
+
+
 ## 0.8.3 preview
 
 ### Fixed
