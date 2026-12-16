@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.4-bug-fix1 preview
+
+### Fixed
+- Use the typed Inventory component for Quest Book delivery, matching the inventory API used by quest submission.
+- Verify that the Quest Book was actually inserted; if the inventory is full, drop the remaining book instead of silently marking delivery complete.
+- Retry delivery for up to 10 seconds when the player inventory is not ready or delivery fails.
+- Bump Behavior Pack and Resource Pack versions to 0.8.4 so Bedrock can recognize the update instead of retaining the 0.8.3 pack version.
+- Preserve all 435 quest IDs, objectives, quantities, rewards, chapter order, and existing player progress.
+
+### Notes
+- Automated validation does not replace an in-game Bedrock test; this remains a targeted preview fix until tested in-game.
+
+
 ## 0.8.3-bug-fix1 preview
 
 ### Fixed
