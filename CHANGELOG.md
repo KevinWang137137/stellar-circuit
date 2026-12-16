@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.4-bug-fix1 preview
+## 0.8.4-bug-fix2 preview
 
 ### Fixed
 - Use the typed Inventory component for Quest Book delivery, matching the inventory API used by quest submission.
