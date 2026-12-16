@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.3-bug-fix3 preview
+
+### Fixed
+- Added a periodic online-player reconciliation check so Quest Book delivery no longer depends only on the player-spawn event firing as expected.
+- Added a new one-time delivery migration marker; older releases' stale `sc:codex_given` flags cannot block the missing-book repair.
+- Existing Quest Books are detected before delivery, preventing duplicates; a full inventory drops the remaining book instead of silently failing.
+- Delivery retries automatically while the player inventory is unavailable or insertion cannot be confirmed.
+- Preserved all 435 quest IDs, objectives, quantities, rewards, chapter order, and existing player progress.
+
+### Notes
+- Automated validation does not replace an in-game Bedrock test; this remains a targeted preview fix until tested in-game.
+
+
 ## 0.8.3-bug-fix2 preview
 
 ### Fixed
