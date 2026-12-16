@@ -1120,19 +1120,19 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
 }
 function deliverQuestCodex(player, attempt = 0) {
   try {
-    const inventory = player.getComponent("minecraft:inventory");
+    // Use the same typed Inventory component as quest submission.
+    const inventory = player.getComponent(EntityComponentTypes.Inventory);
     const container = inventory && inventory.container;
     if (!container) {
-      if (attempt < 5) {
+      if (attempt < 10) {
         system.runTimeout(() => deliverQuestCodex(player, attempt + 1), 20);
       } else {
-        player.onScreenDisplay.setActionBar("§cStellar Codex delivery failed: inventory is not ready.");
+        player.onScreenDisplay.setActionBar("§cQuest Book delivery failed: inventory is not ready.");
       }
       return;
     }
 
-    // The dynamic flag is not proof that the item is still present. Always
-    // verify the actual inventory so upgrades and lost books can recover.
+    // Never rely on the dynamic flag: verify the real inventory first.
     for (let slot = 0; slot < container.size; slot++) {
       const stack = container.getItem(slot);
       if (stack && stack.typeId === "sc:quest_codex") {
@@ -1141,15 +1141,32 @@ function deliverQuestCodex(player, attempt = 0) {
       }
     }
 
-    const leftover = container.addItem(new ItemStack("sc:quest_codex", 1));
-    if (leftover) player.dimension.spawnItem(leftover, player.location);
+    const book = new ItemStack("sc:quest_codex", 1);
+    const leftover = container.addItem(book);
+    if (leftover) {
+      // A full inventory must not silently consume the delivery attempt.
+      const dropped = player.dimension.spawnItem(leftover, player.location);
+      if (!dropped) throw new Error("Quest Book could not be inserted or dropped.");
+    } else {
+      // Confirm insertion before recording delivery.
+      let confirmed = false;
+      for (let slot = 0; slot < container.size; slot++) {
+        const stack = container.getItem(slot);
+        if (stack && stack.typeId === "sc:quest_codex") {
+          confirmed = true;
+          break;
+        }
+      }
+      if (!confirmed) throw new Error("Quest Book insertion could not be confirmed.");
+    }
+
     player.setDynamicProperty("sc:codex_given", true);
-    player.onScreenDisplay.setActionBar("§b✦ Stellar Circuit §r— Your Stellar Codex is ready.");
+    player.onScreenDisplay.setActionBar("§b✦ Stellar Circuit §r— Your Quest Book is ready.");
   } catch (error) {
-    if (attempt < 5) {
+    if (attempt < 10) {
       system.runTimeout(() => deliverQuestCodex(player, attempt + 1), 20);
     } else {
-      player.onScreenDisplay.setActionBar("§cStellar Codex could not be delivered. Check your inventory.");
+      player.onScreenDisplay.setActionBar("§cQuest Book could not be delivered. Please check your inventory.");
     }
   }
 }
