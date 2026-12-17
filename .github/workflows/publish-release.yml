@@ -37,6 +37,11 @@ jobs:
 
           $bp = Get-Content BP/manifest.json -Raw | ConvertFrom-Json
           $rp = Get-Content RP/manifest.json -Raw | ConvertFrom-Json
+          if (($bp.header.min_engine_version -join '.') -ne '1.26.60' -or ($rp.header.min_engine_version -join '.') -ne '1.26.60') { throw "Both packs must target Minecraft Bedrock 26.60 (1.26.60)." }
+          $serverApi = @($bp.dependencies | Where-Object { $_.module_name -eq '@minecraft/server' })
+          $uiApi = @($bp.dependencies | Where-Object { $_.module_name -eq '@minecraft/server-ui' })
+          if ($serverApi.Count -ne 1 -or $serverApi[0].version -ne '2.11.0') { throw "Expected @minecraft/server 2.11.0 for Bedrock 26.60." }
+          if ($uiApi.Count -ne 1 -or $uiApi[0].version -ne '2.3.0') { throw "Expected @minecraft/server-ui 2.3.0 for Bedrock 26.60." }
           $manifestVersion = ($version -split '-')[0]
           if (($bp.header.version -join '.') -ne $manifestVersion) {
             throw "Behavior Pack version does not match release base version $manifestVersion"
@@ -109,5 +114,6 @@ jobs:
             - Removes the preview-only chatSend event dependency that could interrupt script initialization and prevent later item-use listeners from registering.
             - Adds Chapter XI, Stellar Finale, seven tier cores, and the Stellar Core.
             - Adds a functional Stellar Forge block. New core and Forge icons are transparent placeholders pending final artwork.
+            - Targets Minecraft Bedrock 26.60 (minimum engine version 1.26.60), using `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0.
 
             This is a preview release. In-game testing on the target Bedrock version is still recommended.
