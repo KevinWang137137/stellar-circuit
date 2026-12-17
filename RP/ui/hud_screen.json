@@ -1,0 +1,19 @@
+{
+  "namespace": "hud",
+  "hud_actionbar_text@common.hud_actionbar_text": {
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [8, 38],
+    "size": [230, "100%c + 8px"],
+    "text_alignment": "left",
+    "layer": 100
+  },
+  "hud_actionbar_text/actionbar_message": {
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [6, 4],
+    "size": [218, "100%c"],
+    "text_alignment": "left",
+    "font_scale_factor": 0.8
+  }
+}
