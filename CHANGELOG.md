@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.4 preview — Quest Book System Replacement
+
+### Changed
+- Removed the unreliable automatic Quest Book inventory-delivery loop. Opening the quest interface no longer depends on a spawn event, inventory timing, or a delivery marker.
+- Added direct in-game chat access: type `!questbook` or `!quest` to open the integrated Stellar Circuit Quest Book. The Chinese alias `!星辉任务书` is also supported.
+- Kept the physical `sc:quest_codex` item as an optional portable entry point; it remains craftable and using it opens the same integrated interface.
+- Renamed the main interface title to **STELLAR QUEST BOOK**.
+- Updated the introduction instructions to explain the new access method.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), task quantities, rewards, chapter order, progression rules, recipes, and existing player progress data.
+- The existing chapter map, quest details, item submission, reward claiming, localization, and JEI-style recipe index.
+- One combined Behavior Pack + Resource Pack `.mcaddon` installation; no external Quest Book add-on is required.
+
+### Notes
+- This preview changes the access path, not the underlying quest-progress storage. In-game verification is still required on Bedrock 1.21.90+.
+
+
+# Changelog
+
 ## 0.8.3-bug-fix3 preview
 
 ### Fixed
