@@ -569,7 +569,7 @@ const INTRO_PAGES = [
   },
   {
     title: "任务书怎么使用",
-    body: "§f1. 获取任务书\n§7首次进入世界时，系统会把 Stellar Codex 放入你的背包。手持并使用它即可打开任务书。\n\n§f2. 选择章节\n§7章节目录显示各章节的完成数量。打开「任务导图」可查看七级资源主线，以及狩猎、机械、装置支线。\n\n§f3. 查看任务\n§7点击任务条目可查看目标、当前进度、完成状态和奖励。任务进度按玩家分别保存。\n\n§f4. 领取奖励\n§7达到任务条件后会自动完成，并自动发放物品与经验，不需要手动提交。"
+    body: "§f1. 获取任务书\n§7在聊天栏输入 !questbook 即可随时打开任务书；也可以制作 Quest Book 物品，手持并使用它打开。\n\n§f2. 选择章节\n§7章节目录显示各章节的完成数量。打开「任务导图」可查看七级资源主线，以及狩猎、机械、装置支线。\n\n§f3. 查看任务\n§7点击任务条目可查看目标、当前进度、完成状态和奖励。任务进度按玩家分别保存。\n\n§f4. 领取奖励\n§7物品任务需要先提交所需物品；行为任务达到目标后会自动完成。任务完成后，点击「领取任务奖励」获取物品与经验。"
   },
   {
     title: "JEI 配方查询",
@@ -584,14 +584,14 @@ function openCodexIntro(p, page) {
       {title:"Welcome to Stellar Circuit",body:"§b✦ STELLAR CIRCUIT\n§fFantasy runes × orbital technology\n\n§7Adds a seven-tier resource progression, exploration, and crafting experience to Minecraft Bedrock.\n\n§fMain features\n§b• §f7 material tiers and progression paths\n§b• §f18 original creatures\n§b• §f55 blocks and 112 items\n§b• §fRune devices, machines, weapons, and charms\n§b• §f435 individual quest objectives\n\n§8This guide introduces progression, the Codex, and recipe lookup."},
       {title:"Resource progression",body:"§fSeven-tier resource path\n\n§bⅠ Dust\n§8↓\n§bⅡ Shard\n§8↓\n§bⅢ Lumen\n§8↓\n§bⅣ Circuit\n§8↓\n§bⅤ Prism\n§8↓\n§bⅥ Orbit\n§8↓\n§bⅦ Titan\n\n§7Mine ores for Grit, refine it into Gems, then craft tools, armor, food, and building materials.\n\n§eOres generate in newly created chunks only."},
       {title:"Crafting and exploration",body:"§fResources and gear\n§7Every tier includes ore, Grit, Gems, storage blocks, bricks, lamps, glass, food, tools, and armor.\n\n§fMachines and runes\n§7Craft rune altars, relay coils, capacitor banks, signal pylons, gravity plates, memory lattices, and more.\n\n§fCreatures and combat\n§7Explore and fight Stellar creatures such as Circuit Wisp, Dust Wraith, Prism Beetle, Orbit Drone, and Core Titan.\n\n§fSpecial equipment\n§7Four wands, six charms, Hover Boots, and other utility items."},
-      {title:"Quest Book & Submission Rules",body:"§f1. Obtain the Stellar Codex\n§7The Codex is given when you first join. Hold and use it to open the quest book.\n\n§f2. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f3. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f4. Claim rewards manually\n§7After submitting the required amount, press Claim Quest Reward. Action-based quests also require manual reward claiming."},
+      {title:"Quest Book & Submission Rules",body:"§f1. Open the Stellar Quest Book\n§7Type !questbook in chat to open the Quest Book at any time, or craft the Quest Book item and use it.\n\n§f2. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f3. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f4. Claim rewards manually\n§7After submitting the required amount, press Claim Quest Reward. Action-based quests also require manual reward claiming."},
       {title:"JEI Recipe Lookup",body:"§fOpen the index\n§7Choose JEI Item & Recipe Index on the Codex home page, or open a recipe link from a quest.\n\n§fRecipe display\n§7Shaped recipes show their exact 2×2 or 3×3 crafting grid. Empty slots are preserved and letters correspond to the ingredient list.\n\n§fFollow ingredients\n§7Select an ingredient to inspect its own recipes and uses.\n\n§8This is a Bedrock Script API recipe browser inspired by JEI, not the Java Edition JEI mod."}
     ],
     zh: [
       {title:"欢迎来到星辉回路",body:"§b✦ STELLAR CIRCUIT\n§f奇幻符文 × 轨道科技\n\n§7星辉回路为 Minecraft 基岩版增加一套围绕七级矿物成长的冒险与制作内容。\n\n§f主要内容\n§b• §f7 个矿物等级与资源成长线\n§b• §f18 种原创生物\n§b• §f55 种方块、112 种物品\n§b• §f符文装置、机械方块、武器与饰品\n§b• §f435 个个人任务目标\n\n§8本导览将介绍内容、成长路线、任务书和配方查询。"},
       {title:"资源成长路线",body:"§f七级资源路线\n\n§bⅠ 尘埃 Dust\n§8↓\n§bⅡ 碎晶 Shard\n§8↓\n§bⅢ 流明 Lumen\n§8↓\n§bⅣ 电路 Circuit\n§8↓\n§bⅤ 棱镜 Prism\n§8↓\n§bⅥ 轨道 Orbit\n§8↓\n§bⅦ 泰坦 Titan\n\n§7开采矿石获得碎粒，再加工成宝石，用于制作工具、盔甲、食物和建筑材料。\n\n§e提示：矿石只会在新生成的区块中出现。"},
       {title:"制作与探索内容",body:"§f资源与装备\n§7每个等级都有矿石、碎粒、宝石、储存方块、砖块、灯、玻璃、食物、工具和盔甲。\n\n§f机械与符文\n§7制作符文祭坛、继电线圈、电容组、信号塔、重力板和记忆晶格等装置。\n\n§f生物与战斗\n§7探索并对抗 Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone 和 Core Titan 等星辉生物。\n\n§f特殊装备\n§7四种法杖、六种护符、悬浮靴及其他功能道具。"},
-      {title:"任务书与提交规则",body:"§f1. 获取星辉宝典\n§7首次进入世界时，系统会发放 Stellar Codex。手持并使用它即可打开任务书。\n\n§f2. 选择章节与任务\n§7通过章节目录或任务导图查看目标、进度和奖励。\n\n§f3. 重要规则：物品提交制\n§e获得物品不等于完成任务！背包里有物品不会自动计入。必须进入对应任务详情，主动点击「提交物品」，系统才会扣除物品并记录进度。\n\n§f4. 手动领取奖励\n§7提交数量达到要求后，任务完成。还必须点击「领取任务奖励」，奖励才会发放。"},
+      {title:"任务书与提交规则",body:"§f1. 获取星辉宝典\n§7在聊天栏输入 !questbook 即可随时打开任务书；也可以制作 Quest Book 物品，手持并使用它打开。\n\n§f2. 选择章节与任务\n§7通过章节目录或任务导图查看目标、进度和奖励。\n\n§f3. 重要规则：物品提交制\n§e获得物品不等于完成任务！背包里有物品不会自动计入。必须进入对应任务详情，主动点击「提交物品」，系统才会扣除物品并记录进度。\n\n§f4. 手动领取奖励\n§7提交数量达到要求后，任务完成。还必须点击「领取任务奖励」，奖励才会发放。"},
       {title:"JEI 配方查询",body:"§f打开索引\n§7在任务书首页选择「JEI 物品与配方索引」，也可以从任务详情直接打开配方。\n\n§f配方显示\n§7有序配方会显示准确的 2×2 或 3×3 工作台网格，空格会保留，字母对应下方材料列表。\n\n§f追踪材料\n§7点击材料可继续查看它自己的配方与用途。\n\n§8这是基于基岩版 Script API 的 JEI 风格配方查询界面，并非 Java 版 JEI 模组。"}
     ],
     "zh-TW": [
@@ -602,10 +602,10 @@ function openCodexIntro(p, page) {
       {title:"JEI 配方查詢",body:"§f開啟索引\n§7在任務書首頁選擇「JEI 物品與配方索引」，也可以從任務詳情直接開啟配方。\n\n§f配方顯示\n§7有序配方會顯示正確的 2×2 或 3×3 工作台網格，空格會保留，字母對應下方材料列表。\n\n§f追蹤材料\n§7點擊材料即可繼續查看它自己的配方與用途。\n\n§8這是以基岩版 Script API 製作的 JEI 風格配方查詢介面，並非 Java 版 JEI 模組。"}
     ],
     ja: [
-      {title:"Stellar Circuitへようこそ",body:"§b✦ STELLAR CIRCUIT\n§f幻想ルーン × 軌道テクノロジー\n\n§7Minecraft Bedrockに7段階の鉱石進行、冒険、クラフトを追加します。\n\n§f主なコンテンツ\n§b• §f7段階の資源と成長ルート\n§b• §f18種類のオリジナル生物\n§b• §f55種類のブロック、112種類のアイテム\n§b• §fルーン装置、機械、武器、チャーム\n§b• §f396個の個人クエスト\n\n§8このガイドでは進行、Codex、レシピ検索を紹介します。"},
+      {title:"Stellar Circuitへようこそ",body:"§b✦ STELLAR CIRCUIT\n§f幻想ルーン × 軌道テクノロジー\n\n§7Minecraft Bedrockに7段階の鉱石進行、冒険、クラフトを追加します。\n\n§f主なコンテンツ\n§b• §f7段階の資源と成長ルート\n§b• §f18種類のオリジナル生物\n§b• §f55種類のブロック、112種類のアイテム\n§b• §fルーン装置、機械、武器、チャーム\n§b• §f435個の個人クエスト\n\n§8このガイドでは進行、Codex、レシピ検索を紹介します。"},
       {title:"資源の進行ルート",body:"§f7段階の資源ルート\n\n§bⅠ Dust\n§8↓\n§bⅡ Shard\n§8↓\n§bⅢ Lumen\n§8↓\n§bⅣ Circuit\n§8↓\n§bⅤ Prism\n§8↓\n§bⅥ Orbit\n§8↓\n§bⅦ Titan\n\n§7鉱石を採掘してGritを入手し、Gemに加工して道具、防具、食料、建材を作ります。\n\n§e鉱石は新しく生成されたチャンクにのみ出現します。"},
       {title:"クラフトと探索",body:"§f資源と装備\n§7各段階に鉱石、Grit、Gem、ブロック、レンガ、ランプ、ガラス、食料、道具、防具があります。\n\n§f機械とルーン\n§7ルーン祭壇、リレーコイル、コンデンサーバンク、信号塔、重力プレート、メモリーラティスなどを作成できます。\n\n§f生物と戦闘\n§7Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone、Core Titanなどを探索して戦います。\n\n§f特殊装備\n§74種類の杖、6種類のチャーム、ホバーブーツなど。"},
-      {title:"Codexとアイテム提出ルール",body:"§f1. Stellar Codexを入手\n§7初回参加時にCodexが付与されます。手に持って使用してください。\n\n§f2. チャプターとクエストを選択\n§7目標、進行状況、報酬を確認できます。\n\n§f3. 重要：アイテム提出制\n§eアイテムを所持しているだけでは完了しません。該当クエストを開き、「アイテムを提出」を押してください。提出時に所持品から消費され、進行状況に反映されます。\n\n§f4. 報酬を手動で受け取る\n§7必要数を提出した後、「クエスト報酬を受け取る」を押してください。"},
+      {title:"Codexとアイテム提出ルール",body:"§f1. Stellar Quest Bookを開く\n§7チャットで !questbook と入力すると、いつでもクエストブックを開けます。Quest Book アイテムを作成して使用することもできます。\n\n§f2. チャプターとクエストを選択\n§7目標、進行状況、報酬を確認できます。\n\n§f3. 重要：アイテム提出制\n§eアイテムを所持しているだけでは完了しません。該当クエストを開き、「アイテムを提出」を押してください。提出時に所持品から消費され、進行状況に反映されます。\n\n§f4. 報酬を手動で受け取る\n§7必要数を提出した後、「クエスト報酬を受け取る」を押してください。"},
       {title:"JEIレシピ検索",body:"§f一覧を開く\n§7CodexのホームからJEIアイテム・レシピ一覧を開くか、クエスト詳細のレシピリンクを選択します。\n\n§fレシピ表示\n§7レシピは正確な2×2または3×3の作業台グリッドで表示されます。空きマスも保持され、文字は下の素材一覧に対応します。\n\n§f素材を追跡\n§7素材を選択すると、その素材のレシピと用途を確認できます。\n\n§8Bedrock Script APIによるJEI風ブラウザーであり、Java版JEI modではありません。"}
     ]
   };
@@ -683,7 +683,7 @@ function openCodex(p) {
   const mask = maskOf(p), done = completedCount(mask);
   const chapters = [...new Set(QUESTS.map((q) => q[5]))];
   const orderedChapters = CODEX_CHAPTER_ORDER.filter((chapter) => chapters.includes(chapter));
-  const form = new ActionFormData().title("✦ STELLAR CODEX")
+  const form = new ActionFormData().title("✦ STELLAR QUEST BOOK")
     .body("§b✦ §fSTELLAR CIRCUIT\n§7" + codexText(p, "progress") + "  §b" + done + " §8/ §f" + TOTAL + "\n" + progressBar(done, TOTAL, 16));
   form.button(codexText(p, "intro") + "\n§7" + codexText(p, "introDesc"));
   form.button(codexText(p, "map") + "\n§7" + codexText(p, "mapDesc"));
@@ -1118,73 +1118,29 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
     else openCodex(p);
   });
 }
-function deliverQuestCodex(player) {
-  try {
-    // This marker belongs to the new delivery implementation. Older releases
-    // could set sc:codex_given before the item was actually inserted, so that
-    // legacy flag must not suppress this one-time repair.
-    if (player.getDynamicProperty("sc:codex_delivery_v3") === true) return;
-
-    const inventory = player.getComponent(EntityComponentTypes.Inventory);
-    const container = inventory && inventory.container;
-    if (!container) return;
-
-    // If an older pack already delivered the book, preserve it and mark the
-    // migration complete without creating a duplicate.
-    for (let slot = 0; slot < container.size; slot++) {
-      const stack = container.getItem(slot);
-      if (stack && stack.typeId === "sc:quest_codex") {
-        player.setDynamicProperty("sc:codex_given", true);
-        player.setDynamicProperty("sc:codex_delivery_v3", true);
-        return;
-      }
-    }
-
-    const leftover = container.addItem(new ItemStack("sc:quest_codex", 1));
-    if (leftover) {
-      // Keep the book obtainable even when every inventory slot is occupied.
-      const dropped = player.dimension.spawnItem(leftover, player.location);
-      if (!dropped) return;
-    } else {
-      // Do not set the migration marker until the inventory confirms insertion.
-      let confirmed = false;
-      for (let slot = 0; slot < container.size; slot++) {
-        const stack = container.getItem(slot);
-        if (stack && stack.typeId === "sc:quest_codex") {
-          confirmed = true;
-          break;
-        }
-      }
-      if (!confirmed) return;
-    }
-
-    player.setDynamicProperty("sc:codex_given", true);
-    player.setDynamicProperty("sc:codex_delivery_v3", true);
-    player.onScreenDisplay.setActionBar("§b✦ Stellar Circuit §r— Your Quest Book is ready.");
-  } catch (error) {
-    // Leave the migration marker unset. The periodic check will retry later.
-    try {
-      console.warn("[Stellar Circuit] Quest Book delivery will retry: " + error);
-    } catch (logError) {}
-  }
-}
-
+// Quest Book access no longer depends on automatic inventory delivery.
+// Players can open the integrated book directly from chat, or craft and use
+// the physical Quest Book item. This also works in existing worlds where the
+// previous delivery flags may already be stale.
 world.afterEvents.playerSpawn.subscribe((ev) => {
   const player = ev.player;
-  system.runTimeout(() => {
-    deliverQuestCodex(player);
-    scan(player, false);
-  }, 20);
+  system.runTimeout(() => scan(player, false), 20);
 });
 
-// A spawn event alone is not a reliable delivery guarantee across all world
-// load/respawn paths. Reconcile every online player periodically until the
-// one-time delivery marker is successfully written.
-system.runInterval(() => {
-  for (const player of world.getAllPlayers()) {
-    deliverQuestCodex(player);
-  }
-}, 40);
+world.beforeEvents.chatSend.subscribe((ev) => {
+  const message = String(ev.message || "").trim().toLowerCase();
+  if (message !== "!questbook" && message !== "!quest" && message !== "!星辉任务书") return;
+  ev.cancel = true;
+  const player = ev.sender;
+  system.run(() => {
+    try {
+      scan(player, false);
+      openCodex(player);
+    } catch (error) {
+      try { player.sendMessage("§cStellar Circuit Quest Book could not open: " + error); } catch (e) {}
+    }
+  });
+});
 
 world.afterEvents.itemUse.subscribe((ev) => {
   const p = ev.source;

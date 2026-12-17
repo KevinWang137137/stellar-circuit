@@ -1,11 +1,11 @@
 # Stellar Circuit
 
-**Stellar Circuit / 星辉回路** is a Minecraft Bedrock add-on themed around fantasy runes and orbital technology. Version **0.8.2 preview**.
+**Stellar Circuit / 星辉回路** is a Minecraft Bedrock add-on themed around fantasy runes and orbital technology. Version **0.8.4 preview**.
 
 ## Features
 - Seven material tiers: Dust, Shard, Lumen, Circuit, Prism, Orbit, and Titan.
 - 55 blocks, 112 items, and 18 creatures, plus machines, devices, weapons, charms, and equipment.
-- The Stellar Codex quest book, chapter progression map, recipe and usage index, and shaped 2×2 / 3×3 recipe displays.
+- The integrated Stellar Quest Book, chapter progression map, recipe and usage index, and shaped 2×2 / 3×3 recipe displays. Type `!questbook` or `!quest` in chat to open it; the craftable Quest Book item is an optional shortcut.
 - Archaeology with low-, mid-, and high-grade relics, travelling archaeologists, and exchange trades.
 - Procedural surface, underground, and sky ruins.
 - Stellar Finale chapter, seven tier cores, and a functional Stellar Forge.
@@ -30,9 +30,9 @@ The Codex supports English, Simplified Chinese, Traditional Chinese, and Japanes
 1. Import the single `Stellar-Circuit-v0.8.2.mcaddon` file.
 2. Enable **Stellar Circuit Behavior** and **Stellar Circuit Resources** on the world.
 3. Use Minecraft Bedrock 1.21.90 or newer. Enable the **Beta APIs** experiment required by the Script API systems.
-4. Use the Quest Book / Stellar Codex item to open the quest interface.
+4. Type `!questbook` or `!quest` in chat to open the Quest Book. You can also craft and use the Quest Book item.
 
 Ores generate in newly generated chunks. Back up worlds before testing preview builds.
 
 ## Status
-**0.8.2 is a preview**, not the 1.0.0 formal release. Custom geometry, custom sounds, and some advanced world-generation systems remain in development.
+**0.8.4 is a preview**, not the 1.0.0 formal release. Custom geometry, custom sounds, and some advanced world-generation systems remain in development.
