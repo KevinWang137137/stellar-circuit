@@ -101,7 +101,8 @@ jobs:
             - Quest completion and reward claiming are separate actions; rewards are claimed manually.
             - Adds 4:1 Low → Mid → High → Relic Core crafting and a Relic Core exchange with large random reward bundles.
             - Adds procedural surface, underground, and sky ruins with different reward profiles.
-            - Includes the integrated Stellar Quest Book with a connected quest map, chapter branches, task details, rewards, and recipe lookup. The Quest Book opens automatically the first time each player joins a world; no command is required. The physical Quest Book item and `/scriptevent sc:questbook open` remain available as fallback access paths. No external Quest Book add-on is required.\n            - Adds a left-side HUD for unlocked tasks and progress; double-tap Sneak to expand or collapse the list. HUD progress is player-specific.
+            - Includes the integrated Stellar Quest Book with a connected quest map, chapter branches, task details, rewards, and recipe lookup. The Quest Book opens automatically the first time each player joins a world; no command is required. The physical Quest Book item and `/scriptevent sc:questbook open` remain available as fallback access paths. No external Quest Book add-on is required.
+            - Adds a left-side HUD for unlocked tasks and progress; double-tap Sneak to expand or collapse the list. HUD progress is player-specific.
             - Fixes client-language detection by requiring the Script API version that exposes Player.clientSystemInfo.locale; adds a persistent in-Codex language selector for Automatic, Simplified Chinese, Traditional Chinese, English, and Japanese.
             - Displays shaped recipes in correctly sized 2×2 or 3×3 grids, preserving empty slots and ingredient positions.
             - Includes localized item, block, and creature names and keeps the integrated JEI-style item and recipe index.
