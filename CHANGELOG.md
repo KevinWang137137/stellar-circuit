@@ -1,3 +1,20 @@
+## 0.8.9 preview — Minecraft Bedrock 26.60 compatibility
+
+### Changed
+- Raised the minimum Minecraft Bedrock version for both packs to 1.26.60 (Bedrock 26.60).
+- Updated the stable Script API dependency to `@minecraft/server` 2.11.0.
+- Updated the UI dependency to `@minecraft/server-ui` 2.3.0 so it matches the current 2.x server API line.
+- Updated Behavior Pack, Resource Pack, and module versions to 0.8.9.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), objectives, quantities, rewards, chapter order, progression rules, recipes, and existing player progress data.
+- Existing quest book, HUD, gameplay content, and pack UUIDs.
+
+### Verification
+- Release validation checks the exact 26.60 minimum engine version and Script API module versions, JavaScript syntax, quest IDs, HUD registration, and package contents. This automated validation does not replace an in-game test on Minecraft Bedrock 26.60.
+
+---
+
 ## 0.8.8 preview — HUD and script initialization repair
 
 ### Fixed
