@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.8.5 preview — Quest Book startup and command fix
+
+### Fixed
+- Removed the direct subscription to `world.beforeEvents.chatSend`. That chat event is pre-release/experimental and may be unavailable in a world without the required experimental API; an unavailable event could throw during script initialization and prevent later listeners (including Quest Book item use) from registering.
+- Added the stable `system.afterEvents.scriptEventReceive` entry point. With cheats enabled, run `/scriptevent sc:questbook open` to open the integrated Quest Book.
+- Kept the physical Quest Book item as a second entry point. If needed, obtain it with `/give @s sc:quest_codex`, then hold and use it.
+- The script event handler validates the event ID, player source, and action before opening the UI; UI errors are reported to the invoking player.
+- Updated the in-book instructions in Simplified Chinese, English, and Japanese.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), task quantities, rewards, chapter order, progression rules, recipes, and existing player progress data.
+- The existing chapter map, quest details, item submission, reward claiming, localization, and JEI-style recipe index.
+- One combined Behavior Pack + Resource Pack `.mcaddon` installation. No external Quest Book add-on is required.
+
+### Verification
+- Source syntax and quest-data validation will run in GitHub Actions.
+- The new entry point uses the documented Script API system-after event. Actual in-game verification on the target Bedrock version is still required.
+
+
+# Changelog
+
 ## 0.8.4 preview — Quest Book System Replacement
 
 ### Changed
