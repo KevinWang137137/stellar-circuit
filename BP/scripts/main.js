@@ -1176,14 +1176,14 @@ world.afterEvents.playerButtonInput.subscribe((ev) => {
   const player = ev.player;
   try {
     const tick = system.currentTick;
-    const previous = num(player, "sc:hud_sneak_tap_tick");
-    if (previous > 0 && tick - previous <= 10) {
+    const previous = num(player, "sc:hud_sneak_tap_tick") - 1;
+    if (previous >= 0 && tick - previous <= 10) {
       player.setDynamicProperty("sc:hud_sneak_tap_tick", 0);
       const expanded = player.getDynamicProperty("sc:hud_expanded") === true;
       player.setDynamicProperty("sc:hud_expanded", !expanded);
       player.onScreenDisplay.setActionBar(questHudText(player));
     } else {
-      player.setDynamicProperty("sc:hud_sneak_tap_tick", tick);
+      player.setDynamicProperty("sc:hud_sneak_tap_tick", tick + 1);
     }
   } catch (error) {}
 });
