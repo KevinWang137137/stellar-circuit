@@ -1,4 +1,20 @@
-# Changelog
+## 0.8.7 preview — Unlocked Quest HUD
+
+### Added
+- Added a persistent left-side quest HUD using the Resource Pack's HUD layout override.
+- Lists unlocked quest objectives with live progress and completion states; Survival Introduction unlocks sequentially, and Dust progression follows the existing Survival gate. Other chapter branches follow the existing Codex availability rules.
+- Added a cross-platform double-tap Sneak shortcut to expand or collapse the HUD. The full chapter lists, quest details, rewards, and recipe archive remain in the Quest Book.
+- Refreshes each player's HUD independently so multiplayer players see their own unlocks and progress.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), task quantities, rewards, chapter order, progression rules, recipes, and existing player progress data.
+- Automatic first-join Quest Book opening and the physical Quest Book item.
+
+### Notes
+- The stable Script API exposes Sneak and Jump input events rather than arbitrary custom keyboard bindings, so this preview uses double-tap Sneak rather than claiming a configurable keybind.
+- Automated validation does not replace an in-game test of the HUD layout and input behavior.
+
+\n# Changelog
 
 ## 0.8.6 preview — Automatic Quest Book on first join
 
