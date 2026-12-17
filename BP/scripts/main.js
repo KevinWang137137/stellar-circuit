@@ -1177,7 +1177,7 @@ world.afterEvents.playerButtonInput.subscribe((ev) => {
   try {
     const tick = system.currentTick;
     const previous = num(player, "sc:hud_sneak_tap_tick") - 1;
-    if (previous >= 0 && tick - previous <= 10) {
+    if (previous >= 0 && tick >= previous && tick - previous <= 10) {
       player.setDynamicProperty("sc:hud_sneak_tap_tick", 0);
       const expanded = player.getDynamicProperty("sc:hud_expanded") === true;
       player.setDynamicProperty("sc:hud_expanded", !expanded);
