@@ -1,3 +1,18 @@
+## 0.8.8 preview — HUD and script initialization repair
+
+### Fixed
+- Registered `RP/ui/hud_screen.json` through the required `RP/ui/_ui_defs.json`, so Bedrock loads the left-side HUD layout.
+- Removed the unguarded subscription to the pre-release `world.afterEvents.playerButtonInput` event, which could throw during script initialization and prevent later systems (including automatic Quest Book opening) from registering.
+- Replaced the button event subscription with guarded polling through `Player.inputInfo.getButtonState`; unsupported input access is isolated per player and cannot stop the rest of the add-on script.
+- Added release validation for the UI registration file, HUD layout, and safe input polling.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), objectives, quantities, rewards, chapter order, progression rules, recipes, and existing player progress data.
+- The Quest Book, automatic first-join opening, HUD display, and all existing gameplay content.
+
+### Verification
+- Automated checks cover JavaScript syntax, manifests, quest IDs, UI JSON registration, and package contents. In-game verification remains necessary.
+
 ## 0.8.7 preview — Unlocked Quest HUD
 
 ### Added
