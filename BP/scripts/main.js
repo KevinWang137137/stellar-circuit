@@ -1168,25 +1168,32 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
     else openCodex(p);
   });
 }
-// The HUD uses a double-tap of Sneak as a cross-platform toggle.
-// Bedrock's stable Script API exposes Jump and Sneak inputs, not arbitrary
-// user-defined keyboard keys; double-tapping avoids consuming Jump.
-world.afterEvents.playerButtonInput.subscribe((ev) => {
-  if (ev.button !== InputButton.Sneak || ev.newButtonState !== ButtonState.Pressed) return;
-  const player = ev.player;
-  try {
-    const tick = system.currentTick;
-    const previous = num(player, "sc:hud_sneak_tap_tick") - 1;
-    if (previous >= 0 && tick >= previous && tick - previous <= 10) {
-      player.setDynamicProperty("sc:hud_sneak_tap_tick", 0);
-      const expanded = player.getDynamicProperty("sc:hud_expanded") === true;
-      player.setDynamicProperty("sc:hud_expanded", !expanded);
-      player.onScreenDisplay.setActionBar(questHudText(player));
-    } else {
-      player.setDynamicProperty("sc:hud_sneak_tap_tick", tick + 1);
-    }
-  } catch (error) {}
-});
+// Poll the stable Player.inputInfo API instead of subscribing to the
+// pre-release WorldAfterEvents.playerButtonInput signal. Missing input support
+// is isolated per player and can never interrupt Quest Book initialization.
+system.runInterval(() => {
+  for (const player of world.getPlayers()) {
+    try {
+      const input = player.inputInfo;
+      if (!input || typeof input.getButtonState !== "function") continue;
+      const pressed = input.getButtonState(InputButton.Sneak) === ButtonState.Pressed;
+      const wasDown = player.getDynamicProperty("sc:hud_sneak_was_down") === true;
+      if (pressed && !wasDown) {
+        const tick = system.currentTick;
+        const previous = num(player, "sc:hud_sneak_tap_tick") - 1;
+        if (previous >= 0 && tick >= previous && tick - previous <= 10) {
+          player.setDynamicProperty("sc:hud_sneak_tap_tick", 0);
+          const expanded = player.getDynamicProperty("sc:hud_expanded") === true;
+          player.setDynamicProperty("sc:hud_expanded", !expanded);
+          player.onScreenDisplay.setActionBar(questHudText(player));
+        } else {
+          player.setDynamicProperty("sc:hud_sneak_tap_tick", tick + 1);
+        }
+      }
+      if (pressed !== wasDown) player.setDynamicProperty("sc:hud_sneak_was_down", pressed);
+    } catch (error) {}
+  }
+}, 1);
 
 // Refresh each player's own ActionBar so their HUD reflects personal unlocks
 // and progress. The Resource Pack positions this ActionBar panel on the left.
