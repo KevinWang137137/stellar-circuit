@@ -1,6 +1,6 @@
 # Stellar Circuit
 
-**Stellar Circuit / 星辉回路** is a Minecraft Bedrock add-on themed around fantasy runes and orbital technology. Version **0.8.5 preview**.
+**Stellar Circuit / 星辉回路** is a Minecraft Bedrock add-on themed around fantasy runes and orbital technology. Version **0.8.7 preview**.
 **BUGS?** my mail: kw966686@gmail.com
 curseforge:https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
 
@@ -8,6 +8,7 @@ curseforge:https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
 - Seven material tiers: Dust, Shard, Lumen, Circuit, Prism, Orbit, and Titan.
 - 55 blocks, 112 items, and 18 creatures, plus machines, devices, weapons, charms, and equipment.
 - The integrated Stellar Quest Book, chapter progression map, recipe and usage index, and shaped 2×2 / 3×3 recipe displays. The Quest Book opens automatically the first time each player joins a world. The physical Quest Book item remains available as a reusable shortcut.
+- A left-side quest HUD that lists unlocked objectives and live progress. Double-tap Sneak to expand or collapse the list; the full chapter archive remains in the Quest Book.
 - Archaeology with low-, mid-, and high-grade relics, travelling archaeologists, and exchange trades.
 - Procedural surface, underground, and sky ruins.
 - Stellar Finale chapter, seven tier cores, and a functional Stellar Forge.
@@ -32,7 +33,7 @@ The Codex supports English, Simplified Chinese, Traditional Chinese, and Japanes
 1. Import the single `Stellar-Circuit-v0.8.2.mcaddon` file.
 2. Enable **Stellar Circuit Behavior** and **Stellar Circuit Resources** on the world.
 3. Use Minecraft Bedrock 1.21.90 or newer. Enable the **Beta APIs** experiment required by the Script API systems.
-4. Join the world: the Quest Book opens automatically the first time you enter. You do not need to enter a command. If you close it, use the physical Quest Book item to reopen it.
+4. Join the world: the Quest Book opens automatically the first time you enter. You do not need to enter a command. If you close it, use the physical Quest Book item to reopen it. The unlocked quest HUD appears on the left; double-tap Sneak to expand or collapse it.
 
 Ores generate in newly generated chunks. Back up worlds before testing preview builds.
 
