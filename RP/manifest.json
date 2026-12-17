@@ -2,17 +2,17 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Resources",
-    "description": "Stellar Circuit 0.8.8 — registered left-side unlocked quest HUD.",
+    "description": "Stellar Circuit 0.8.9 — resources for Minecraft Bedrock 26.60.",
     "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
     "version": [
       0,
       8,
-      8
+      9
     ],
     "min_engine_version": [
       1,
-      21,
-      90
+      26,
+      60
     ]
   },
   "modules": [
@@ -22,7 +22,7 @@
       "version": [
         0,
         8,
-        8
+        9
       ]
     }
   ]
