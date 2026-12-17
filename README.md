@@ -1,6 +1,8 @@
 # Stellar Circuit
 
 **Stellar Circuit / 星辉回路** is a Minecraft Bedrock add-on themed around fantasy runes and orbital technology. Version **0.8.5 preview**.
+**BUGS?** my mail: kw966686@gmail.com
+curseforge:https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
 
 ## Features
 - Seven material tiers: Dust, Shard, Lumen, Circuit, Prism, Orbit, and Titan.
