@@ -1,3 +1,14 @@
+# Changelog
+
+## 0.9.0 formal release
+
+### Changed
+- Promoted the 0.8.9 build unchanged to the 0.9.0 formal release.
+- Clarified in the Quest Book opening instructions that players can reopen it using the “Quest Book” item in their inventory.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), objectives, rewards, chapter order, progression, recipes, HUD behavior, Bedrock 26.60 API dependencies, and existing player progress.
+
 ## 0.8.9 preview — Minecraft Bedrock 26.60 compatibility
 
 ### Changed
