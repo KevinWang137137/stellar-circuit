@@ -30,7 +30,7 @@ For new players, the Dust tier chapter remains locked until the Survival Introdu
 The Codex supports English, Simplified Chinese, Traditional Chinese, and Japanese. Locale detection now uses the supported Bedrock Script API. A persistent language selector is also available in the Codex if automatic detection is unavailable. Quest descriptions, chapter names, and vanilla item names are localized.
 
 ## Installation
-1. Import the single `Stellar-Circuit-v0.8.2.mcaddon` file.
+1. Import the single `Stellar-Circuit-v0.8.7.mcaddon` file.
 2. Enable **Stellar Circuit Behavior** and **Stellar Circuit Resources** on the world.
 3. Use Minecraft Bedrock 1.21.90 or newer. Enable the **Beta APIs** experiment required by the Script API systems.
 4. Join the world: the Quest Book opens automatically the first time you enter. You do not need to enter a command. If you close it, use the physical Quest Book item to reopen it. The unlocked quest HUD appears on the left; double-tap Sneak to expand or collapse it.
