@@ -1118,13 +1118,23 @@ function openCodexRecipe(p, output, recipeIndex, parentOutput, q, chapter, page)
     else openCodex(p);
   });
 }
-// Quest Book access no longer depends on automatic inventory delivery.
-// Players can open the integrated book directly from chat, or craft and use
-// the physical Quest Book item. This also works in existing worlds where the
-// previous delivery flags may already be stale.
+// Automatically open the integrated Quest Book once for each player after
+// they enter a world with this version. This avoids relying on chat commands,
+// preview chat events, or successful inventory insertion for first access.
+// The physical Quest Book item remains available as a reusable shortcut.
 world.afterEvents.playerSpawn.subscribe((ev) => {
   const player = ev.player;
-  system.runTimeout(() => scan(player, false), 20);
+  system.runTimeout(() => {
+    try {
+      scan(player, false);
+      if (player.getDynamicProperty("sc:codex_auto_opened_v1") === true) return;
+      openCodex(player);
+      player.setDynamicProperty("sc:codex_auto_opened_v1", true);
+      player.sendMessage("§b✦ Stellar Circuit §fQuest Book opened. You can reopen it with the Quest Book item.");
+    } catch (error) {
+      try { player.sendMessage("§cQuest Book could not open automatically. Use the Quest Book item as a fallback."); } catch (e) {}
+    }
+  }, 40);
 });
 
 // Stable Quest Book entry point: /scriptevent sc:questbook open

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.6 preview — Automatic Quest Book on first join
+
+### Changed
+- Automatically open the integrated Quest Book once when each player first joins a world with this release; no chat command is required for normal access.
+- Delay the first opening briefly after spawn so the player and UI can finish initializing.
+- Keep the physical Quest Book item as a reusable shortcut and retain the script-event command as a troubleshooting fallback.
+
+### Preserved
+- All 435 quest definitions and stable IDs (0–434), task quantities, rewards, chapter order, progression rules, recipes, and existing player progress data.
+
+### Verification
+- Automated source and manifest validation will run in GitHub Actions. Actual in-game verification on the target Bedrock version is still required.
+
+
 ## 0.8.5 preview — Quest Book startup and command fix
 
 ### Fixed
