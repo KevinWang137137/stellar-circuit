@@ -569,7 +569,7 @@ const INTRO_PAGES = [
   },
   {
     title: "任务书怎么使用",
-    body: "§f1. 获取任务书\n§7在聊天栏输入 !questbook 即可随时打开任务书；也可以制作 Quest Book 物品，手持并使用它打开。\n\n§f2. 选择章节\n§7章节目录显示各章节的完成数量。打开「任务导图」可查看七级资源主线，以及狩猎、机械、装置支线。\n\n§f3. 查看任务\n§7点击任务条目可查看目标、当前进度、完成状态和奖励。任务进度按玩家分别保存。\n\n§f4. 领取奖励\n§7物品任务需要先提交所需物品；行为任务达到目标后会自动完成。任务完成后，点击「领取任务奖励」获取物品与经验。"
+    body: "§f1. 获取任务书\n§7启用作弊后，在聊天栏输入 /scriptevent sc:questbook open 即可打开任务书。也可以输入 /give @s sc:quest_codex 获取任务书物品，手持并使用它打开。\n\n§f2. 选择章节\n§7章节目录显示各章节的完成数量。打开「任务导图」可查看七级资源主线，以及狩猎、机械、装置支线。\n\n§f3. 查看任务\n§7点击任务条目可查看目标、当前进度、完成状态和奖励。任务进度按玩家分别保存。\n\n§f4. 领取奖励\n§7物品任务需要先提交所需物品；行为任务达到目标后会自动完成。任务完成后，点击「领取任务奖励」获取物品与经验。"
   },
   {
     title: "JEI 配方查询",
@@ -584,7 +584,7 @@ function openCodexIntro(p, page) {
       {title:"Welcome to Stellar Circuit",body:"§b✦ STELLAR CIRCUIT\n§fFantasy runes × orbital technology\n\n§7Adds a seven-tier resource progression, exploration, and crafting experience to Minecraft Bedrock.\n\n§fMain features\n§b• §f7 material tiers and progression paths\n§b• §f18 original creatures\n§b• §f55 blocks and 112 items\n§b• §fRune devices, machines, weapons, and charms\n§b• §f435 individual quest objectives\n\n§8This guide introduces progression, the Codex, and recipe lookup."},
       {title:"Resource progression",body:"§fSeven-tier resource path\n\n§bⅠ Dust\n§8↓\n§bⅡ Shard\n§8↓\n§bⅢ Lumen\n§8↓\n§bⅣ Circuit\n§8↓\n§bⅤ Prism\n§8↓\n§bⅥ Orbit\n§8↓\n§bⅦ Titan\n\n§7Mine ores for Grit, refine it into Gems, then craft tools, armor, food, and building materials.\n\n§eOres generate in newly created chunks only."},
       {title:"Crafting and exploration",body:"§fResources and gear\n§7Every tier includes ore, Grit, Gems, storage blocks, bricks, lamps, glass, food, tools, and armor.\n\n§fMachines and runes\n§7Craft rune altars, relay coils, capacitor banks, signal pylons, gravity plates, memory lattices, and more.\n\n§fCreatures and combat\n§7Explore and fight Stellar creatures such as Circuit Wisp, Dust Wraith, Prism Beetle, Orbit Drone, and Core Titan.\n\n§fSpecial equipment\n§7Four wands, six charms, Hover Boots, and other utility items."},
-      {title:"Quest Book & Submission Rules",body:"§f1. Open the Stellar Quest Book\n§7Type !questbook in chat to open the Quest Book at any time, or craft the Quest Book item and use it.\n\n§f2. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f3. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f4. Claim rewards manually\n§7After submitting the required amount, press Claim Quest Reward. Action-based quests also require manual reward claiming."},
+      {title:"Quest Book & Submission Rules",body:"§f1. Open the Stellar Quest Book\n§7With cheats enabled, run /scriptevent sc:questbook open in chat. Alternatively, run /give @s sc:quest_codex, then hold and use the Quest Book item.\n\n§f2. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f3. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f4. Claim rewards manually\n§7After submitting the required amount, press Claim Quest Reward. Action-based quests also require manual reward claiming."},
       {title:"JEI Recipe Lookup",body:"§fOpen the index\n§7Choose JEI Item & Recipe Index on the Codex home page, or open a recipe link from a quest.\n\n§fRecipe display\n§7Shaped recipes show their exact 2×2 or 3×3 crafting grid. Empty slots are preserved and letters correspond to the ingredient list.\n\n§fFollow ingredients\n§7Select an ingredient to inspect its own recipes and uses.\n\n§8This is a Bedrock Script API recipe browser inspired by JEI, not the Java Edition JEI mod."}
     ],
     zh: [
@@ -605,7 +605,7 @@ function openCodexIntro(p, page) {
       {title:"Stellar Circuitへようこそ",body:"§b✦ STELLAR CIRCUIT\n§f幻想ルーン × 軌道テクノロジー\n\n§7Minecraft Bedrockに7段階の鉱石進行、冒険、クラフトを追加します。\n\n§f主なコンテンツ\n§b• §f7段階の資源と成長ルート\n§b• §f18種類のオリジナル生物\n§b• §f55種類のブロック、112種類のアイテム\n§b• §fルーン装置、機械、武器、チャーム\n§b• §f435個の個人クエスト\n\n§8このガイドでは進行、Codex、レシピ検索を紹介します。"},
       {title:"資源の進行ルート",body:"§f7段階の資源ルート\n\n§bⅠ Dust\n§8↓\n§bⅡ Shard\n§8↓\n§bⅢ Lumen\n§8↓\n§bⅣ Circuit\n§8↓\n§bⅤ Prism\n§8↓\n§bⅥ Orbit\n§8↓\n§bⅦ Titan\n\n§7鉱石を採掘してGritを入手し、Gemに加工して道具、防具、食料、建材を作ります。\n\n§e鉱石は新しく生成されたチャンクにのみ出現します。"},
       {title:"クラフトと探索",body:"§f資源と装備\n§7各段階に鉱石、Grit、Gem、ブロック、レンガ、ランプ、ガラス、食料、道具、防具があります。\n\n§f機械とルーン\n§7ルーン祭壇、リレーコイル、コンデンサーバンク、信号塔、重力プレート、メモリーラティスなどを作成できます。\n\n§f生物と戦闘\n§7Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone、Core Titanなどを探索して戦います。\n\n§f特殊装備\n§74種類の杖、6種類のチャーム、ホバーブーツなど。"},
-      {title:"Codexとアイテム提出ルール",body:"§f1. Stellar Quest Bookを開く\n§7チャットで !questbook と入力すると、いつでもクエストブックを開けます。Quest Book アイテムを作成して使用することもできます。\n\n§f2. チャプターとクエストを選択\n§7目標、進行状況、報酬を確認できます。\n\n§f3. 重要：アイテム提出制\n§eアイテムを所持しているだけでは完了しません。該当クエストを開き、「アイテムを提出」を押してください。提出時に所持品から消費され、進行状況に反映されます。\n\n§f4. 報酬を手動で受け取る\n§7必要数を提出した後、「クエスト報酬を受け取る」を押してください。"},
+      {title:"Codexとアイテム提出ルール",body:"§f1. Stellar Quest Bookを開く\n§7チートを有効にし、チャットで /scriptevent sc:questbook open を実行すると開けます。または /give @s sc:quest_codex でアイテムを取得し、手に持って使用してください。\n\n§f2. チャプターとクエストを選択\n§7目標、進行状況、報酬を確認できます。\n\n§f3. 重要：アイテム提出制\n§eアイテムを所持しているだけでは完了しません。該当クエストを開き、「アイテムを提出」を押してください。提出時に所持品から消費され、進行状況に反映されます。\n\n§f4. 報酬を手動で受け取る\n§7必要数を提出した後、「クエスト報酬を受け取る」を押してください。"},
       {title:"JEIレシピ検索",body:"§f一覧を開く\n§7CodexのホームからJEIアイテム・レシピ一覧を開くか、クエスト詳細のレシピリンクを選択します。\n\n§fレシピ表示\n§7レシピは正確な2×2または3×3の作業台グリッドで表示されます。空きマスも保持され、文字は下の素材一覧に対応します。\n\n§f素材を追跡\n§7素材を選択すると、その素材のレシピと用途を確認できます。\n\n§8Bedrock Script APIによるJEI風ブラウザーであり、Java版JEI modではありません。"}
     ]
   };
@@ -1127,11 +1127,14 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
   system.runTimeout(() => scan(player, false), 20);
 });
 
-world.beforeEvents.chatSend.subscribe((ev) => {
-  const message = String(ev.message || "").trim().toLowerCase();
-  if (message !== "!questbook" && message !== "!quest" && message !== "!星辉任务书") return;
-  ev.cancel = true;
-  const player = ev.sender;
+// Stable Quest Book entry point: /scriptevent sc:questbook open
+// Unlike beforeEvents.chatSend, scriptEventReceive is not a preview-only chat API.
+system.afterEvents.scriptEventReceive.subscribe((ev) => {
+  if (ev.id !== "sc:questbook") return;
+  const player = ev.initiator || ev.sourceEntity;
+  if (!player || player.typeId !== "minecraft:player") return;
+  const action = String(ev.message || "open").trim().toLowerCase();
+  if (action !== "" && action !== "open") return;
   system.run(() => {
     try {
       scan(player, false);
