@@ -2,17 +2,17 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Stellar Circuit 0.8.8 — Quest HUD initialization and registration fixes.",
+    "description": "Stellar Circuit 0.8.9 — Minecraft Bedrock 26.60 API compatibility update.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       0,
       8,
-      8
+      9
     ],
     "min_engine_version": [
       1,
-      21,
-      90
+      26,
+      60
     ]
   },
   "modules": [
@@ -22,7 +22,7 @@
       "version": [
         0,
         8,
-        8
+        9
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         8,
-        8
+        9
       ]
     }
   ],
@@ -43,16 +43,16 @@
       "version": [
         0,
         8,
-        8
+        9
       ]
     },
     {
       "module_name": "@minecraft/server",
-      "version": "2.8.0"
+      "version": "2.11.0"
     },
     {
       "module_name": "@minecraft/server-ui",
-      "version": "1.3.0"
+      "version": "2.3.0"
     }
   ]
 }
