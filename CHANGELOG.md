@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.1-alpha — Astral Gateway, Runic Forging, and Ruin Challenges
+
+### Added
+- Added three new Quest Book chapters in progression order: Astral Gateway, Runic Forging, and Ruin Challenges.
+- Added 12 new objectives with stable IDs 435–446. Existing quest IDs 0–434, objectives, rewards, and completion data remain unchanged.
+- Added the Rune Forging Template item and an initial high-tier crafting recipe. Its item icon reuses the existing Rune Ink artwork as an alpha placeholder.
+- Added chapter-specific reward pools and English, Simplified Chinese, Traditional Chinese, and Japanese chapter/item labels.
+
+### Scope of this alpha
+- This build establishes the quest and item foundation for the portal-based Astral Gateway, equipment rune-template system, and exploration/combat/puzzle ruin progression.
+- The custom dimension, portal activation/return loop, rune insertion effects, and full multi-room ruin challenge mechanics are not yet complete in this alpha.
+- Existing procedural ruins are retained; their current generation behavior is not being represented as the finished challenge system.
+
+### Compatibility
+- Targets Minecraft Bedrock 26.60 (1.26.60), `@minecraft/server` 2.11.0, and `@minecraft/server-ui` 2.3.0.
+- This is a preview build. Back up worlds before testing.
+
 ## 0.9.0 formal release
 
 ### Changed
