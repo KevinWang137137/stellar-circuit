@@ -220,3 +220,4 @@ item.sc:orbit_core.name=Orbit Core
 item.sc:titan_core.name=Titan Core
 item.sc:stellar_core.name=Stellar Core
 tile.sc:stellar_forge.name=Stellar Forge
+item.sc:rune_forging_template.name=Rune Forging Template

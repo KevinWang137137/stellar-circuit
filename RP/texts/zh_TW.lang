@@ -201,3 +201,4 @@ item.sc:orbit_core.name=軌道核心
 item.sc:titan_core.name=泰坦核心
 item.sc:stellar_core.name=星輝之核
 tile.sc:stellar_forge.name=星輝鑄造台
+item.sc:rune_forging_template.name=符文鍛造模板

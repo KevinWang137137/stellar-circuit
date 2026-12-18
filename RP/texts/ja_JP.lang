@@ -219,3 +219,4 @@ item.sc:orbit_core.name=オービットコア
 item.sc:titan_core.name=タイタンコア
 item.sc:stellar_core.name=ステラコア
 tile.sc:stellar_forge.name=ステラ鍛造台
+item.sc:rune_forging_template.name=ルーン鍛造テンプレート
