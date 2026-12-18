@@ -432,6 +432,7 @@ addRecipe("sc:charged_cell", [" R ", "RCR", " R "], { R: "minecraft:redstone", C
 addRecipe("sc:ion_battery", ["C", "G", "C"], { C: "sc:charged_cell", G: "minecraft:gold_ingot" }, 1);
 addRecipe("sc:comet_chip", ["G", "Q"], { G: "sc:prism_grit", Q: "minecraft:quartz" }, 1);
 addRecipe("sc:rune_ink", ["G", "B"], { G: "sc:shard_grit", B: "minecraft:ink_sac" }, 4);
+addRecipe("sc:rune_forging_template", ["STS", "IWI", " S "], { S: "sc:star_thread", T: "sc:titan_gem", I: "sc:rune_ink", W: "sc:ward_stone" }, 1);
 addRecipe("sc:echo_bell", ["I", "G"], { I: "minecraft:iron_nugget", G: "sc:lumen_grit" }, 1);
 addRecipe("sc:orbit_map", ["P", "M"], { P: "sc:orbit_gem", M: "minecraft:map" }, 1);
 addRecipe("sc:broken_relay", ["I", "R"], { I: "minecraft:iron_nugget", R: "minecraft:redstone" }, 1);
@@ -1000,6 +1001,7 @@ function localizedItemName(p, id) {
     "sc:broken_relay":{en:"Broken Relay",zh:"损坏的继电器","zh-TW":"損壞的繼電器",ja:"壊れたリレー"},
     "sc:charged_cell":{en:"Charged Cell",zh:"充能电池","zh-TW":"充能電池",ja:"充電セル"},
     "sc:rune_ink":{en:"Rune Ink",zh:"符文墨水","zh-TW":"符文墨水",ja:"ルーンインク"},
+    "sc:rune_forging_template":{en:"Rune Forging Template",zh:"符文锻造模板","zh-TW":"符文鍛造模板",ja:"ルーン鍛造テンプレート"},
     "sc:silk_spool":{en:"Silk Spool",zh:"丝线卷轴","zh-TW":"絲線捲軸",ja:"シルクスプール"},
     "sc:ion_battery":{en:"Ion Battery",zh:"离子电池","zh-TW":"離子電池",ja:"イオンバッテリー"},
     "sc:comet_chip":{en:"Comet Chip",zh:"彗星芯片","zh-TW":"彗星晶片",ja:"彗星チップ"},
