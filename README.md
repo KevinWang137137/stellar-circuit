@@ -5,6 +5,7 @@
 - Current development build: **0.9.3-alpha.2**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
+- **Bugs?** kw966686@gmail.com
 - CurseForge: https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
 
 ## Core content
