@@ -1473,12 +1473,12 @@ async function ensureAstralRealmBuilt() {
     buildAstralIsland(dimension,36,-25,76,8,"sc:dust_bricks","sc:dust_block");
     buildAstralIsland(dimension,-36,-25,76,8,"sc:prism_bricks","sc:lumen_block");
     buildAstralIsland(dimension,0,-42,76,8,"sc:orbit_bricks","sc:void_grate");
-    for(const [x,z,id] of [[36,-25,"sc:dust_ore"],[34,-27,"sc:dust_ore"],[-36,-25,"sc:prism_ore"],[-34,-27,"sc:prism_ore"],[0,-42,"sc:orbit_ore"],[2,-40,"sc:orbit_ore"]]) setAstralBlock(dimension,x,80,z,id);
+    for(const [x,z,id] of [[36,-25,"sc:dust_ore"],[34,-27,"sc:dust_ore"],[-36,-25,"sc:prism_ore"],[-34,-27,"sc:prism_ore"],[0,-42,"sc:orbit_ore"],[2,-40,"sc:orbit_ore"],[-2,-40,"sc:orbit_ore"],[3,-42,"sc:orbit_ore"],[-3,-42,"sc:orbit_ore"],[0,-44,"sc:orbit_ore"],[2,-44,"sc:orbit_ore"],[-2,-44,"sc:orbit_ore"]]) setAstralBlock(dimension,x,80,z,id);
     for(let y=81;y<=85;y++) { setAstralBlock(dimension,36,y,-25,"sc:helix_pillar"); setAstralBlock(dimension,-36,y,-25,"sc:helix_pillar"); }
     setAstralBlock(dimension,0,81,0,"sc:signal_pylon");
     for(const [dx,dz] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) setAstralBlock(dimension,dx,80,dz,"sc:star_tile");
     buildAstralDungeon(dimension);
-    for(const [id,x,z] of [["sc:void_moth",36,-25],["sc:void_moth",-36,-25],["sc:aurora_sprite",0,-42],["sc:aurora_sprite",34,-27]]) {
+    for(const [id,x,z] of [["sc:void_moth",36,-25],["sc:void_moth",-36,-25],["sc:void_moth",38,-25],["sc:aurora_sprite",0,-42],["sc:aurora_sprite",34,-27]]) {
       try { dimension.spawnEntity(id,{x:x+0.5,y:81,z:z+0.5}); } catch(e) {}
     }
     world.setDynamicProperty("sc:astral_realm_built",true);
