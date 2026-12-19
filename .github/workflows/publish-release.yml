@@ -108,4 +108,4 @@ jobs:
             - Preserves all previous quest IDs and appends IDs 447–455 (456 total).
             - Targets Minecraft Bedrock 26.60 / Script API 2.11.0 + UI API 2.3.0.
 
-            This is a 0.9.3-alpha preview. The new dimension, gear data, and multiplayer ruin progression require in-game testing.
+            This is a 0.9.3-alpha.2 preview. The new dimension, gear data, and multiplayer ruin progression require in-game testing.
