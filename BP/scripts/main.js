@@ -1476,7 +1476,7 @@ async function ensureAstralRealmBuilt() {
     for(const [x,z,id] of [[36,-25,"sc:dust_ore"],[34,-27,"sc:dust_ore"],[-36,-25,"sc:prism_ore"],[-34,-27,"sc:prism_ore"],[0,-42,"sc:orbit_ore"],[2,-40,"sc:orbit_ore"],[-2,-40,"sc:orbit_ore"],[3,-42,"sc:orbit_ore"],[-3,-42,"sc:orbit_ore"],[0,-44,"sc:orbit_ore"],[2,-44,"sc:orbit_ore"],[-2,-44,"sc:orbit_ore"]]) setAstralBlock(dimension,x,80,z,id);
     for(let y=81;y<=85;y++) { setAstralBlock(dimension,36,y,-25,"sc:helix_pillar"); setAstralBlock(dimension,-36,y,-25,"sc:helix_pillar"); }
     setAstralBlock(dimension,0,81,0,"sc:signal_pylon");
-    for(const [dx,dz] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) setAstralBlock(dimension,dx,80,dz,"sc:star_tile");
+    for(const [dx,dz] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) setAstralBlock(dimension,dx,81,dz,"sc:star_tile");
     buildAstralDungeon(dimension);
     for(const [id,x,z] of [["sc:void_moth",36,-25],["sc:void_moth",-36,-25],["sc:void_moth",38,-25],["sc:aurora_sprite",0,-42],["sc:aurora_sprite",34,-27]]) {
       try { dimension.spawnEntity(id,{x:x+0.5,y:81,z:z+0.5}); } catch(e) {}
@@ -1811,7 +1811,7 @@ const RUNE_SLOTS = [
 ];
 function runeCompatible(runeId, slot, item) {
   if (!item) return false;
-  if (runeId === "sc:rune_stellar") return slot === EquipmentSlot.Mainhand;
+  if (runeId === "sc:rune_stellar") return slot === EquipmentSlot.Mainhand && (item.typeId.includes("sword") || item.typeId.includes("axe") || item.typeId.includes("wand") || item.typeId === "minecraft:trident" || item.typeId.includes("bow"));
   if (runeId === "sc:rune_ward") return [EquipmentSlot.Head,EquipmentSlot.Chest,EquipmentSlot.Legs,EquipmentSlot.Feet].includes(slot);
   if (runeId === "sc:rune_swift" || runeId === "sc:rune_void") return slot === EquipmentSlot.Feet;
   if (runeId === "sc:rune_insight") return slot === EquipmentSlot.Head || (slot === EquipmentSlot.Mainhand && item.typeId.includes("pickaxe"));
@@ -1822,7 +1822,8 @@ function openRuneTemplate(player) {
   if (!eq) return;
   const available = RUNE_SLOTS.filter((entry) => {
     const item = eq.getEquipment(entry.slot);
-    return item && !item.getDynamicProperty("sc:rune");
+    return item && !item.getDynamicProperty("sc:rune") &&
+      RUNE_RECIPES.some((r) => countItemInInventory(player,r.id) > 0 && runeCompatible(r.id,entry.slot,item));
   });
   const form = new ActionFormData().title("✦ Rune Forging Template").body("§7Choose an equipped item to receive a rune. Each item can hold one rune.");
   for (const entry of available) {
