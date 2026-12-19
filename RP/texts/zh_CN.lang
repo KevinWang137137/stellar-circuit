@@ -1,5 +1,5 @@
 pack.name=星辉回路
-pack.description=星辉回路 0.7.1 资源包。包含本地化物品、方块与生物名称。
+pack.description=Stellar Circuit 0.9.3-alpha.2 resources with Astral Realm, runes, and multi-room ruins.
 item.sc:dust_gem.name=以太尘埃 宝石
 item.sc:dust_grit.name=以太尘埃 碎粒
 item.sc:dust_ration.name=以太尘埃 口粮
