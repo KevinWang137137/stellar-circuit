@@ -2,7 +2,7 @@
 
 **Stellar Circuit** is a Minecraft Bedrock add-on built around **fantasy runes × orbital technology**.
 
-- Current development build: **0.9.1-alpha**
+- Current development build: **0.9.2-alpha**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
 - CurseForge: https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
@@ -15,6 +15,13 @@
 - Archaeology with low-, mid-, and high-grade relics, travelling archaeologists, and exchanges.
 - Procedurally placed surface, underground, and sky ruins.
 - Stellar Finale, seven tier cores, and the Stellar Forge.
+
+## 0.9.2-alpha changes
+
+- Gives every player one physical Quest Book without duplicates.
+- Opens the Quest Book automatically 2 seconds after first spawn with this release.
+- Retries delivery if the inventory is not ready; drops the book near the player if the inventory is full.
+- Preserves all 447 quest IDs and existing progress.
 
 ## 0.9.1-alpha additions
 
@@ -31,11 +38,12 @@ The new objectives use IDs **435–446**. Existing IDs **0–434** are preserved
 1. Import the single `.mcaddon` release file.
 2. Enable **Stellar Circuit Behavior** and **Stellar Circuit Resources** on the world.
 3. Use Minecraft Bedrock 26.60 or newer.
-4. Join the world. The Quest Book opens automatically on first join; use the **Quest Book** item in your inventory to reopen it.
+4. Join the world. Each player receives one physical **Quest Book** at the start. It opens automatically 2 seconds after joining; use the item in your inventory to reopen it.
 
 Ores generate in newly generated chunks. Back up worlds before testing alpha builds.
 
 ## Version status
 
 - **0.9.0** — formal release.
+- **0.9.2-alpha** — preview focused on per-player Quest Book delivery and startup behavior.
 - **0.9.1-alpha** — preview development build; features listed above are foundations, not a completed 1.0.0 release.
