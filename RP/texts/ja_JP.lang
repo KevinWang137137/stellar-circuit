@@ -1,5 +1,5 @@
 pack.name=ステラサーキット
-pack.description=ステラサーキット 0.7.1 リソースパック。アイテム、ブロック、生物名をローカライズ。
+pack.description=Stellar Circuit 0.9.3-alpha.2 resources with Astral Realm, runes, and multi-room ruins.
 item.sc:dust_gem.name=エーテルダスト ジェム
 item.sc:dust_grit.name=エーテルダスト グリット
 item.sc:dust_ration.name=エーテルダスト 食料
