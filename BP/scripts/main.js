@@ -1441,6 +1441,7 @@ function buildAstralDungeon(dimension) {
     const t=step/30,x=Math.round(-29*t),z=Math.round(10+12*t);
     for(let w=-1;w<=1;w++) setAstralBlock(dimension,x,80,z+w,"sc:star_tile");
   }
+  for(let z=22;z<=29;z++) for(let w=-1;w<=1;w++) setAstralBlock(dimension,-29+w,80,z,"sc:star_tile");
   const centers=[-24,-8,8,24];
   centers.forEach((cx,index)=>buildAstralRoom(dimension,cx,30,index));
   for(let i=0;i<3;i++) {
@@ -1477,6 +1478,9 @@ async function ensureAstralRealmBuilt() {
     setAstralBlock(dimension,0,81,0,"sc:signal_pylon");
     for(const [dx,dz] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) setAstralBlock(dimension,dx,80,dz,"sc:star_tile");
     buildAstralDungeon(dimension);
+    for(const [id,x,z] of [["sc:void_moth",36,-25],["sc:void_moth",-36,-25],["sc:aurora_sprite",0,-42],["sc:aurora_sprite",34,-27]]) {
+      try { dimension.spawnEntity(id,{x:x+0.5,y:81,z:z+0.5}); } catch(e) {}
+    }
     world.setDynamicProperty("sc:astral_realm_built",true);
   } finally { try { world.tickingAreaManager.removeTickingArea(areaId); } catch(e) {} }
 }
