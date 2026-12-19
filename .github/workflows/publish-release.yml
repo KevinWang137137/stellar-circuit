@@ -91,6 +91,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
+          gh api "repos/$env:GITHUB_REPOSITORY/git/refs/tags/v0.9.3-alpha.2" -X PATCH -f sha="$env:GITHUB_SHA" -F force=true
+          if ($LASTEXITCODE -ne 0) { throw "Could not move the existing alpha.2 tag to the updated source commit." }
           gh release delete-asset v0.9.3-alpha.2 Stellar-Circuit-v0.9.3-alpha.2.mcaddon --yes
           if ($LASTEXITCODE -ne 0) { throw "Could not remove the previous alpha.2 download asset." }
 
