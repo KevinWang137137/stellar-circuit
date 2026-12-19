@@ -1887,7 +1887,7 @@ function openRuneTemplate(player) {
     const item = eq.getEquipment(entry.slot);
     form.button("§f" + runeUi(player,entry.key) + "\n§7" + localizedItemName(player,item.typeId));
   }
-  form.button("§8Close");
+  form.button("§8"+runeUi(player,"close"));
   showCodexForm(player, form, (selection) => {
     const entry = available[selection];
     if (!entry) return;
@@ -1913,7 +1913,7 @@ function openRuneChoice(player, slot) {
     if (!current || current.getDynamicProperty("sc:rune") || countItemInInventory(player,rune.id) < 1) return;
     try {
       current.setDynamicProperty("sc:rune", rune.id);
-      current.setLore(["§b✦ " + rune.label.replace(/§./g,""), "§7Stellar Circuit Rune"]);
+      current.setLore(["§b✦ " + localizedItemName(player,rune.id), "§7Stellar Circuit Rune"]);
       if (!eq.setEquipment(slot,current)) throw new Error("Could not update equipment slot");
       if (!takeInventoryItem(player,rune.id,1)) return;
       player.playSound("random.anvil_use");
