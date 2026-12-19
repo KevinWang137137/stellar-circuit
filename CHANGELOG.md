@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3-alpha.2 — Rune UI localization patch
+
+- Localized Rune Altar and Rune Forging Template menus in English, Simplified Chinese, Traditional Chinese, and Japanese.
+- Localized equipment-slot labels, rune effect descriptions, crafting messages, and applied-rune lore.
+- No gameplay balance, quest IDs, portal logic, or ruin progression changes.
+- This patch is still an alpha build and has not been runtime-tested in Minecraft.
+
 ## 0.9.3-alpha — Astral Realm, Rune Effects, and Multi-Room Ruins
 
 ### Added
