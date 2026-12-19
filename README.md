@@ -43,7 +43,19 @@ Three new Quest Book chapters extend the existing progression without moving or 
 2. **Runic Forging** — prepare the Rune Altar and Rune Ink, then obtain the new Rune Forging Template.
 3. **Ruin Challenges** — recover relics through increasingly difficult ruin expeditions.
 
-The new objectives use IDs **435–446**. Existing IDs **0–434** are preserved. The Rune Forging Template is an alpha-stage item; rune insertion effects and the full equipment interface are still in development. The 0.9.3-alpha branch begins implementing the custom Astral Realm, portal travel, rune effects, and multi-room ruin systems; these require in-game testing before they can be considered stable.
+The new objectives use IDs **435–446**. Existing IDs **0–434** are preserved. 0.9.1-alpha introduced the progression and item foundations; 0.9.3-alpha adds the first playable implementations of the dimension, equipment rune, and multi-room ruin systems.
+
+## 0.9.3-alpha test route
+
+Use a backed-up test world on Bedrock 26.60. A new world is recommended for the first dimension test.
+
+1. **Build the gateway:** place one Signal Pylon, then place 8 Star Tiles in all surrounding positions at the same height (a 3×3 square with the pylon in the center).
+2. **Activate it:** interact with the Signal Pylon while carrying 1 Beacon Seed, 4 Charged Cells, 1 Broken Relay, and 1 Orbit Map. These items are consumed on first activation.
+3. **Travel and return:** the Astral Realm builds its floating regions and four-room ruin on first entry. Interact with the return Signal Pylon on the central island to return to your saved Overworld location.
+4. **Forge runes:** interact with a Rune Altar and craft a rune using the listed tier materials. Equip compatible gear, hold the Rune Forging Template, choose the equipment slot, then choose the rune.
+5. **Challenge the ruin:** follow the Star Tile bridge to the four rooms. In room one, activate Memory → Echo → Ward. In room two, defeat all guardians. In room three, activate all three memory nodes. Room four contains the final treasure chest.
+
+The Astral Realm uses one End-style default biome and a void generator; its Dust, Prism, and Orbit regions are built from blocks by script, not generated as separate natural biomes. The new dimension, equipment data, and shared ruin progression still require live client and multiplayer testing.
 
 ## Installation
 
