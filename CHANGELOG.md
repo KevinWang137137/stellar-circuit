@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.3-alpha — Astral Realm, Rune Effects, and Multi-Room Ruins
+
+### Added
+- Added the real custom dimension `sc:astral_realm` using the Bedrock 26.60 custom-dimension format and a scripted void-world build.
+- Added a player-built 3×3 Star Tile gateway around a Signal Pylon. Activation consumes 1 Beacon Seed, 4 Charged Cells, 1 Broken Relay, and 1 Orbit Map; the Astral Realm return pylon sends players back to their saved Overworld location.
+- Added three hand-built resource regions in the Astral Realm, with Dust, Prism, and Orbit ore nodes and ambient Stellar creatures.
+- Added five unique non-stackable runes: Stellar, Ward, Swift, Insight, and Void.
+- Rune Altars now forge runes from tier materials. The reusable Rune Forging Template applies one compatible rune to equipped gear.
+- Implemented persistent rune data on equipment, passive effects, and on-hit effects.
+- Added a four-room Astral Ruin: symbol-sequence puzzle, guardian combat chamber, three-node exploration puzzle, and final treasure room.
+- Added nine new quest objectives with stable IDs 447–455. All previous IDs 0–446 are preserved.
+
+### Important technical scope
+- Bedrock 26.60 custom dimensions currently use the void generator. The three Astral regions are scripted, hand-built themed areas, not independent procedural biome generators.
+- This alpha has not yet been verified in a live Bedrock client or multiplayer session. Back up worlds before testing.
+
+### Compatibility
+- Targets Minecraft Bedrock 26.60 (1.26.60), `@minecraft/server` 2.11.0, and `@minecraft/server-ui` 2.3.0.
+
 ## 0.9.2-alpha — Quest Book delivery and startup
 
 ### Changed
