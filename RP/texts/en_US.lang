@@ -221,3 +221,9 @@ item.sc:titan_core.name=Titan Core
 item.sc:stellar_core.name=Stellar Core
 tile.sc:stellar_forge.name=Stellar Forge
 item.sc:rune_forging_template.name=Rune Forging Template
+
+item.sc:rune_stellar.name=Stellar Rune
+item.sc:rune_ward.name=Ward Rune
+item.sc:rune_swift.name=Swift Rune
+item.sc:rune_insight.name=Insight Rune
+item.sc:rune_void.name=Void Rune

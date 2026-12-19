@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Stellar Circuit 0.9.2-alpha — per-player Quest Book delivery and 2-second automatic opening for Minecraft Bedrock 26.60.",
+    "description": "Stellar Circuit 0.9.3-alpha — Astral Realm, rune forging effects, and multi-room ruins for Minecraft Bedrock 26.60.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
       0,
       9,
-      2
+      3
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         9,
-        2
+        3
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         9,
-        2
+        3
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         0,
         9,
-        2
+        3
       ]
     },
     {

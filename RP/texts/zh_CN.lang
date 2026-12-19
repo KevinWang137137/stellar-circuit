@@ -202,3 +202,9 @@ item.sc:titan_core.name=泰坦核心
 item.sc:stellar_core.name=星辉之核
 tile.sc:stellar_forge.name=星辉铸造台
 item.sc:rune_forging_template.name=符文锻造模板
+
+item.sc:rune_stellar.name=星辉符文
+item.sc:rune_ward.name=守护符文
+item.sc:rune_swift.name=迅捷符文
+item.sc:rune_insight.name=洞察符文
+item.sc:rune_void.name=虚空符文

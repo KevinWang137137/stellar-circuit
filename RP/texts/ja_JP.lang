@@ -220,3 +220,9 @@ item.sc:titan_core.name=タイタンコア
 item.sc:stellar_core.name=ステラコア
 tile.sc:stellar_forge.name=ステラ鍛造台
 item.sc:rune_forging_template.name=ルーン鍛造テンプレート
+
+item.sc:rune_stellar.name=星輝のルーン
+item.sc:rune_ward.name=守護のルーン
+item.sc:rune_swift.name=迅速のルーン
+item.sc:rune_insight.name=洞察のルーン
+item.sc:rune_void.name=虚空のルーン
