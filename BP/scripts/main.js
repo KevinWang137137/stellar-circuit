@@ -1789,6 +1789,45 @@ function giveInventoryItem(player, typeId, amount) {
   const leftover = container.addItem(new ItemStack(typeId, amount));
   if (leftover) player.dimension.spawnItem(leftover, player.location);
 }
+const RUNE_UI_TEXT = {
+  en:{altarTitle:"✦ Rune Altar",altarBody:"Forge one of five runes from tier materials. Each rune is a unique, non-stackable item.",templateTitle:"✦ Rune Forging Template",templateBody:"Choose an equipped item. Each item can hold one rune.",chooseBody:"Choose one compatible rune. The template is reusable.",close:"Close",cancel:"Cancel",mainhand:"Main hand",head:"Helmet",chest:"Chestplate",legs:"Leggings",feet:"Boots",missing:"Not enough materials for this rune.",crafted:"Forged ",applied:"Rune applied: ",slotEmpty:"That slot is empty or already has a rune.",effects:{
+    "sc:rune_stellar":"Main hand: Strength I; hits briefly weaken enemies.",
+    "sc:rune_ward":"Armor: Resistance I while worn.",
+    "sc:rune_swift":"Boots: Speed I and Jump Boost I.",
+    "sc:rune_insight":"Helmet: Night Vision; pickaxe: Haste I.",
+    "sc:rune_void":"Boots: Slow Falling and Jump Boost II; hits slow enemies."
+  }},
+  zh:{altarTitle:"✦ 符文祭坛",altarBody:"使用各阶材料锻造五种符文。符文为不可堆叠的独立物品。",templateTitle:"✦ 符文锻造模板",templateBody:"选择一件已装备的物品。每件装备只能镶嵌一种符文。",chooseBody:"选择一种兼容的符文。锻造模板可以重复使用。",close:"关闭",cancel:"取消",mainhand:"主手武器",head:"头盔",chest:"胸甲",legs:"护腿",feet:"靴子",missing:"该符文的锻造材料不足。",crafted:"已锻造：",applied:"符文镶嵌成功：",slotEmpty:"该装备栏为空，或装备已经镶嵌符文。",effects:{
+    "sc:rune_stellar":"主手：力量 I；命中时短暂削弱敌人。",
+    "sc:rune_ward":"盔甲：穿戴时获得抗性 I。",
+    "sc:rune_swift":"靴子：速度 I 与跳跃提升 I。",
+    "sc:rune_insight":"头盔：夜视；手持镐：急迫 I。",
+    "sc:rune_void":"靴子：缓降与跳跃提升 II；命中时使敌人缓慢。"
+  }},
+  "zh-TW":{altarTitle:"✦ 符文祭壇",altarBody:"使用各階材料鍛造五種符文。符文為不可堆疊的獨立物品。",templateTitle:"✦ 符文鍛造模板",templateBody:"選擇一件已裝備的物品。每件裝備只能鑲嵌一種符文。",chooseBody:"選擇一種相容的符文。鍛造模板可以重複使用。",close:"關閉",cancel:"取消",mainhand:"主手武器",head:"頭盔",chest:"胸甲",legs:"護腿",feet:"靴子",missing:"該符文的鍛造材料不足。",crafted:"已鍛造：",applied:"符文鑲嵌成功：",slotEmpty:"該裝備欄為空，或裝備已經鑲嵌符文。",effects:{
+    "sc:rune_stellar":"主手：力量 I；命中時短暫削弱敵人。",
+    "sc:rune_ward":"盔甲：穿戴時獲得抗性 I。",
+    "sc:rune_swift":"靴子：速度 I 與跳躍提升 I。",
+    "sc:rune_insight":"頭盔：夜視；手持鎬：急迫 I。",
+    "sc:rune_void":"靴子：緩降與跳躍提升 II；命中時使敵人緩慢。"
+  }},
+  ja:{altarTitle:"✦ ルーン祭壇",altarBody:"素材を使って5種類のルーンを鍛造します。ルーンはスタック不可のアイテムです。",templateTitle:"✦ ルーン鍛造テンプレート",templateBody:"装備中のアイテムを選択してください。各装備に付与できるルーンは1つです。",chooseBody:"互換性のあるルーンを選択してください。テンプレートは再利用できます。",close:"閉じる",cancel:"キャンセル",mainhand:"メインハンド",head:"ヘルメット",chest:"チェストプレート",legs:"レギンス",feet:"ブーツ",missing:"このルーンの鍛造素材が足りません。",crafted:"鍛造完了：",applied:"ルーンを付与しました：",slotEmpty:"装備スロットが空か、すでにルーンが付与されています。",effects:{
+    "sc:rune_stellar":"メインハンド：攻撃力上昇 I。命中時に敵を弱体化。",
+    "sc:rune_ward":"防具：装備中、耐性 I。",
+    "sc:rune_swift":"ブーツ：移動速度上昇 I と跳躍力上昇 I。",
+    "sc:rune_insight":"ヘルメット：暗視。ツルハシ：採掘速度上昇 I。",
+    "sc:rune_void":"ブーツ：低速落下と跳躍力上昇 II。命中時に敵を鈍化。"
+  }}
+};
+function runeUi(player,key) {
+  const locale=playerLocale(player),lang=locale==="zh_TW"?"zh-TW":locale.split("_")[0];
+  return (RUNE_UI_TEXT[lang]||RUNE_UI_TEXT.en)[key]||RUNE_UI_TEXT.en[key]||key;
+}
+function runeEffectText(player,id) {
+  const locale=playerLocale(player),lang=locale==="zh_TW"?"zh-TW":locale.split("_")[0];
+  const table=RUNE_UI_TEXT[lang]||RUNE_UI_TEXT.en;
+  return table.effects[id]||RUNE_UI_TEXT.en.effects[id]||"";
+}
 const RUNE_RECIPES = [
   { id:"sc:rune_stellar", label:"§6Stellar Rune", desc:"§7Main hand: Strength I; hits weaken enemies briefly.", cost:[["sc:titan_gem",1],["sc:rune_ink",2],["sc:star_thread",1]] },
   { id:"sc:rune_ward", label:"§bWard Rune", desc:"§7Armor: Resistance I while worn.", cost:[["sc:lumen_gem",1],["sc:rune_ink",1],["sc:ward_stone",1]] },
@@ -1797,35 +1836,35 @@ const RUNE_RECIPES = [
   { id:"sc:rune_void", label:"§5Void Rune", desc:"§7Boots: Slow Falling and Jump Boost; hits apply Slowness.", cost:[["sc:orbit_gem",1],["sc:rune_ink",2],["sc:null_flask",1]] }
 ];
 function openRuneAltar(player) {
-  const form = new ActionFormData().title("✦ Rune Altar").body("§7Forge a rune from Rune Ink and tier materials. Each rune is a unique, non-stackable item.");
+  const form = new ActionFormData().title(runeUi(player,"altarTitle")).body("§7"+runeUi(player,"altarBody"));
   for (const recipe of RUNE_RECIPES) {
     const ready = recipe.cost.every(([id,n]) => countItemInInventory(player,id) >= n);
     const costText = recipe.cost.map(([id,n]) => localizedItemName(player,id) + " ×" + n).join("  ·  ");
-    form.button((ready ? "§a" : "§8") + recipe.label + "\n" + recipe.desc + "\n§7" + costText);
+    form.button((ready ? "§a" : "§8") + localizedItemName(player,recipe.id) + "\n" + runeEffectText(player,recipe.id) + "\n§7" + costText);
   }
-  form.button("§8Close");
+  form.button("§8"+runeUi(player,"close"));
   showCodexForm(player, form, (selection) => {
     const recipe = RUNE_RECIPES[selection];
     if (!recipe) return;
     if (!recipe.cost.every(([id,n]) => countItemInInventory(player,id) >= n)) {
-      player.sendMessage("§c材料不足，无法锻造该符文。");
+      player.sendMessage("§c"+runeUi(player,"missing"));
       openRuneAltar(player);
       return;
     }
     for (const [id,n] of recipe.cost) if (!takeInventoryItem(player,id,n)) return;
     giveInventoryItem(player, recipe.id, 1);
     player.playSound("random.levelup");
-    player.sendMessage("§b✦ 已锻造 " + localizedItemName(player,recipe.id) + "。使用符文锻造模板将它镶入装备。");
+    player.sendMessage("§b✦ "+runeUi(player,"crafted")+localizedItemName(player,recipe.id));
     scan(player,true);
     openRuneAltar(player);
   });
 }
 const RUNE_SLOTS = [
-  { slot:EquipmentSlot.Mainhand, label:"主手 / Mainhand" },
-  { slot:EquipmentSlot.Head, label:"头盔 / Head" },
-  { slot:EquipmentSlot.Chest, label:"胸甲 / Chest" },
-  { slot:EquipmentSlot.Legs, label:"护腿 / Legs" },
-  { slot:EquipmentSlot.Feet, label:"靴子 / Feet" }
+  { slot:EquipmentSlot.Mainhand, key:"mainhand" },
+  { slot:EquipmentSlot.Head, key:"head" },
+  { slot:EquipmentSlot.Chest, key:"chest" },
+  { slot:EquipmentSlot.Legs, key:"legs" },
+  { slot:EquipmentSlot.Feet, key:"feet" }
 ];
 function runeCompatible(runeId, slot, item) {
   if (!item) return false;
@@ -1843,10 +1882,10 @@ function openRuneTemplate(player) {
     return item && !item.getDynamicProperty("sc:rune") &&
       RUNE_RECIPES.some((r) => countItemInInventory(player,r.id) > 0 && runeCompatible(r.id,entry.slot,item));
   });
-  const form = new ActionFormData().title("✦ Rune Forging Template").body("§7Choose an equipped item to receive a rune. Each item can hold one rune.");
+  const form = new ActionFormData().title(runeUi(player,"templateTitle")).body("§7"+runeUi(player,"templateBody"));
   for (const entry of available) {
     const item = eq.getEquipment(entry.slot);
-    form.button("§f" + entry.label + "\n§7" + localizedItemName(player,item.typeId));
+    form.button("§f" + runeUi(player,entry.key) + "\n§7" + localizedItemName(player,item.typeId));
   }
   form.button("§8Close");
   showCodexForm(player, form, (selection) => {
@@ -1860,13 +1899,13 @@ function openRuneChoice(player, slot) {
   if (!eq) return;
   const target = eq.getEquipment(slot);
   if (!target || target.getDynamicProperty("sc:rune")) {
-    player.sendMessage("§c该装备为空或已经镶嵌符文。");
+    player.sendMessage("§c"+runeUi(player,"slotEmpty"));
     return;
   }
   const choices = RUNE_RECIPES.filter((r) => countItemInInventory(player,r.id) > 0 && runeCompatible(r.id,slot,target));
-  const form = new ActionFormData().title("✦ Select Rune").body("§7Select one rune. The Rune Forging Template is reusable.");
-  for (const rune of choices) form.button(rune.label + "\n" + rune.desc);
-  form.button("§8Cancel");
+  const form = new ActionFormData().title(runeUi(player,"templateTitle")).body("§7"+runeUi(player,"chooseBody"));
+  for (const rune of choices) form.button(localizedItemName(player,rune.id) + "\n" + runeEffectText(player,rune.id));
+  form.button("§8"+runeUi(player,"cancel"));
   showCodexForm(player, form, (selection) => {
     const rune = choices[selection];
     if (!rune) return;
@@ -1878,7 +1917,7 @@ function openRuneChoice(player, slot) {
       if (!eq.setEquipment(slot,current)) throw new Error("Could not update equipment slot");
       if (!takeInventoryItem(player,rune.id,1)) return;
       player.playSound("random.anvil_use");
-      player.sendMessage("§a符文镶嵌成功：" + localizedItemName(player,rune.id) + " → " + localizedItemName(player,current.typeId));
+      player.sendMessage("§a"+runeUi(player,"applied") + localizedItemName(player,rune.id) + " → " + localizedItemName(player,current.typeId));
       scan(player,true);
     } catch (error) {
       player.sendMessage("§c符文镶嵌失败：" + error);
