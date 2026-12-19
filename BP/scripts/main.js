@@ -1464,25 +1464,38 @@ function buildAstralDungeon(dimension) {
   if(world.getDynamicProperty("sc:astral_ruin_combat_done")===true) openAstralGate(1);
   if(world.getDynamicProperty("sc:astral_ruin_explore_done")===true) openAstralGate(2);
 }
+let astralBuildPromise;
 async function ensureAstralRealmBuilt() {
-  if(world.getDynamicProperty("sc:astral_realm_built")===true) return;
-  const dimension=world.getDimension(ASTRAL_DIMENSION_ID), areaId="sc:astral_realm_setup";
-  await world.tickingAreaManager.createTickingArea(areaId,{dimension,from:{x:-48,y:72,z:-48},to:{x:48,y:96,z:48}});
+  const dimension=world.getDimension(ASTRAL_DIMENSION_ID), manager=world.tickingAreaManager, areaId="sc:astral_realm_setup";
+  if(!manager.hasTickingArea(areaId)) {
+    try { await manager.createTickingArea(areaId,{dimension,from:{x:-56,y:72,z:-56},to:{x:56,y:96,z:56}}); }
+    catch(error) { if(!manager.hasTickingArea(areaId)) throw error; }
+  }
   try {
-    buildAstralIsland(dimension,0,0,76,14,"sc:orbit_block","sc:prism_block");
-    buildAstralIsland(dimension,36,-25,76,8,"sc:dust_bricks","sc:dust_block");
-    buildAstralIsland(dimension,-36,-25,76,8,"sc:prism_bricks","sc:lumen_block");
-    buildAstralIsland(dimension,0,-42,76,8,"sc:orbit_bricks","sc:void_grate");
-    for(const [x,z,id] of [[36,-25,"sc:dust_ore"],[34,-27,"sc:dust_ore"],[-36,-25,"sc:prism_ore"],[-34,-27,"sc:prism_ore"],[0,-42,"sc:orbit_ore"],[2,-40,"sc:orbit_ore"],[-2,-40,"sc:orbit_ore"],[3,-42,"sc:orbit_ore"],[-3,-42,"sc:orbit_ore"],[0,-44,"sc:orbit_ore"],[2,-44,"sc:orbit_ore"],[-2,-44,"sc:orbit_ore"]]) setAstralBlock(dimension,x,80,z,id);
-    for(let y=81;y<=85;y++) { setAstralBlock(dimension,36,y,-25,"sc:helix_pillar"); setAstralBlock(dimension,-36,y,-25,"sc:helix_pillar"); }
-    setAstralBlock(dimension,0,81,0,"sc:signal_pylon");
-    for(const [dx,dz] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) setAstralBlock(dimension,dx,81,dz,"sc:star_tile");
-    buildAstralDungeon(dimension);
-    for(const [id,x,z] of [["sc:void_moth",36,-25],["sc:void_moth",-36,-25],["sc:void_moth",38,-25],["sc:aurora_sprite",0,-42],["sc:aurora_sprite",34,-27]]) {
-      try { dimension.spawnEntity(id,{x:x+0.5,y:81,z:z+0.5}); } catch(e) {}
+    if(world.getDynamicProperty("sc:astral_realm_built")!==true) {
+      if(!astralBuildPromise) astralBuildPromise=(async()=>{
+        buildAstralIsland(dimension,0,0,76,14,"sc:orbit_block","sc:prism_block");
+        buildAstralIsland(dimension,36,-25,76,8,"sc:dust_bricks","sc:dust_block");
+        buildAstralIsland(dimension,-36,-25,76,8,"sc:prism_bricks","sc:lumen_block");
+        buildAstralIsland(dimension,0,-42,76,8,"sc:orbit_bricks","sc:void_grate");
+        for(const [x,z,id] of [[36,-25,"sc:dust_ore"],[34,-27,"sc:dust_ore"],[-36,-25,"sc:prism_ore"],[-34,-27,"sc:prism_ore"],[0,-42,"sc:orbit_ore"],[2,-40,"sc:orbit_ore"],[-2,-40,"sc:orbit_ore"],[3,-42,"sc:orbit_ore"],[-3,-42,"sc:orbit_ore"],[0,-44,"sc:orbit_ore"],[2,-44,"sc:orbit_ore"],[-2,-44,"sc:orbit_ore"]]) setAstralBlock(dimension,x,80,z,id);
+        for(let y=81;y<=85;y++) { setAstralBlock(dimension,36,y,-25,"sc:helix_pillar"); setAstralBlock(dimension,-36,y,-25,"sc:helix_pillar"); }
+        setAstralBlock(dimension,0,81,0,"sc:signal_pylon");
+        for(const [dx,dz] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) setAstralBlock(dimension,dx,81,dz,"sc:star_tile");
+        buildAstralDungeon(dimension);
+        for(const [id,x,z] of [["sc:void_moth",36,-25],["sc:void_moth",-36,-25],["sc:void_moth",38,-25],["sc:aurora_sprite",0,-42],["sc:aurora_sprite",34,-27]]) {
+          try { dimension.spawnEntity(id,{x:x+0.5,y:81,z:z+0.5}); } catch(e) {}
+        }
+        world.setDynamicProperty("sc:astral_realm_built",true);
+      })();
+      await astralBuildPromise;
     }
-    world.setDynamicProperty("sc:astral_realm_built",true);
-  } finally { try { world.tickingAreaManager.removeTickingArea(areaId); } catch(e) {} }
+    return areaId;
+  } catch(error) {
+    astralBuildPromise=undefined;
+    try { manager.removeTickingArea(areaId); } catch(e) {}
+    throw error;
+  }
 }
 function hasAstralPortalFrame(dimension,location) {
   return [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].every(([dx,dz])=>{
@@ -1511,12 +1524,17 @@ async function handleAstralPylon(player,blockLocation) {
   player.setDynamicProperty("sc:astral_return_x",player.location.x);
   player.setDynamicProperty("sc:astral_return_y",player.location.y);
   player.setDynamicProperty("sc:astral_return_z",player.location.z);
+  let areaId;
   try {
-    await ensureAstralRealmBuilt();
+    areaId=await ensureAstralRealmBuilt();
     player.teleport({x:0.5,y:82,z:0.5},{dimension:world.getDimension(ASTRAL_DIMENSION_ID)});
+    system.runTimeout(()=>{ try { world.tickingAreaManager.removeTickingArea(areaId); } catch(e) {} },40);
     player.sendMessage("§d✧ 欢迎来到星辉异界。探索三处浮空区域，并寻找遗迹入口。");
     addNum(player,"sc:astral_visits",1); scan(player,true);
-  } catch(error) { player.sendMessage("§c星辉异界加载失败：" + error); }
+  } catch(error) {
+    if(areaId) { try { world.tickingAreaManager.removeTickingArea(areaId); } catch(e) {} }
+    player.sendMessage("§c星辉异界加载失败：" + error);
+  }
 }
 function handleAstralRuinPuzzle(player,block) {
   if(!block||player.dimension.id!==ASTRAL_DIMENSION_ID) return;
