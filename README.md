@@ -2,7 +2,7 @@
 
 **Stellar Circuit** is a Minecraft Bedrock add-on built around **fantasy runes × orbital technology**.
 
-- Current development build: **0.9.3-alpha**
+- Current development build: **0.9.3-alpha.2**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
 - CurseForge: https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
@@ -18,6 +18,11 @@
 - Five equipment runes with persistent gear data, passive bonuses, and on-hit effects.
 - Four-room Astral Ruin with a symbol sequence, guardian combat, exploration nodes, and final treasure.
 - Stellar Finale, seven tier cores, and the Stellar Forge.
+
+## 0.9.3-alpha.2 changes
+
+- Localizes the Rune Altar and Rune Forging Template interfaces in four languages.
+- Keeps the Astral Realm, rune effects, four-room ruin, and quest progression unchanged.
 
 ## 0.9.3-alpha changes
 
@@ -69,6 +74,7 @@ Ores generate in newly generated chunks. Back up worlds before testing alpha bui
 ## Version status
 
 - **0.9.0** — formal release.
+- **0.9.3-alpha.2** — localization patch for the rune interfaces.
 - **0.9.3-alpha** — preview adding the Astral Realm, rune effects, and multi-room ruins.
 - **0.9.2-alpha** — preview focused on per-player Quest Book delivery and startup behavior.
 - **0.9.1-alpha** — preview development build; features listed above are foundations, not a completed 1.0.0 release.
