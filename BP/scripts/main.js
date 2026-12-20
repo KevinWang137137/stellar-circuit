@@ -1662,7 +1662,7 @@ function buildGrandRuin(player,x,z,y) {
     }catch(e){}
   }
   for(let dx=-6;dx<=6;dx++)for(let dz=-1;dz<=1;dz++)setRuinBlock(dim,x+dx,y,z+dz,"minecraft:stone_bricks");
-  try{dim.spawnEntity("sc:node_guardian",{x:x+0.5,y:y+1,z:z+3.5});dim.spawnEntity("sc:forge_sentinel",{x:x+24.5,y:y+1,z:z+3.5});}catch(e){}
+  try{dim.spawnEntity("sc:node_guardian",{x:x+0.5,y:y+1,z:z+3.5});dim.spawnEntity("sc:forge_sentinel",{x:x+12.5,y:y+1,z:z+3.5});}catch(e){}
 }
 function setRuinBlock(dimension, x, y, z, typeId) {
   try {
