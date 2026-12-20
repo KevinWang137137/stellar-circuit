@@ -2,7 +2,7 @@
 
 **Stellar Circuit** is a Minecraft Bedrock add-on built around **fantasy runes × orbital technology**.
 
-- Current development build: **0.9.3-alpha.2**
+- Current development build: **0.9.4-alpha**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
 - **Bugs?** kw966686@gmail.com
@@ -16,9 +16,17 @@
 - Archaeology with low-, mid-, and high-grade relics, travelling archaeologists, and exchanges.
 - Procedurally placed surface, underground, and sky ruins.
 - Custom Astral Realm dimension with three hand-built resource regions and a player-activated gateway.
-- Five equipment runes with persistent gear data, passive bonuses, and on-hit effects.
-- Four-room Astral Ruin with a symbol sequence, guardian combat, exploration nodes, and final treasure.
+- Five equipment runes with persistent I–III upgrade levels, level-scaled passive bonuses, and on-hit effects.
+- Four-room Astral Ruin, a fixed three-floor Astral Archive, and randomly generated three-room Grand Ruins.
 - Stellar Finale, seven tier cores, and the Stellar Forge.
+
+## 0.9.4-alpha changes
+
+- Adds three-level upgrades for all five runes using tier gems, Rune Ink, and rare relics.
+- Adds a fixed three-floor Astral Archive; existing Astral worlds receive it on their next portal entry.
+- Adds randomly generated three-room Grand Ruins with guardian encounters and relic rewards.
+- Adds five quest objectives (IDs 463–467); all previous IDs 0–462 remain unchanged.
+- Adds quest tracking for rune upgrades, Grand Ruin discovery, Archive exploration, and Stellar Core forging.
 
 ## 0.9.3-alpha.2 changes
 
@@ -75,6 +83,7 @@ Ores generate in newly generated chunks. Back up worlds before testing alpha bui
 ## Version status
 
 - **0.9.0** — formal release.
+- **0.9.4-alpha** — rune upgrades, Grand Ruins, Astral Archive, and Stellar Core quest integration.
 - **0.9.3-alpha.2** — localization patch for the rune interfaces.
 - **0.9.3-alpha** — preview adding the Astral Realm, rune effects, and multi-room ruins.
 - **0.9.2-alpha** — preview focused on per-player Quest Book delivery and startup behavior.
