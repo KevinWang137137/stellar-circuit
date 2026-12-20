@@ -1632,6 +1632,16 @@ system.runInterval(()=>{
 },10);
 
 // ── Procedural surface, underground, and sky ruins ─────────────────────────
+function canPlaceGrandRuin(dimension,x,z) {
+  const natural=new Set(["minecraft:grass_block","minecraft:dirt","minecraft:coarse_dirt","minecraft:podzol","minecraft:stone","minecraft:deepslate","minecraft:sand","minecraft:red_sand","minecraft:gravel","minecraft:terracotta"]);
+  for(const [dx,dz] of [[-12,-5],[-12,0],[-12,5],[0,-5],[0,0],[0,5],[12,-5],[12,0],[12,5]]) {
+    try {
+      const top=dimension.getTopmostBlock({x:x+dx,z:z+dz});
+      if(!top||!natural.has(top.typeId))return false;
+    } catch(e) { return false; }
+  }
+  return true;
+}
 function buildGrandRuin(player,x,z,y) {
   const dim=player.dimension;
   for(let room=0;room<3;room++){
@@ -1717,7 +1727,7 @@ function tryGenerateRuin(player) {
   try {
     if (kind === "grand") {
       const top = player.dimension.getTopmostBlock({x,z});
-      if (!top || top.typeId === "minecraft:water" || top.typeId === "minecraft:lava") return;
+      if (!top || top.typeId === "minecraft:water" || top.typeId === "minecraft:lava" || !canPlaceGrandRuin(player.dimension,x,z)) return;
       buildGrandRuin(player,x,z,top.location.y+1);
       addNum(player,"sc:grand_ruins_found",1);
       player.sendMessage("§d✧ 发现了一座大型多房间遗迹！坐标：§f"+x+", "+z);
