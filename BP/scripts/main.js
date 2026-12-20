@@ -648,7 +648,7 @@ const CODEX_CHAPTER_ORDER = [
 const INTRO_PAGES = [
   {
     title: "欢迎来到星辉回路",
-    body: "§b✦ STELLAR CIRCUIT\n§f奇幻符文 × 轨道科技\n\n§7星辉回路为 Minecraft 基岩版增加一套围绕七级矿物成长的冒险与制作内容。\n\n§f主要内容\n§b• §f7 个矿物等级与资源成长线\n§b• §f18 种原创生物\n§b• §f55 种方块、112 种物品\n§b• §f符文装置、机械方块、武器与饰品\n§b• §f435 个个人任务目标\n\n§8本章节会介绍内容、制作路线，以及任务书和配方查询的用法。"
+    body: "§b✦ STELLAR CIRCUIT\n§f奇幻符文 × 轨道科技\n\n§7星辉回路为 Minecraft 基岩版增加一套围绕七级矿物成长的冒险与制作内容。\n\n§f主要内容\n§b• §f7 个矿物等级与资源成长线\n§b• §f18 种原创生物\n§b• §f55 种方块、112 种物品\n§b• §f符文装置、机械方块、武器与饰品\n§b• §f468 个个人任务目标\n\n§8本章节会介绍内容、制作路线，以及任务书和配方查询的用法。"
   },
   {
     title: "资源成长路线",
@@ -672,7 +672,7 @@ function openCodexIntro(p, page) {
   const lang = locale === "zh_TW" ? "zh-TW" : locale.split("_")[0];
   const pagesByLang = {
     en: [
-      {title:"Welcome to Stellar Circuit",body:"§b✦ STELLAR CIRCUIT\n§fFantasy runes × orbital technology\n\n§7Adds a seven-tier resource progression, exploration, and crafting experience to Minecraft Bedrock.\n\n§fMain features\n§b• §f7 material tiers and progression paths\n§b• §f18 original creatures\n§b• §f55 blocks and 112 items\n§b• §fRune devices, machines, weapons, and charms\n§b• §f447 individual quest objectives\n\n§8This guide introduces progression, the Codex, and recipe lookup."},
+      {title:"Welcome to Stellar Circuit",body:"§b✦ STELLAR CIRCUIT\n§fFantasy runes × orbital technology\n\n§7Adds a seven-tier resource progression, exploration, and crafting experience to Minecraft Bedrock.\n\n§fMain features\n§b• §f7 material tiers and progression paths\n§b• §f18 original creatures\n§b• §f55 blocks and 112 items\n§b• §fRune devices, machines, weapons, and charms\n§b• §f468 individual quest objectives\n\n§8This guide introduces progression, the Codex, and recipe lookup."},
       {title:"Resource progression",body:"§fSeven-tier resource path\n\n§bⅠ Dust\n§8↓\n§bⅡ Shard\n§8↓\n§bⅢ Lumen\n§8↓\n§bⅣ Circuit\n§8↓\n§bⅤ Prism\n§8↓\n§bⅥ Orbit\n§8↓\n§bⅦ Titan\n\n§7Mine ores for Grit, refine it into Gems, then craft tools, armor, food, and building materials.\n\n§eOres generate in newly created chunks only."},
       {title:"Crafting and exploration",body:"§fResources and gear\n§7Every tier includes ore, Grit, Gems, storage blocks, bricks, lamps, glass, food, tools, and armor.\n\n§fMachines and runes\n§7Craft rune altars, relay coils, capacitor banks, signal pylons, gravity plates, memory lattices, and more.\n\n§fCreatures and combat\n§7Explore and fight Stellar creatures such as Circuit Wisp, Dust Wraith, Prism Beetle, Orbit Drone, and Core Titan.\n\n§fSpecial equipment\n§7Four wands, six charms, Hover Boots, and other utility items."},
       {title:"Quest Book & Submission Rules",body:"§f1. Automatic Quest Book\n§7Each player receives one physical Quest Book at the start. It opens automatically 2 seconds after joining; use the item in your inventory or use /scriptevent sc:questbook open with cheats enabled.\n\n§f2. Quest HUD\n§7Unlocked quests and progress appear on the left. Double-tap Sneak to expand or collapse the list.\n\n§f3. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f4. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f5. Claim rewards manually\n§7After submitting the required amount, press Claim Quest Reward. Action-based quests also require manual reward claiming."},
