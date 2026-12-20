@@ -1504,7 +1504,7 @@ function buildAstralArchive(dimension) {
   }
   for(let y=81;y<=94;y++)setAstralBlock(dimension,cx,y,cz,"sc:helix_pillar");
   for(let y=81;y<=83;y++)for(let z=-1;z<=1;z++)setAstralBlock(dimension,cx-8,y,cz+z,"minecraft:air");
-  try{dimension.spawnEntity("sc:node_guardian",{x:cx+0.5,y:91,z:cz+0.5});}catch(e){}
+  try{dimension.spawnEntity("sc:node_guardian",{x:cx-3+0.5,y:91,z:cz+0.5});}catch(e){}
 }
 let astralBuildPromise;
 async function ensureAstralRealmBuilt() {
@@ -1662,7 +1662,7 @@ function buildGrandRuin(player,x,z,y) {
     }catch(e){}
   }
   for(let dx=-6;dx<=6;dx++)for(let dz=-1;dz<=1;dz++)setRuinBlock(dim,x+dx,y,z+dz,"minecraft:stone_bricks");
-  try{dim.spawnEntity("sc:node_guardian",{x:x+0.5,y:y+1,z:z+0.5});dim.spawnEntity("sc:forge_sentinel",{x:x+24.5,y:y+1,z:z+0.5});}catch(e){}
+  try{dim.spawnEntity("sc:node_guardian",{x:x+0.5,y:y+1,z:z+3.5});dim.spawnEntity("sc:forge_sentinel",{x:x+24.5,y:y+1,z:z+3.5});}catch(e){}
 }
 function setRuinBlock(dimension, x, y, z, typeId) {
   try {
