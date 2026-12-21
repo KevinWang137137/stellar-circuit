@@ -2204,26 +2204,26 @@ world.afterEvents.entityHurt.subscribe((ev) => {
 
 function openStellarForge(player) {
  const req=[["sc:dust_core",1],["sc:shard_core",1],["sc:lumen_core",1],["sc:circuit_core",1],["sc:prism_core",1],["sc:orbit_core",1],["sc:titan_core",1],["sc:relic_core",3],["sc:null_lamp",1],["sc:star_thread",4],["sc:comet_chip",4],["sc:rune_ink",8],["sc:artifact_sun_disc",1],["sc:artifact_orbit_chart",1],["sc:artifact_memory_shard",1],["sc:artifact_prism_seal",1],["sc:artifact_void_crown",1],["sc:artifact_stellar_compass",1]];
- const zh=playerLocale(player).startsWith("zh"),ja=playerLocale(player).startsWith("ja");
+ const zh=playerLocale(player).startsWith("zh");
  const progressReq=[
-  [zh?"符文强化":"Rune upgrades",num(player,"sc:rune_upgrades"),15],
-  [zh?"探索星辉档案":"Astral Archive explored",num(player,"sc:astral_region:archive"),1],
-  [zh?"发现大型遗迹":"Grand Ruins discovered",num(player,"sc:grand_ruins_found"),1],
-  [zh?"发现考古遗迹":"Archaeological Ruins discovered",num(player,"sc:archaeology_ruins_found"),3],
-  [zh?"考古挖掘":"Excavation sites completed",num(player,"sc:archaeology_excavated"),6],
-  [zh?"考古师交易":"Archaeologist trades",num(player,"sc:archaeologist_trades"),5],
-  [zh?"击败遗迹守卫":"Ruin guardians defeated",num(player,"sc:k:sc:node_guardian"),3]
+  [zh?"符文强化":"Rune upgrades","sc:rune_upgrades",15],
+  [zh?"探索星辉档案":"Astral Archive explored","sc:astral_region:archive",1],
+  [zh?"发现大型遗迹":"Grand Ruins discovered","sc:grand_ruins_found",1],
+  [zh?"发现考古遗迹":"Archaeological Ruins discovered","sc:archaeology_ruins_found",3],
+  [zh?"考古挖掘":"Excavation sites completed","sc:archaeology_excavated",6],
+  [zh?"考古师交易":"Archaeologist trades","sc:archaeologist_trades",5],
+  [zh?"击败遗迹守卫":"Ruin guardians defeated","sc:k:sc:node_guardian",3]
  ];
  const lines=req.map(([id,n])=>{const have=countItemInInventory(player,id);return (have>=n?"§a✓ ":"§c✗ ")+localizedItemName(player,id)+" §7"+have+" / "+n;});
- const progressLines=progressReq.map(([label,have,need])=>(have>=need?"§a✓ ":"§c✗ ")+label+" §7"+have+" / "+need);
- const ready=req.every(([id,n])=>countItemInInventory(player,id)>=n)&&progressReq.every(([,have,need])=>have>=need);
+ const progressLines=progressReq.map(([label,key,need])=>{const have=num(player,key);return (have>=need?"§a✓ ":"§c✗ ")+label+" §7"+have+" / "+need;});
+ const ready=req.every(([id,n])=>countItemInInventory(player,id)>=n)&&progressReq.every(([,key,need])=>num(player,key)>=need);
  const form=new ActionFormData().title("✦ "+localizedItemName(player,"sc:stellar_forge"))
   .body("§bSTELLAR FORGE\n"+(zh?"汇聚七阶核心、符文强化、星界探索与六件古代文物，完成最终锻造。":"Unite the seven tier cores, rune mastery, Astral exploration, and all six ancient artifacts to complete the final forging.")+"\n\n§f"+(zh?"材料需求":"Required materials")+"\n"+lines.join("\n")+"\n\n§f"+(zh?"最终挑战":"Final progression")+"\n"+progressLines.join("\n"));
  form.button(ready?"§b✦ "+(zh?"锻造星辉核心":"Forge Stellar Core"):"§8"+(zh?"尚未完成最终条件":"Final requirements incomplete"));
  form.button("§8"+(zh?"关闭":"Close"));
  showCodexForm(player,form,selection=>{
   if(selection!==0||!ready)return;
-  if(!req.every(([id,n])=>countItemInInventory(player,id)>=n)||!progressReq.every(([key,have,need])=>num(player,key.replace(/^.*$/,""))>=need)) {
+  if(!req.every(([id,n])=>countItemInInventory(player,id)>=n)||!progressReq.every(([,key,need])=>num(player,key)>=need)) {
     openStellarForge(player);
     return;
   }
