@@ -2216,7 +2216,7 @@ function openStellarForge(player) {
   [label("发现大型遗迹","發現大型遺跡","大遺跡の発見","Grand Ruins discovered"),"sc:grand_ruins_found",1],
   [label("发现考古遗迹","發現考古遺跡","考古遺跡の発見","Archaeological Ruins discovered"),"sc:archaeology_ruins_found",3],
   [label("考古挖掘","考古挖掘","発掘地点の調査","Excavation sites completed"),"sc:archaeology_excavated",6],
-  [label("考古师交易","考古學家交易","考古学者との取引","Archaeologist trades"),"sc:archaeologist_trades",5],
+  [label("考古师交易","考古學家交易","考古学者との取引","Archaeologist trades"),"sc:archaeologist_trades",10],
   [label("击败遗迹守卫","擊敗遺跡守衛","遺跡の守護者を討伐","Ruin guardians defeated"),"sc:k:sc:node_guardian",3]
  ];
  const lines=req.map(([id,n])=>{const have=countItemInInventory(player,id);return (have>=n?"§a✓ ":"§c✗ ")+localizedItemName(player,id)+" §7"+have+" / "+n;});
