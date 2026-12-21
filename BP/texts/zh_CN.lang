@@ -1,2 +1,10 @@
 pack.name=星辉回路
 pack.description=星辉回路 0.7.1 预览版。包含章节任务导图、任务进度、多语言任务书与配方查询。
+item.sc:artifact_sun_disc=太阳圆盘
+item.sc:artifact_orbit_chart=轨道星图
+item.sc:artifact_memory_shard=记忆碎片
+item.sc:artifact_prism_seal=棱镜封印
+item.sc:artifact_void_crown=虚空王冠
+item.sc:artifact_stellar_compass=星辉罗盘
+tile.sc:archaeology_site.name=古代考古挖掘点
+pack.description=星辉回路 0.9.5-alpha：加入古代文物图鉴、随机考古遗迹和星界考古师交易。
