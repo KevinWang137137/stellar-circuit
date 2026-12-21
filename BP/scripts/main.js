@@ -793,7 +793,7 @@ function openCodex(p) {
   form.button(codexText(p, "map") + "\n§7" + codexText(p, "mapDesc"));
   form.button(codexText(p, "jei") + "\n§7" + codexText(p, "jeiDesc"));
   form.button(codexText(p, "relic") + "\n§7" + codexText(p, "relicDesc"));
-  form.button(playerLocale(p).startsWith("zh") ? "§d文物图鉴\n§7查看已发现的六件古代文物" : playerLocale(p).startsWith("ja") ? "§d遺物図鑑\n§7発見した6種類の古代遺物" : "§dArtifact Catalog\n§7Review six discovered ancient artifacts");
+  form.button(playerLocale(p)==="zh_TW" ? "§d文物圖鑑\n§7查看已發現的六件古代文物" : playerLocale(p).startsWith("zh") ? "§d文物图鉴\n§7查看已发现的六件古代文物" : playerLocale(p).startsWith("ja") ? "§d遺物図鑑\n§7発見した6種類の古代遺物" : "§dArtifact Catalog\n§7Review six discovered ancient artifacts");
   form.button("语言 / Language");
   for (const chapter of orderedChapters) {
     const list = QUESTS.filter((q) => q[5] === chapter);
@@ -819,6 +819,7 @@ function chapterLabel(p, chapter) {
   }
   if (lang.startsWith("zh")) {
     const labels = {"Survival":"00 · 生存入门","Dust tier":"Ⅰ · 尘埃符文","Shard tier":"Ⅱ · 碎晶符文","Lumen tier":"Ⅲ · 流明符文","Circuit tier":"Ⅳ · 星辉回路","Prism tier":"Ⅴ · 棱镜节点","Orbit tier":"Ⅵ · 轨道阶段","Titan tier":"Ⅶ · 泰坦核心","Hunting":"生物图鉴","Machines":"机械档案","Devices":"符文装置","Astral Gateway":"星辉异界","Runic Forging":"符文锻造","Ruin Challenges":"遗迹挑战","Archaeology":"考古图鉴","Stellar Finale":"Ⅺ · 星辉终章"};
+    if(lang==="zh_TW"&&chapter==="Archaeology")return "考古圖鑑";
     return labels[chapter] || chapter;
   }
   if (chapter === "Stellar Finale") return lang.startsWith("ja") ? "Ⅺ · ステラの終章" : lang.startsWith("zh") ? (lang === "zh_TW" ? "Ⅺ · 星輝終章" : "Ⅺ · 星辉终章") : "Ⅺ · Stellar Finale";
@@ -1702,8 +1703,21 @@ function setRuinBlock(dimension, x, y, z, typeId) {
     if (block) block.setType(typeId);
   } catch (e) {}
 }
+function canPlaceArchaeologyRuin(dimension,x,z) {
+  const natural=new Set(["minecraft:grass_block","minecraft:dirt","minecraft:coarse_dirt","minecraft:podzol","minecraft:stone","minecraft:deepslate","minecraft:sand","minecraft:red_sand","minecraft:gravel","minecraft:terracotta"]);
+  let minY=Infinity,maxY=-Infinity;
+  for(let dx=-6;dx<=6;dx++)for(let dz=-6;dz<=6;dz++){
+    try{
+      const top=dimension.getTopmostBlock({x:x+dx,z:z+dz});
+      if(!top||!natural.has(top.typeId))return false;
+      minY=Math.min(minY,top.location.y);maxY=Math.max(maxY,top.location.y);
+    }catch(e){return false;}
+  }
+  return maxY-minY<=1;
+}
 function buildArchaeologyRuin(player,x,z,y) {
   const dim=player.dimension;
+  for(let dx=-5;dx<=5;dx++)for(let dz=-5;dz<=5;dz++)for(let dy=1;dy<=5;dy++)setRuinBlock(dim,x+dx,y+dy,z+dz,"minecraft:air");
   for(let dx=-6;dx<=6;dx++)for(let dz=-6;dz<=6;dz++){
     const edge=Math.abs(dx)===6||Math.abs(dz)===6;
     setRuinBlock(dim,x+dx,y,z+dz,edge?"sc:echo_stone":"minecraft:stone_bricks");
@@ -1775,7 +1789,7 @@ function tryGenerateRuin(player) {
   try {
     if (kind === "archaeology") {
       const top=player.dimension.getTopmostBlock({x,z});
-      if(!top||top.typeId==="minecraft:water"||top.typeId==="minecraft:lava"||!canPlaceGrandRuin(player.dimension,x,z))return;
+      if(!top||top.typeId==="minecraft:water"||top.typeId==="minecraft:lava"||!canPlaceArchaeologyRuin(player.dimension,x,z))return;
       buildArchaeologyRuin(player,x,z,top.location.y+1);
       addNum(player,"sc:archaeology_ruins_found",1);
       player.sendMessage("§b✧ 发现了一座古代考古遗迹！坐标：§f"+x+", "+z);
