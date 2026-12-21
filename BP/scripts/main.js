@@ -1629,6 +1629,12 @@ function handleAstralRuinPuzzle(player,block) {
 world.afterEvents.playerInteractWithBlock.subscribe((ev)=>{
   const player=ev.player,block=ev.block;
   if(!player||!block) return;
+  if(block.typeId==="sc:archaeology_site") {
+    const location={x:block.location.x,y:block.location.y,z:block.location.z};
+    block.setType("minecraft:air");
+    awardArchaeologyArtifact(player,location);
+    return;
+  }
   if(block.typeId==="sc:signal_pylon") system.runTimeout(()=>handleAstralPylon(player,block.location),1);
   if(player.dimension.id===ASTRAL_DIMENSION_ID) system.runTimeout(()=>handleAstralRuinPuzzle(player,block),1);
 });
@@ -1696,6 +1702,22 @@ function setRuinBlock(dimension, x, y, z, typeId) {
     if (block) block.setType(typeId);
   } catch (e) {}
 }
+function buildArchaeologyRuin(player,x,z,y) {
+  const dim=player.dimension;
+  for(let dx=-6;dx<=6;dx++)for(let dz=-6;dz<=6;dz++){
+    const edge=Math.abs(dx)===6||Math.abs(dz)===6;
+    setRuinBlock(dim,x+dx,y,z+dz,edge?"sc:echo_stone":"minecraft:stone_bricks");
+    if(edge)for(let dy=1;dy<=4;dy++)setRuinBlock(dim,x+dx,y+dy,z+dz,dy===4?"minecraft:cracked_stone_bricks":"minecraft:stone_bricks");
+  }
+  for(const [dx,dz] of [[-5,-5],[-5,5],[5,-5],[5,5]])for(let dy=1;dy<=5;dy++)setRuinBlock(dim,x+dx,y+dy,z+dz,"sc:memory_lattice");
+  const sites=[[-3,-3],[0,-3],[3,-3],[-3,3],[0,3],[3,3]];
+  for(const [dx,dz] of sites)setRuinBlock(dim,x+dx,y+1,z+dz,"sc:archaeology_site");
+  setRuinBlock(dim,x,y+1,z,"minecraft:chest");
+  try{
+    const chest=dim.getBlock({x,y:y+1,z}),inv=chest&&chest.getComponent("minecraft:inventory"),container=inv&&inv.container;
+    if(container)for(const [id,n] of [["sc:relic_low",8],["sc:relic_mid",3],["sc:rune_ink",2],["sc:star_thread",1]])container.addItem(new ItemStack(id,n));
+  }catch(e){}
+}
 function buildRuin(player, kind, x, z, y) {
   const dim = player.dimension;
   const stone = kind === "sky" ? "minecraft:calcite" : "minecraft:stone_bricks";
@@ -1748,10 +1770,18 @@ function tryGenerateRuin(player) {
   const distance = 18 + Math.floor(Math.random() * 19);
   const x = Math.floor(player.location.x + Math.cos(angle) * distance);
   const z = Math.floor(player.location.z + Math.sin(angle) * distance);
-  const kinds = ["surface","underground","sky","grand"];
+  const kinds = ["surface","underground","sky","grand","archaeology"];
   const kind = kinds[Math.floor(Math.random() * kinds.length)];
   try {
-    if (kind === "grand") {
+    if (kind === "archaeology") {
+      const top=player.dimension.getTopmostBlock({x,z});
+      if(!top||top.typeId==="minecraft:water"||top.typeId==="minecraft:lava"||!canPlaceGrandRuin(player.dimension,x,z))return;
+      buildArchaeologyRuin(player,x,z,top.location.y+1);
+      addNum(player,"sc:archaeology_ruins_found",1);
+      player.sendMessage("§b✧ 发现了一座古代考古遗迹！坐标：§f"+x+", "+z);
+      scan(player,true);
+      return;
+    } else if (kind === "grand") {
       const top = player.dimension.getTopmostBlock({x,z});
       if (!top || top.typeId === "minecraft:water" || top.typeId === "minecraft:lava" || !canPlaceGrandRuin(player.dimension,x,z)) return;
       buildGrandRuin(player,x,z,top.location.y+1);
@@ -1850,6 +1880,19 @@ const ARCHAEOLOGIST_TYPES = {
       { tier:"sc:relic_mid", output:"minecraft:heart_of_the_sea", amount:1, label:"1 个海洋之心" },
       { tier:"sc:relic_high", output:"minecraft:totem_of_undying", amount:1, label:"1 个不死图腾" },
       { tier:"sc:relic_high", output:"minecraft:nether_star", amount:1, label:"1 个下界之星" }
+    ]
+  },
+  astral: {
+    tag: "sc_archaeologist_astral",
+    name: "§d星界考古师",
+    description: "§7研究星辉异界与古代轨道文明，只接受已登记的独特文物。",
+    trades: [
+      { tier:"sc:artifact_sun_disc", output:"sc:star_thread", amount:2, label:"2 根星辰丝线" },
+      { tier:"sc:artifact_orbit_chart", output:"sc:orbit_map", amount:1, label:"1 张轨道地图" },
+      { tier:"sc:artifact_memory_shard", output:"sc:echo_bell", amount:1, label:"1 个回声铃" },
+      { tier:"sc:artifact_prism_seal", output:"sc:prism_gem", amount:4, label:"4 颗棱镜宝石" },
+      { tier:"sc:artifact_void_crown", output:"sc:relic_core", amount:1, label:"1 个文物核心" },
+      { tier:"sc:artifact_stellar_compass", output:"sc:comet_chip", amount:4, label:"4 个彗星芯片" }
     ]
   },
   deep: {
@@ -2133,10 +2176,10 @@ world.afterEvents.entityHurt.subscribe((ev) => {
 });
 
 function openStellarForge(player) {
- const req=[["sc:dust_core",1],["sc:shard_core",1],["sc:lumen_core",1],["sc:circuit_core",1],["sc:prism_core",1],["sc:orbit_core",1],["sc:titan_core",1],["sc:relic_core",1],["sc:null_lamp",1],["sc:star_thread",4],["sc:comet_chip",4],["sc:rune_ink",8]];
+ const req=[["sc:dust_core",1],["sc:shard_core",1],["sc:lumen_core",1],["sc:circuit_core",1],["sc:prism_core",1],["sc:orbit_core",1],["sc:titan_core",1],["sc:relic_core",1],["sc:null_lamp",1],["sc:star_thread",4],["sc:comet_chip",4],["sc:rune_ink",8],["sc:artifact_sun_disc",1],["sc:artifact_orbit_chart",1],["sc:artifact_memory_shard",1],["sc:artifact_prism_seal",1],["sc:artifact_void_crown",1],["sc:artifact_stellar_compass",1]];
  const lines=req.map(([id,n])=>{const have=countItemInInventory(player,id);return (have>=n?"§a✓ ":"§c✗ ")+localizedItemName(player,id)+" §7"+have+" / "+n;});
  const ready=req.every(([id,n])=>countItemInInventory(player,id)>=n);
- const form=new ActionFormData().title("✦ "+localizedItemName(player,"sc:stellar_forge")).body("§bSTELLAR FORGE\n§7Combine the seven tier cores and rare relics to create the Stellar Core.\n\n"+lines.join("\n"));
+ const form=new ActionFormData().title("✦ "+localizedItemName(player,"sc:stellar_forge")).body("§bSTELLAR FORGE\n§7Unite all seven tier cores, rare relics, rune technology, and the complete six-piece Artifact Catalog to create the Stellar Core.\n\n"+lines.join("\n"));
  form.button(ready?"§b✦ Forge Stellar Core":"§8Materials incomplete");form.button("§8Close");
  showCodexForm(player,form,(selection)=>{if(selection!==0||!ready)return;for(const [id,n] of req){if(!takeInventoryItem(player,id,n))return;}giveInventoryItem(player,"sc:stellar_core",1);addNum(player,"sc:stellar_core_created",1);player.playSound("random.levelup");player.onScreenDisplay.setTitle("§b✦ STELLAR CORE",{subtitle:"§fThe circuit is complete."});scan(player,true);});
 }
@@ -2157,9 +2200,9 @@ function openArchaeologistTrades(player, trader) {
       "\n§d高级文物：§f" + relicCount["sc:relic_high"] +
       "\n\n§8这位考古师只提供自己的专属交易。");
   for (const trade of type.trades) {
-    const relic = ARCHAEOLOGY_RELICS[trade.tier];
+    const relic = ARCHAEOLOGY_RELICS[trade.tier] || {color:"§d",label:localizedItemName(player,trade.tier)};
     form.button(relic.color + relic.label + " ×1 §8→ §f" + trade.label +
-      "\n§7持有：" + relicCount[trade.tier]);
+      "\n§7持有：" + countItemInInventory(player,trade.tier));
   }
   form.button("§8离开");
   showCodexForm(player, form, (selection) => {
@@ -2171,6 +2214,8 @@ function openArchaeologistTrades(player, trader) {
       return;
     }
     giveInventoryItem(player, trade.output, trade.amount);
+    addNum(player,"sc:archaeologist_trades",1);
+    scan(player,true);
     player.sendMessage("§a交易完成！§f获得 " + trade.label + "。");
     openArchaeologistTrades(player, trader);
   });
@@ -2189,7 +2234,9 @@ world.afterEvents.playerBreakBlock.subscribe((ev) => {
   const player = ev.player;
   const broken = ev.brokenBlockPermutation && ev.brokenBlockPermutation.type;
   const blockId = broken && broken.id;
-  if (!player || !isMiningFindBlock(blockId)) return;
+  if (!player) return;
+  if(blockId==="sc:archaeology_site") { awardArchaeologyArtifact(player,ev.block&&ev.block.location); return; }
+  if (!isMiningFindBlock(blockId)) return;
   const y = ev.block && ev.block.location ? ev.block.location.y : player.location.y;
   const depthMultiplier = y <= 48 ? 1 : 0.45;
   const oreMultiplier = blockId.endsWith("_ore") || blockId === "minecraft:ancient_debris" ? 1.8 : 1;
