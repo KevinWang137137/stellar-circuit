@@ -1098,11 +1098,11 @@ function questDescription(p, q) {
   if (q[1] === "rune_upgrade") return locale.startsWith("zh") ? "强化已镶嵌符文 " + q[3] + " 次。" : locale.startsWith("ja") ? "装備中のルーンを " + q[3] + " 回強化する。" : "Upgrade equipped runes " + q[3] + " times.";
   if (q[1] === "ruin_find") return locale.startsWith("zh") ? "发现一座随机生成的多房间大型遗迹。" : locale.startsWith("ja") ? "ランダム生成された複数部屋の大遺跡を発見する。" : "Discover a randomly generated multi-room Grand Ruin.";
   if (q[1] === "core_forge") return locale.startsWith("zh") ? "在星辉锻炉中锻造星辉核心。" : locale.startsWith("ja") ? "ステラフォージでステラコアを鍛造する。" : "Forge the Stellar Core at the Stellar Forge.";
-  if (q[1] === "archaeology_ruin") return locale.startsWith("zh") ? "发现并探索 " + q[3] + " 座随机生成的考古遗迹。" : locale.startsWith("ja") ? "ランダム生成された考古遺跡を " + q[3] + " か所発見する。" : "Discover " + q[3] + " randomly generated Archaeological Ruins.";
-  if (q[1] === "archaeology_dig") return locale.startsWith("zh") ? "挖掘 " + q[3] + " 个考古挖掘点。" : locale.startsWith("ja") ? "考古発掘地点を " + q[3] + " か所発掘する。" : "Excavate " + q[3] + " archaeological dig sites.";
-  if (q[1] === "archaeologist_trade") return locale.startsWith("zh") ? "与旅行考古师完成 " + q[3] + " 次交易。" : locale.startsWith("ja") ? "旅する考古学者と " + q[3] + " 回取引する。" : "Complete " + q[3] + " trades with travelling archaeologists.";
+  if (q[1] === "archaeology_ruin") return locale === "zh_TW" ? "發現並探索 " + q[3] + " 座隨機生成的考古遺跡。" : locale.startsWith("zh") ? "发现并探索 " + q[3] + " 座随机生成的考古遗迹。" : locale.startsWith("ja") ? "ランダム生成された考古遺跡を " + q[3] + " か所発見する。" : "Discover " + q[3] + " randomly generated Archaeological Ruins.";
+  if (q[1] === "archaeology_dig") return locale === "zh_TW" ? "挖掘 " + q[3] + " 個考古挖掘點。" : locale.startsWith("zh") ? "挖掘 " + q[3] + " 个考古挖掘点。" : locale.startsWith("ja") ? "考古発掘地点を " + q[3] + " か所発掘する。" : "Excavate " + q[3] + " archaeological dig sites.";
+  if (q[1] === "archaeologist_trade") return locale === "zh_TW" ? "與旅行考古師完成 " + q[3] + " 次交易。" : locale.startsWith("zh") ? "与旅行考古师完成 " + q[3] + " 次交易。" : locale.startsWith("ja") ? "旅する考古学者と " + q[3] + " 回取引する。" : "Complete " + q[3] + " trades with travelling archaeologists.";
   if (q[1] === "artifact") return locale.startsWith("zh") ? "发现并登记文物：" + item(q[2]) + "。" : locale.startsWith("ja") ? "遺物を発見して登録する：" + item(q[2]) + "。" : "Discover and register: " + item(q[2]) + ".";
-  if (q[1] === "artifact_all") return locale.startsWith("zh") ? "收集并登记全部六件独特文物。" : locale.startsWith("ja") ? "6 種類すべての遺物を収集・登録する。" : "Collect and register all six unique artifacts.";
+  if (q[1] === "artifact_all") return locale === "zh_TW" ? "收集並登記全部六件獨特文物。" : locale.startsWith("zh") ? "收集并登记全部六件独特文物。" : locale.startsWith("ja") ? "6 種類すべての遺物を収集・登録する。" : "Collect and register all six unique artifacts.";
   if (q[1] === "region" && q[2] === "archive") return locale.startsWith("zh") ? "探索星辉异界中的三层星辉档案遗迹。" : locale.startsWith("ja") ? "星輝異界にある三階建ての星輝アーカイブを探索する。" : "Explore the three-floor Astral Archive in the Astral Realm.";
   const lang = playerLocale(p).split("_")[0];
   const templateKey = q[1] === "have" ? "questHave" : q[1] === "have_all" ? "questAll" :
@@ -1845,7 +1845,7 @@ function awardArchaeologyArtifact(player,location) {
   addNum(player,"sc:artifact_found:"+chosen.id,1);
   addNum(player,"sc:archaeology_excavated",1);
   const locale=playerLocale(player);
-  player.onScreenDisplay.setActionBar("§d✧ "+(locale.startsWith("zh")?"发现古代文物：":locale.startsWith("ja")?"古代遺物を発見：":"Ancient artifact found: ")+localizedItemName(player,chosen.id));
+  player.onScreenDisplay.setActionBar("§d✧ "+(locale==="zh_TW"?"發現古代文物：":locale.startsWith("zh")?"发现古代文物：":locale.startsWith("ja")?"古代遺物を発見：":"Ancient artifact found: ")+localizedItemName(player,chosen.id));
   player.playSound("random.orb");
   scan(player,true);
 }
@@ -2204,29 +2204,27 @@ world.afterEvents.entityHurt.subscribe((ev) => {
 
 function openStellarForge(player) {
  const req=[["sc:dust_core",1],["sc:shard_core",1],["sc:lumen_core",1],["sc:circuit_core",1],["sc:prism_core",1],["sc:orbit_core",1],["sc:titan_core",1],["sc:relic_core",3],["sc:null_lamp",1],["sc:star_thread",4],["sc:comet_chip",4],["sc:rune_ink",8],["sc:artifact_sun_disc",1],["sc:artifact_orbit_chart",1],["sc:artifact_memory_shard",1],["sc:artifact_prism_seal",1],["sc:artifact_void_crown",1],["sc:artifact_stellar_compass",1]];
- const zh=playerLocale(player).startsWith("zh");
+ const locale=playerLocale(player),zh=locale.startsWith("zh"),zhTW=locale==="zh_TW",ja=locale.startsWith("ja");
+ const label=(cn,tw,jp,en)=>zhTW?tw:zh?cn:ja?jp:en;
  const progressReq=[
-  [zh?"符文强化":"Rune upgrades","sc:rune_upgrades",15],
-  [zh?"探索星辉档案":"Astral Archive explored","sc:astral_region:archive",1],
-  [zh?"发现大型遗迹":"Grand Ruins discovered","sc:grand_ruins_found",1],
-  [zh?"发现考古遗迹":"Archaeological Ruins discovered","sc:archaeology_ruins_found",3],
-  [zh?"考古挖掘":"Excavation sites completed","sc:archaeology_excavated",6],
-  [zh?"考古师交易":"Archaeologist trades","sc:archaeologist_trades",5],
-  [zh?"击败遗迹守卫":"Ruin guardians defeated","sc:k:sc:node_guardian",3]
+  [label("符文强化","符文強化","ルーン強化","Rune upgrades"),"sc:rune_upgrades",15],
+  [label("探索星辉档案","探索星輝檔案","星輝アーカイブ探索","Astral Archive explored"),"sc:astral_region:archive",1],
+  [label("发现大型遗迹","發現大型遺跡","大遺跡の発見","Grand Ruins discovered"),"sc:grand_ruins_found",1],
+  [label("发现考古遗迹","發現考古遺跡","考古遺跡の発見","Archaeological Ruins discovered"),"sc:archaeology_ruins_found",3],
+  [label("考古挖掘","考古挖掘","発掘地点の調査","Excavation sites completed"),"sc:archaeology_excavated",6],
+  [label("考古师交易","考古學家交易","考古学者との取引","Archaeologist trades"),"sc:archaeologist_trades",5],
+  [label("击败遗迹守卫","擊敗遺跡守衛","遺跡の守護者を討伐","Ruin guardians defeated"),"sc:k:sc:node_guardian",3]
  ];
  const lines=req.map(([id,n])=>{const have=countItemInInventory(player,id);return (have>=n?"§a✓ ":"§c✗ ")+localizedItemName(player,id)+" §7"+have+" / "+n;});
- const progressLines=progressReq.map(([label,key,need])=>{const have=num(player,key);return (have>=need?"§a✓ ":"§c✗ ")+label+" §7"+have+" / "+need;});
+ const progressLines=progressReq.map(([name,key,need])=>{const have=num(player,key);return (have>=need?"§a✓ ":"§c✗ ")+name+" §7"+have+" / "+need;});
  const ready=req.every(([id,n])=>countItemInInventory(player,id)>=n)&&progressReq.every(([,key,need])=>num(player,key)>=need);
  const form=new ActionFormData().title("✦ "+localizedItemName(player,"sc:stellar_forge"))
-  .body("§bSTELLAR FORGE\n"+(zh?"汇聚七阶核心、符文强化、星界探索与六件古代文物，完成最终锻造。":"Unite the seven tier cores, rune mastery, Astral exploration, and all six ancient artifacts to complete the final forging.")+"\n\n§f"+(zh?"材料需求":"Required materials")+"\n"+lines.join("\n")+"\n\n§f"+(zh?"最终挑战":"Final progression")+"\n"+progressLines.join("\n"));
- form.button(ready?"§b✦ "+(zh?"锻造星辉核心":"Forge Stellar Core"):"§8"+(zh?"尚未完成最终条件":"Final requirements incomplete"));
- form.button("§8"+(zh?"关闭":"Close"));
+  .body("§bSTELLAR FORGE\n"+label("汇聚七阶核心、符文强化、星界探索与六件古代文物，完成最终锻造。","匯聚七階核心、符文強化、星界探索與六件古代文物，完成最終鍛造。","7つのコア、ルーン強化、星界探索、6つの古代遺物を集め、最終鍛造を完成させます。","Unite the seven tier cores, rune mastery, Astral exploration, and all six ancient artifacts to complete the final forging.")+"\n\n§f"+label("材料需求","材料需求","必要素材","Required materials")+"\n"+lines.join("\n")+"\n\n§f"+label("最终挑战","最終挑戰","最終試練","Final progression")+"\n"+progressLines.join("\n"));
+ form.button(ready?"§b✦ "+label("锻造星辉核心","鍛造星輝核心","ステラコアを鍛造","Forge Stellar Core"):"§8"+label("尚未完成最终条件","尚未完成最終條件","最終条件が未達成です","Final requirements incomplete"));
+ form.button("§8"+label("关闭","關閉","閉じる","Close"));
  showCodexForm(player,form,selection=>{
   if(selection!==0||!ready)return;
-  if(!req.every(([id,n])=>countItemInInventory(player,id)>=n)||!progressReq.every(([,key,need])=>num(player,key)>=need)) {
-    openStellarForge(player);
-    return;
-  }
+  if(!req.every(([id,n])=>countItemInInventory(player,id)>=n)||!progressReq.every(([,key,need])=>num(player,key)>=need)){openStellarForge(player);return;}
   for(const [id,n] of req)if(!takeInventoryItem(player,id,n))return;
   giveInventoryItem(player,"sc:stellar_core",1);
   addNum(player,"sc:stellar_core_created",1);
