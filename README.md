@@ -27,7 +27,7 @@
 - Adds randomly generated Archaeological Ruins with six interactive dig sites and a relic-filled treasure chest.
 - Adds a fifth travelling archaeologist specialty, the Astral Archaeologist, who trades unique artifacts for rare orbital and rune materials.
 - Adds 14 archaeology objectives (IDs 468–481); all previous IDs 0–467 remain unchanged.
-- Integrates the six-piece artifact collection into Stellar Core forging. The final recipe now requires every artifact as well as the seven tier cores and existing rare materials.
+- Makes Stellar Core the complete endgame objective: the forge requires all six physical artifacts, three Relic Cores, all seven tier cores, 15 rune upgrades, an explored Astral Archive, a Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
 - Localizes all six artifact names and the new dig-site block in English, Simplified Chinese, Traditional Chinese, and Japanese.
 
 ## 0.9.4-alpha changes
