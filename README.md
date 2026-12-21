@@ -90,7 +90,8 @@ Use a backup world. Let the ruin generator run while exploring the Overworld, or
 3. Open the Quest Book → Artifact Catalog. Confirm the six-piece collection progress updates and remains registered after trading.
 4. Find a travelling Astral Archaeologist and exchange an artifact for rare materials.
 5. Complete archaeology quests 468–481.
-6. Visit the Stellar Forge and review both the material list and final progression checklist.\n7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.\n8. Collect all six artifact items, three Relic Cores, the seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink, then forge the Stellar Core.
+6. Visit the Stellar Forge and review both the material list and final progression checklist.\n7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
+8. Collect all six artifact items, three Relic Cores, the seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink, then forge the Stellar Core.
 
 The 0.9.5-alpha archaeology features have passed static validation only; live Bedrock gameplay and multiplayer persistence still need testing.
 
@@ -106,7 +107,8 @@ Ores generate in newly generated chunks. Back up worlds before testing alpha bui
 ## Version status
 
 - **0.9.0** — formal release.
-- **0.9.5-alpha** — full archaeology expansion, six-piece Artifact Catalog, Archaeological Ruins, Astral Archaeologist trades, and artifact-gated Stellar Core.\n- **0.9.4-alpha** — rune upgrades, Grand Ruins, Astral Archive, and Stellar Core quest integration.
+- **0.9.5-alpha** — full archaeology expansion, six-piece Artifact Catalog, Archaeological Ruins, Astral Archaeologist trades, and artifact-gated Stellar Core.
+- **0.9.4-alpha** — rune upgrades, Grand Ruins, Astral Archive, and Stellar Core quest integration.
 - **0.9.3-alpha.2** — localization patch for the rune interfaces.
 - **0.9.3-alpha** — preview adding the Astral Realm, rune effects, and multi-room ruins.
 - **0.9.2-alpha** — preview focused on per-player Quest Book delivery and startup behavior.
