@@ -172,6 +172,9 @@
     },
     "sc_stellar_forge": {
       "textures": "textures/blocks/stellar_forge"
+    },
+    "sc_archaeology_site": {
+      "textures": "textures/blocks/echo_stone"
     }
   }
 }
