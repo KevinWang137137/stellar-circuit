@@ -9,8 +9,9 @@
 - Adds 14 archaeology quests, IDs 468–481. All previous quest IDs 0–467 remain unchanged.
 
 ## Stellar Core final objective
-- The Stellar Forge now requires all six unique artifacts in addition to the seven tier cores, Relic Core, Null Lamp, Star Thread, Comet Chips, and Rune Ink.
-- The Artifact Catalog provides the collection checklist before the final forging step.
+- The Stellar Forge now requires all six unique artifacts, three Relic Cores, seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink.
+- Final progression gates also require 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
+- The Artifact Catalog provides the collection checklist before the final forging step. This makes the Stellar Core the capstone for rune, orbital, relic, and archaeology progression.
 
 ## Localization and packaging
 - Adds localized artifact names and Archaeology Dig Site names in English, Simplified Chinese, Traditional Chinese, and Japanese.
