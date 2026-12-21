@@ -2,7 +2,7 @@
 
 **Stellar Circuit** is a Minecraft Bedrock add-on built around **fantasy runes × orbital technology**.
 
-- Current development build: **0.9.4-alpha**
+- Current development build: **0.9.5-alpha**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
 - **Bugs?** kw966686@gmail.com
@@ -13,12 +13,22 @@
 - Seven material tiers: Dust, Shard, Lumen, Circuit, Prism, Orbit, and Titan.
 - Original creatures, equipment, charms, wands, machines, and rune devices.
 - Quest Book with chapter progression map, objective details, manual item submission, rewards, recipe/usage index, and left-side quest HUD.
-- Archaeology with low-, mid-, and high-grade relics, travelling archaeologists, and exchanges.
+- Archaeology with three relic grades, six unique ancient artifacts, a persistent Artifact Catalog, random excavation ruins, and five travelling archaeologist specialties.
 - Procedurally placed surface, underground, and sky ruins.
 - Custom Astral Realm dimension with three hand-built resource regions and a player-activated gateway.
 - Five equipment runes with persistent I–III upgrade levels, level-scaled passive bonuses, and on-hit effects.
-- Four-room Astral Ruin, a fixed three-floor Astral Archive, and randomly generated three-room Grand Ruins.
+- Four-room Astral Ruin, a fixed three-floor Astral Archive, randomly generated three-room Grand Ruins, and archaeological excavation ruins.
 - Stellar Finale, seven tier cores, and the Stellar Forge.
+
+## 0.9.5-alpha changes
+
+- Adds six unique artifacts: Sun Disc, Orbit Chart, Memory Shard, Prism Seal, Void Crown, and Stellar Compass.
+- Adds the Artifact Catalog to the Quest Book. Discoveries are permanently registered per player, even after trading or consuming an artifact.
+- Adds randomly generated Archaeological Ruins with six interactive dig sites and a relic-filled treasure chest.
+- Adds a fifth travelling archaeologist specialty, the Astral Archaeologist, who trades unique artifacts for rare orbital and rune materials.
+- Adds 14 archaeology objectives (IDs 468–481); all previous IDs 0–467 remain unchanged.
+- Integrates the six-piece artifact collection into Stellar Core forging. The final recipe now requires every artifact as well as the seven tier cores and existing rare materials.
+- Localizes all six artifact names and the new dig-site block in English, Simplified Chinese, Traditional Chinese, and Japanese.
 
 ## 0.9.4-alpha changes
 
@@ -71,6 +81,19 @@ Use a backed-up test world on Bedrock 26.60. A new world is recommended for the 
 
 The Astral Realm uses one End-style default biome and a void generator; its Dust, Prism, and Orbit regions are built from blocks by script, not generated as separate natural biomes. The new dimension, equipment data, and shared ruin progression still require live client and multiplayer testing.
 
+## 0.9.5-alpha archaeology test route
+
+Use a backup world. Let the ruin generator run while exploring the Overworld, or use Creative mode to test the dig-site block.
+
+1. Find the randomly generated Archaeological Ruin; its message includes coordinates.
+2. Interact with or mine each of the six `sc:archaeology_site` blocks. Each site yields one unique artifact and permanently registers the discovery for that player.
+3. Open the Quest Book → Artifact Catalog. Confirm the six-piece collection progress updates and remains registered after trading.
+4. Find a travelling Astral Archaeologist and exchange an artifact for rare materials.
+5. Complete archaeology quests 468–481.
+6. Visit the Stellar Forge and confirm that all six artifacts appear in the final recipe requirements. Forge only after collecting the seven tier cores and all other materials.
+
+The 0.9.5-alpha archaeology features have passed static validation only; live Bedrock gameplay and multiplayer persistence still need testing.
+
 ## Installation
 
 1. Import the single `.mcaddon` release file.
@@ -83,7 +106,7 @@ Ores generate in newly generated chunks. Back up worlds before testing alpha bui
 ## Version status
 
 - **0.9.0** — formal release.
-- **0.9.4-alpha** — rune upgrades, Grand Ruins, Astral Archive, and Stellar Core quest integration.
+- **0.9.5-alpha** — full archaeology expansion, six-piece Artifact Catalog, Archaeological Ruins, Astral Archaeologist trades, and artifact-gated Stellar Core.\n- **0.9.4-alpha** — rune upgrades, Grand Ruins, Astral Archive, and Stellar Core quest integration.
 - **0.9.3-alpha.2** — localization patch for the rune interfaces.
 - **0.9.3-alpha** — preview adding the Astral Realm, rune effects, and multi-room ruins.
 - **0.9.2-alpha** — preview focused on per-player Quest Book delivery and startup behavior.
