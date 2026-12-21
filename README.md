@@ -8,6 +8,20 @@
 - **Bugs?** kw966686@gmail.com
 - CurseForge: https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
 
+- ## Help Improve Stellar Circuit!
+
+Have you played Stellar Circuit? We'd love to hear your feedback!
+
+We're working on improving the Quest Book, Rune System, Astral Realm, Ruins, Archaeology, and future content.
+
+Please take 2–3 minutes to complete our player feedback survey:
+
+**[Complete the Stellar Circuit Feedback Survey](https://docs.google.com/forms/d/e/1FAIpQLSegdM0MR4WgubQsho4hQQvB_V2zdY4HXPJJ3bobVcH7berqwQ/viewform)**
+
+Your feedback will help us find bugs, improve gameplay, and decide what to add in future updates.
+
+Thank you for supporting Stellar Circuit!
+
 ## Core content
 
 - Seven material tiers: Dust, Shard, Lumen, Circuit, Prism, Orbit, and Titan.
