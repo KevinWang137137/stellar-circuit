@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sc:artifact_sun_disc",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:icon": "sc_artifact_sun_disc",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": { "value": "item.sc:artifact_sun_disc" }
+    }
+  }
+}

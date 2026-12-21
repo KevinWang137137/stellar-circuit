@@ -1,2 +1,10 @@
 pack.name=ステラサーキット
 pack.description=ステラサーキット 0.7.1 プレビュー。チャプタークエストマップ、多言語Codex、レシピ検索を追加。
+item.sc:artifact_sun_disc=太陽の円盤
+item.sc:artifact_orbit_chart=軌道星図
+item.sc:artifact_memory_shard=記憶の欠片
+item.sc:artifact_prism_seal=プリズムの封印
+item.sc:artifact_void_crown=虚空の王冠
+item.sc:artifact_stellar_compass=星輝の羅針盤
+tile.sc:archaeology_site.name=古代の発掘地点
+pack.description=ステラサーキット 0.9.5-alpha：古代遺物図鑑、ランダム考古遺跡、星界考古学者との取引を追加。

@@ -376,6 +376,24 @@
     },
     "sc_stellar_core": {
       "textures": "textures/items/stellar_core"
+    },
+    "sc_artifact_sun_disc": {
+      "textures": "textures/items/dust_gem"
+    },
+    "sc_artifact_orbit_chart": {
+      "textures": "textures/items/orbit_map"
+    },
+    "sc_artifact_memory_shard": {
+      "textures": "textures/items/echo_bell"
+    },
+    "sc_artifact_prism_seal": {
+      "textures": "textures/items/prism_gem"
+    },
+    "sc_artifact_void_crown": {
+      "textures": "textures/items/titan_gem"
+    },
+    "sc_artifact_stellar_compass": {
+      "textures": "textures/items/comet_chip"
     }
   }
 }
