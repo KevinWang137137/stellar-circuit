@@ -27,7 +27,7 @@
 - Adds randomly generated Archaeological Ruins with six interactive dig sites and a relic-filled treasure chest.
 - Adds a fifth travelling archaeologist specialty, the Astral Archaeologist, who trades unique artifacts for rare orbital and rune materials.
 - Adds 14 archaeology objectives (IDs 468–481); all previous IDs 0–467 remain unchanged.
-- Makes Stellar Core the complete endgame objective: the forge requires all six physical artifacts, three Relic Cores, all seven tier cores, 15 rune upgrades, an explored Astral Archive, a Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
+- Makes Stellar Core the complete endgame objective: the forge requires all six physical artifacts, three Relic Cores, all seven tier cores, 15 rune upgrades, an explored Astral Archive, a Grand Ruin, three Archaeological Ruins, six excavations, ten archaeologist trades, and three Node Guardian defeats.
 - Localizes all six artifact names and the new dig-site block in English, Simplified Chinese, Traditional Chinese, and Japanese.
 
 ## 0.9.4-alpha changes
@@ -91,7 +91,7 @@ Use a backup world. Let the ruin generator run while exploring the Overworld, or
 4. Find a travelling Astral Archaeologist and exchange an artifact for rare materials.
 5. Complete archaeology quests 468–481.
 6. Visit the Stellar Forge and review both the material list and final progression checklist.
-7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
+7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, ten archaeologist trades, and three Node Guardian defeats.
 8. Collect all six artifact items, three Relic Cores, the seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink, then forge the Stellar Core.
 
 The 0.9.5-alpha archaeology features have passed static validation only; live Bedrock gameplay and multiplayer persistence still need testing.
