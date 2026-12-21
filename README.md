@@ -8,7 +8,7 @@
 - **Bugs?** kw966686@gmail.com
 - CurseForge: https://www.curseforge.com/minecraft-bedrock/addons/stellar-circuit
 
-- ## Help Improve Stellar Circuit!
+## Help Improve Stellar Circuit!
 
 Have you played Stellar Circuit? We'd love to hear your feedback!
 
@@ -20,7 +20,7 @@ Please take 2–3 minutes to complete our player feedback survey:
 
 Your feedback will help us find bugs, improve gameplay, and decide what to add in future updates.
 
-- ## Thank you for supporting Stellar Circuit!
+## Thank you for supporting Stellar Circuit!
 
 ## Core content
 
