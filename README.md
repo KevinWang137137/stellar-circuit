@@ -90,7 +90,8 @@ Use a backup world. Let the ruin generator run while exploring the Overworld, or
 3. Open the Quest Book → Artifact Catalog. Confirm the six-piece collection progress updates and remains registered after trading.
 4. Find a travelling Astral Archaeologist and exchange an artifact for rare materials.
 5. Complete archaeology quests 468–481.
-6. Visit the Stellar Forge and review both the material list and final progression checklist.\n7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
+6. Visit the Stellar Forge and review both the material list and final progression checklist.
+7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
 8. Collect all six artifact items, three Relic Cores, the seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink, then forge the Stellar Core.
 
 The 0.9.5-alpha archaeology features have passed static validation only; live Bedrock gameplay and multiplayer persistence still need testing.
