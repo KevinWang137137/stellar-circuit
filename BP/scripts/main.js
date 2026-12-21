@@ -669,7 +669,7 @@ const INTRO_PAGES = [
   },
   {
     title: "制作与探索内容",
-    body: "§f资源与装备\n§7每个矿物等级都有对应的矿石、碎粒、宝石、储存方块、砖块、灯、玻璃、食物，以及工具和盔甲。\n\n§f机械与符文\n§7可制作符文祭坛、继电线圈、电容组、信号塔、重力板、记忆晶格等装置与装饰方块。\n\n§f生物与战斗\n§7探索并对抗 Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone、Core Titan 等星辉生物。\n\n§f特殊装备\n§7四种法杖、六种护符、悬浮靴，以及其他功能性道具。"
+    body: "§f资源与装备\n§7每个矿物等级都有对应的矿石、碎粒、宝石、储存方块、砖块、灯、玻璃、食物，以及工具和盔甲。\n\n§f机械与符文\n§7可制作符文祭坛、继电线圈、电容组、信号塔、重力板、记忆晶格等装置与装饰方块。\n\n§f生物与战斗\n§7探索并对抗 Circuit Wisp、Dust Wraith、Prism Beetle、Orbit Drone、Core Titan 等星辉生物。\n\n§f特殊装备与考古\n§7四种法杖、六种护符、悬浮靴，以及古代文物图鉴、随机考古遗迹和旅行考古师。"
   },
   {
     title: "任务书怎么使用",
@@ -687,7 +687,7 @@ function openCodexIntro(p, page) {
     en: [
       {title:"Welcome to Stellar Circuit",body:"§b✦ STELLAR CIRCUIT\n§fFantasy runes × orbital technology\n\n§7Adds a seven-tier resource progression, exploration, and crafting experience to Minecraft Bedrock.\n\n§fMain features\n§b• §f7 material tiers and progression paths\n§b• §f18 original creatures\n§b• §f55 blocks and 112 items\n§b• §fRune devices, machines, weapons, and charms\n§b• §f482 individual quest objectives\n\n§8This guide introduces progression, the Codex, and recipe lookup."},
       {title:"Resource progression",body:"§fSeven-tier resource path\n\n§bⅠ Dust\n§8↓\n§bⅡ Shard\n§8↓\n§bⅢ Lumen\n§8↓\n§bⅣ Circuit\n§8↓\n§bⅤ Prism\n§8↓\n§bⅥ Orbit\n§8↓\n§bⅦ Titan\n\n§7Mine ores for Grit, refine it into Gems, then craft tools, armor, food, and building materials.\n\n§eOres generate in newly created chunks only."},
-      {title:"Crafting and exploration",body:"§fResources and gear\n§7Every tier includes ore, Grit, Gems, storage blocks, bricks, lamps, glass, food, tools, and armor.\n\n§fMachines and runes\n§7Craft rune altars, relay coils, capacitor banks, signal pylons, gravity plates, memory lattices, and more.\n\n§fCreatures and combat\n§7Explore and fight Stellar creatures such as Circuit Wisp, Dust Wraith, Prism Beetle, Orbit Drone, and Core Titan.\n\n§fSpecial equipment\n§7Four wands, six charms, Hover Boots, and other utility items."},
+      {title:"Crafting and exploration",body:"§fResources and gear\n§7Every tier includes ore, Grit, Gems, storage blocks, bricks, lamps, glass, food, tools, and armor.\n\n§fMachines and runes\n§7Craft rune altars, relay coils, capacitor banks, signal pylons, gravity plates, memory lattices, and more.\n\n§fCreatures and combat\n§7Explore and fight Stellar creatures such as Circuit Wisp, Dust Wraith, Prism Beetle, Orbit Drone, and Core Titan.\n\n§fSpecial equipment and archaeology\n§7Four wands, six charms, Hover Boots, an ancient Artifact Catalog, Archaeological Ruins, and travelling archaeologists."},
       {title:"Quest Book & Submission Rules",body:"§f1. Automatic Quest Book\n§7Each player receives one physical Quest Book at the start. It opens automatically 2 seconds after joining; use the item in your inventory or use /scriptevent sc:questbook open with cheats enabled.\n\n§f2. Quest HUD\n§7Unlocked quests and progress appear on the left. Double-tap Sneak to expand or collapse the list.\n\n§f3. Choose chapters and quests\n§7Review objectives, progress, and rewards in the chapter list or quest map.\n\n§f4. Important: item submission\n§eHaving an item in your inventory does NOT complete a quest. Open the relevant quest and press Submit Items. Items are consumed and progress is recorded only after you press that button.\n\n§f5. Claim rewards manually\n§7After submitting the required amount, press Claim Quest Reward. Action-based quests also require manual reward claiming."},
       {title:"JEI Recipe Lookup",body:"§fOpen the index\n§7Choose JEI Item & Recipe Index on the Codex home page, or open a recipe link from a quest.\n\n§fRecipe display\n§7Shaped recipes show their exact 2×2 or 3×3 crafting grid. Empty slots are preserved and letters correspond to the ingredient list.\n\n§fFollow ingredients\n§7Select an ingredient to inspect its own recipes and uses.\n\n§8This is a Bedrock Script API recipe browser inspired by JEI, not the Java Edition JEI mod."}
     ],
@@ -814,11 +814,11 @@ function openCodex(p) {
 function chapterLabel(p, chapter) {
   const lang = playerLocale(p);
   if (lang.startsWith("ja")) {
-    const labels = {"Survival":"00 · サバイバル入門","Dust tier":"Ⅰ · ダスト","Shard tier":"Ⅱ · シャード","Lumen tier":"Ⅲ · ルーメン","Circuit tier":"Ⅳ · サーキット","Prism tier":"Ⅴ · プリズム","Orbit tier":"Ⅵ · オービット","Titan tier":"Ⅶ · タイタン","Hunting":"生物図鑑","Machines":"機械記録","Devices":"ルーン装置","Astral Gateway":"星輝異界","Runic Forging":"ルーン鍛造","Ruin Challenges":"遺跡チャレンジ","Stellar Finale":"Ⅺ · ステラの終章"};
+    const labels = {"Survival":"00 · サバイバル入門","Dust tier":"Ⅰ · ダスト","Shard tier":"Ⅱ · シャード","Lumen tier":"Ⅲ · ルーメン","Circuit tier":"Ⅳ · サーキット","Prism tier":"Ⅴ · プリズム","Orbit tier":"Ⅵ · オービット","Titan tier":"Ⅶ · タイタン","Hunting":"生物図鑑","Machines":"機械記録","Devices":"ルーン装置","Astral Gateway":"星輝異界","Runic Forging":"ルーン鍛造","Ruin Challenges":"遺跡チャレンジ","Archaeology":"考古学図鑑","Stellar Finale":"Ⅺ · ステラの終章"};
     return labels[chapter] || chapter;
   }
   if (lang.startsWith("zh")) {
-    const labels = {"Survival":"00 · 生存入门","Dust tier":"Ⅰ · 尘埃符文","Shard tier":"Ⅱ · 碎晶符文","Lumen tier":"Ⅲ · 流明符文","Circuit tier":"Ⅳ · 星辉回路","Prism tier":"Ⅴ · 棱镜节点","Orbit tier":"Ⅵ · 轨道阶段","Titan tier":"Ⅶ · 泰坦核心","Hunting":"生物图鉴","Machines":"机械档案","Devices":"符文装置","Astral Gateway":"星辉异界","Runic Forging":"符文锻造","Ruin Challenges":"遗迹挑战","Stellar Finale":"Ⅺ · 星辉终章"};
+    const labels = {"Survival":"00 · 生存入门","Dust tier":"Ⅰ · 尘埃符文","Shard tier":"Ⅱ · 碎晶符文","Lumen tier":"Ⅲ · 流明符文","Circuit tier":"Ⅳ · 星辉回路","Prism tier":"Ⅴ · 棱镜节点","Orbit tier":"Ⅵ · 轨道阶段","Titan tier":"Ⅶ · 泰坦核心","Hunting":"生物图鉴","Machines":"机械档案","Devices":"符文装置","Astral Gateway":"星辉异界","Runic Forging":"符文锻造","Ruin Challenges":"遗迹挑战","Archaeology":"考古图鉴","Stellar Finale":"Ⅺ · 星辉终章"};
     return labels[chapter] || chapter;
   }
   if (chapter === "Stellar Finale") return lang.startsWith("ja") ? "Ⅺ · ステラの終章" : lang.startsWith("zh") ? (lang === "zh_TW" ? "Ⅺ · 星輝終章" : "Ⅺ · 星辉终章") : "Ⅺ · Stellar Finale";
@@ -1910,15 +1910,28 @@ const ARCHAEOLOGIST_TYPES = {
   }
 };
 function openArtifactCatalog(player) {
-  const locale=playerLocale(player),zh=locale.startsWith("zh"),ja=locale.startsWith("ja");
-  const names={"sc:artifact_sun_disc":zh?"太阳圆盘":ja?"太陽の円盤":"Sun Disc","sc:artifact_orbit_chart":zh?"轨道星图":ja?"軌道星図":"Orbit Chart","sc:artifact_memory_shard":zh?"记忆碎片":ja?"記憶の欠片":"Memory Shard","sc:artifact_prism_seal":zh?"棱镜封印":ja?"プリズムの封印":"Prism Seal","sc:artifact_void_crown":zh?"虚空王冠":ja?"虚空の王冠":"Void Crown","sc:artifact_stellar_compass":zh?"星辉罗盘":ja?"星輝の羅針盤":"Stellar Compass"};
+  const locale=playerLocale(player),zh=locale.startsWith("zh"),zhTW=locale==="zh_TW",ja=locale.startsWith("ja");
+  const names={};
+  for(const artifact of ARTIFACTS)names[artifact.id]=localizedItemName(player,artifact.id);
   const count=ARTIFACTS.filter(a=>num(player,"sc:artifact_found:"+a.id)>0).length;
-  const form=new ActionFormData().title(zh?"✦ 古代文物图鉴":ja?"✦ 古代遺物図鑑":"✦ Ancient Artifact Catalog")
-    .body((zh?"已登记：":ja?"登録済み：":"Registered: ")+count+" / "+ARTIFACTS.length+"\n"+progressBar(count,ARTIFACTS.length,12)+"\n\n"+
-      (zh?"在随机考古遗迹中挖掘发掘点，发现并永久登记文物。文物可交给星界考古师兑换稀有材料。":ja?"ランダム考古遺跡の発掘地点を掘り、遺物を発見して登録します。星界の考古学者と希少素材を交換できます。":"Excavate sites in Archaeological Ruins to discover and permanently register artifacts. Trade them with Astral Archaeologists for rare materials."));
-  for(const artifact of ARTIFACTS){const found=num(player,"sc:artifact_found:"+artifact.id)>0;form.button((found?"§a✓ ":"§8? ")+names[artifact.id]+"\n"+(found?(zh?"已登记":ja?"登録済み":"Registered"):(zh?"尚未发现":ja?"未発見":"Not discovered")));}
-  form.button("§8"+(zh?"返回任务书":ja?"クエストブックへ戻る":"Back to Quest Book"));
-  showCodexForm(player,form,selection=>{if(selection<ARTIFACTS.length){const a=ARTIFACTS[selection];player.sendMessage((num(player,"sc:artifact_found:"+a.id)>0?"§a✓ ":"§8? ")+names[a.id]);openArtifactCatalog(player);return;}openCodex(player);});
+  const title=zh?(zhTW?"✦ 古代文物圖鑑":"✦ 古代文物图鉴"):ja?"✦ 古代遺物図鑑":"✦ Ancient Artifact Catalog";
+  const intro=zh?(zhTW?"在隨機考古遺跡中挖掘發掘點，發現並永久登記文物。文物可交給星界考古師兌換稀有材料。":"在随机考古遗迹中挖掘发掘点，发现并永久登记文物。文物可交给星界考古师兑换稀有材料。"):ja?"ランダム考古遺跡の発掘地点を掘り、遺物を発見して登録します。星界の考古学者と希少素材を交換できます。":"Excavate sites in Archaeological Ruins to discover and permanently register artifacts. Trade them with Astral Archaeologists for rare materials.";
+  const form=new ActionFormData().title(title)
+    .body((zh?(zhTW?"已登錄：":"已登记："):ja?"登録済み：":"Registered: ")+count+" / "+ARTIFACTS.length+"\n"+progressBar(count,ARTIFACTS.length,12)+"\n\n"+intro);
+  for(const artifact of ARTIFACTS){
+    const found=num(player,"sc:artifact_found:"+artifact.id)>0;
+    form.button((found?"§a✓ ":"§8? ")+names[artifact.id]+"\n"+(found?(zh?(zhTW?"已登錄":"已登记"):ja?"登録済み":"Registered"):(zh?(zhTW?"尚未發現":"尚未发现"):ja?"未発見":"Not discovered")));
+  }
+  form.button("§8"+(zh?(zhTW?"返回任務書":"返回任务书"):ja?"クエストブックへ戻る":"Back to Quest Book"));
+  showCodexForm(player,form,selection=>{
+    if(selection<ARTIFACTS.length){
+      const artifact=ARTIFACTS[selection];
+      player.sendMessage((num(player,"sc:artifact_found:"+artifact.id)>0?"§a✓ ":"§8? ")+names[artifact.id]);
+      openArtifactCatalog(player);
+      return;
+    }
+    openCodex(player);
+  });
 }
 function openRelicCoreExchange(player) {
   const count = countItemInInventory(player, "sc:relic_core");
