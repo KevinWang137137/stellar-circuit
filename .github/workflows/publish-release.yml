@@ -107,7 +107,7 @@ jobs:
             - Keeps the four-room Astral challenge, adds a fixed three-floor Astral Archive, and introduces randomly generated three-room Grand Ruins with relic and rune loot.
             - Adds six collectible ancient artifacts, a persistent Artifact Catalog, Archaeological Ruins with six dig sites, and a fifth Astral Archaeologist trade specialist.
             - Adds archaeology objectives 468–481 (482 total); previous quest IDs 0–467 remain unchanged.
-            - The Stellar Core is now the full endgame objective: all six artifacts, three Relic Cores, seven tier cores, 15 rune upgrades, Astral Archive exploration, a Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats are required.
+            - The Stellar Core is now the full endgame objective: all six artifacts, three Relic Cores, seven tier cores, 15 rune upgrades, Astral Archive exploration, a Grand Ruin, three Archaeological Ruins, six excavations, ten archaeologist trades, and three Node Guardian defeats are required.
             - Targets Minecraft Bedrock 26.60 / Script API 2.11.0 + UI API 2.3.0.
 
             This is a 0.9.5-alpha preview. Archaeology generation, artifact persistence, trade flows, and Stellar Core integration require live Bedrock client and multiplayer testing.
