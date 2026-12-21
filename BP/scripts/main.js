@@ -322,7 +322,8 @@ const VANILLA_ITEM_ICONS = {
   "sc:artifact_memory_shard": "textures/items/echo_bell",
   "sc:artifact_prism_seal": "textures/items/prism_gem",
   "sc:artifact_void_crown": "textures/items/titan_gem",
-  "sc:artifact_stellar_compass": "textures/items/comet_chip"
+  "sc:artifact_stellar_compass": "textures/items/comet_chip",
+  "sc:archaeology_site": "textures/blocks/echo_stone"
 };
 function itemIcon(id) {
   if (!id) return undefined;
@@ -544,6 +545,8 @@ function jeiItemIds() {
   ids.add("sc:relic_mid");
   ids.add("sc:relic_high");
   ids.add("sc:relic_core");
+  ids.add("sc:archaeology_site");
+  for (const artifact of ARTIFACTS) ids.add(artifact.id);
   return [...ids].filter((id) => id && !MOB_IDS.has(id.replace(/^sc:/, "")))
     .sort((a, b) => itemName(a).localeCompare(itemName(b)));
 }
@@ -1033,7 +1036,8 @@ function localizedItemName(p, id) {
     "sc:artifact_memory_shard":{en:"Memory Shard",zh:"记忆碎片","zh-TW":"記憶碎片",ja:"記憶の欠片"},
     "sc:artifact_prism_seal":{en:"Prism Seal",zh:"棱镜封印","zh-TW":"稜鏡封印",ja:"プリズムの封印"},
     "sc:artifact_void_crown":{en:"Void Crown",zh:"虚空王冠","zh-TW":"虛空王冠",ja:"虚空の王冠"},
-    "sc:artifact_stellar_compass":{en:"Stellar Compass",zh:"星辉罗盘","zh-TW":"星輝羅盤",ja:"星輝の羅針盤"}, "sc:dust_core":{en:"Dust Core",zh:"尘埃核心","zh-TW":"塵埃核心",ja:"ダストコア"}, "sc:shard_core":{en:"Shard Core",zh:"碎晶核心","zh-TW":"碎晶核心",ja:"シャードコア"}, "sc:lumen_core":{en:"Lumen Core",zh:"流明核心","zh-TW":"流明核心",ja:"ルーメンコア"}, "sc:circuit_core":{en:"Circuit Core",zh:"电路核心","zh-TW":"電路核心",ja:"サーキットコア"}, "sc:prism_core":{en:"Prism Core",zh:"棱镜核心","zh-TW":"稜鏡核心",ja:"プリズムコア"}, "sc:orbit_core":{en:"Orbit Core",zh:"轨道核心","zh-TW":"軌道核心",ja:"オービットコア"}, "sc:titan_core":{en:"Titan Core",zh:"泰坦核心","zh-TW":"泰坦核心",ja:"タイタンコア"}, "sc:stellar_forge":{en:"Stellar Forge",zh:"星辉铸造台","zh-TW":"星輝鑄造台",ja:"ステラ鍛造台"}, "sc:stellar_core":{en:"Stellar Core",zh:"星辉之核","zh-TW":"星輝之核",ja:"ステラコア"},
+    "sc:artifact_stellar_compass":{en:"Stellar Compass",zh:"星辉罗盘","zh-TW":"星輝羅盤",ja:"星輝の羅針盤"},
+    "sc:archaeology_site":{en:"Archaeology Dig Site",zh:"古代考古挖掘点","zh-TW":"古代考古挖掘點",ja:"古代の発掘地点"}, "sc:dust_core":{en:"Dust Core",zh:"尘埃核心","zh-TW":"塵埃核心",ja:"ダストコア"}, "sc:shard_core":{en:"Shard Core",zh:"碎晶核心","zh-TW":"碎晶核心",ja:"シャードコア"}, "sc:lumen_core":{en:"Lumen Core",zh:"流明核心","zh-TW":"流明核心",ja:"ルーメンコア"}, "sc:circuit_core":{en:"Circuit Core",zh:"电路核心","zh-TW":"電路核心",ja:"サーキットコア"}, "sc:prism_core":{en:"Prism Core",zh:"棱镜核心","zh-TW":"稜鏡核心",ja:"プリズムコア"}, "sc:orbit_core":{en:"Orbit Core",zh:"轨道核心","zh-TW":"軌道核心",ja:"オービットコア"}, "sc:titan_core":{en:"Titan Core",zh:"泰坦核心","zh-TW":"泰坦核心",ja:"タイタンコア"}, "sc:stellar_forge":{en:"Stellar Forge",zh:"星辉铸造台","zh-TW":"星輝鑄造台",ja:"ステラ鍛造台"}, "sc:stellar_core":{en:"Stellar Core",zh:"星辉之核","zh-TW":"星輝之核",ja:"ステラコア"},
     "sc:dust_fragment":{en:"Dust Fragment",zh:"尘埃碎片","zh-TW":"塵埃碎片",ja:"ダストの欠片"},
     "sc:dust_workbench":{en:"Dust Workbench",zh:"尘埃工作台","zh-TW":"塵埃工作台",ja:"ダスト作業台"},
     "sc:repair_gel":{en:"Repair Gel",zh:"修复凝胶","zh-TW":"修復凝膠",ja:"修復ジェル"},
