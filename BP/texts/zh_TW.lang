@@ -1,2 +1,10 @@
 pack.name=星輝迴路
 pack.description=星輝迴路 0.7.1 預覽版。包含章節任務導圖、任務進度、多語言任務書與配方查詢。
+item.sc:artifact_sun_disc=太陽圓盤
+item.sc:artifact_orbit_chart=軌道星圖
+item.sc:artifact_memory_shard=記憶碎片
+item.sc:artifact_prism_seal=稜鏡封印
+item.sc:artifact_void_crown=虛空王冠
+item.sc:artifact_stellar_compass=星輝羅盤
+tile.sc:archaeology_site.name=古代考古挖掘點
+pack.description=星輝迴路 0.9.5-alpha：加入古代文物圖鑑、隨機考古遺跡與星界考古師交易。
