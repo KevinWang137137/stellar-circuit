@@ -86,11 +86,11 @@ The Astral Realm uses one End-style default biome and a void generator; its Dust
 Use a backup world. Let the ruin generator run while exploring the Overworld, or use Creative mode to test the dig-site block.
 
 1. Find the randomly generated Archaeological Ruin; its message includes coordinates.
-2. Interact with or mine each of the six `sc:archaeology_site` blocks. Each site yields one unique artifact and permanently registers the discovery for that player.
+2. Interact with or mine each of the six `sc:archaeology_site` blocks. Each site yields one artifact and permanently registers that artifact type for the player.
 3. Open the Quest Book → Artifact Catalog. Confirm the six-piece collection progress updates and remains registered after trading.
 4. Find a travelling Astral Archaeologist and exchange an artifact for rare materials.
 5. Complete archaeology quests 468–481.
-6. Visit the Stellar Forge and confirm that all six artifacts appear in the final recipe requirements. Forge only after collecting the seven tier cores and all other materials.
+6. Visit the Stellar Forge and review both the material list and final progression checklist.\n7. Complete the final gates: 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.\n8. Collect all six artifact items, three Relic Cores, the seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink, then forge the Stellar Core.
 
 The 0.9.5-alpha archaeology features have passed static validation only; live Bedrock gameplay and multiplayer persistence still need testing.
 
