@@ -10,7 +10,7 @@
 
 ## Stellar Core final objective
 - The Stellar Forge now requires all six unique artifacts, three Relic Cores, seven tier cores, Null Lamp, Star Thread, Comet Chips, and Rune Ink.
-- Final progression gates also require 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, five archaeologist trades, and three Node Guardian defeats.
+- Final progression gates also require 15 rune upgrades, Astral Archive exploration, one Grand Ruin, three Archaeological Ruins, six excavations, ten archaeologist trades, and three Node Guardian defeats.
 - The Artifact Catalog provides the collection checklist before the final forging step. This makes the Stellar Core the capstone for rune, orbital, relic, and archaeology progression.
 
 ## Localization and packaging
