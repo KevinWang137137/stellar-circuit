@@ -20,7 +20,7 @@ Please take 2–3 minutes to complete our player feedback survey:
 
 Your feedback will help us find bugs, improve gameplay, and decide what to add in future updates.
 
-Thank you for supporting Stellar Circuit!
+- ## Thank you for supporting Stellar Circuit!
 
 ## Core content
 
