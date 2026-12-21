@@ -105,7 +105,9 @@ jobs:
             - Adds the custom `sc:astral_realm` dimension with scripted floating regions and a build-and-activate gateway.
             - Adds five equipment runes with persistent I–III upgrade levels, tier-gem/relic costs, and level-scaled passive and on-hit effects.
             - Keeps the four-room Astral challenge, adds a fixed three-floor Astral Archive, and introduces randomly generated three-room Grand Ruins with relic and rune loot.
-            - Adds six collectible ancient artifacts, a persistent Artifact Catalog, Archaeological Ruins with six dig sites, and a fifth Astral Archaeologist trade specialist.\n- Adds archaeology objectives 468–481 (482 total); previous quest IDs 0–467 remain unchanged.\n- The Stellar Core now requires all six catalog artifacts in addition to the seven tier cores and existing orbital/rune materials.
+            - Adds six collectible ancient artifacts, a persistent Artifact Catalog, Archaeological Ruins with six dig sites, and a fifth Astral Archaeologist trade specialist.
+            - Adds archaeology objectives 468–481 (482 total); previous quest IDs 0–467 remain unchanged.
+            - The Stellar Core now requires all six catalog artifacts in addition to the seven tier cores and existing orbital/rune materials.
             - Targets Minecraft Bedrock 26.60 / Script API 2.11.0 + UI API 2.3.0.
 
             This is a 0.9.5-alpha preview. Archaeology generation, artifact persistence, trade flows, and Stellar Core integration require live Bedrock client and multiplayer testing.
