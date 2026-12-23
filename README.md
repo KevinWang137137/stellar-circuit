@@ -2,7 +2,7 @@
 
 **Stellar Circuit** is a Minecraft Bedrock add-on built around **fantasy runes × orbital technology**.
 
-- Current development build: **0.9.5-alpha**
+- Current stable release: **1.0.0**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
 - **Bugs?** kw966686@gmail.com
@@ -33,6 +33,14 @@ Your feedback will help us find bugs, improve gameplay, and decide what to add i
 - Five equipment runes with persistent I–III upgrade levels, level-scaled passive bonuses, and on-hit effects.
 - Four-room Astral Ruin, a fixed three-floor Astral Archive, randomly generated three-room Grand Ruins, and archaeological excavation ruins.
 - Stellar Finale, seven tier cores, and the Stellar Forge.
+
+## 1.0.0 stable release
+
+Stellar Circuit 1.0.0 establishes the first stable release of the complete progression built around fantasy runes × orbital technology. It includes the integrated Quest Book, seven material tiers, five equipment runes and upgrades, Astral Realm, multiple ruin types, six ancient artifacts, persistent Artifact Catalog, Archaeological Ruins, Astral Archaeologist trades, and the Stellar Core endgame.
+
+- Preserves all 482 stable quest IDs (0–481).
+- Targets Minecraft Bedrock 26.60 (minimum engine version 1.26.60), using Script API 2.11.0 and UI API 2.3.0.
+- Static validation and release packaging checks pass. Live Bedrock client and multiplayer testing have not been completed; back up worlds before updating and report issues.
 
 ## 0.9.5-alpha changes
 
@@ -122,7 +130,8 @@ Ores generate in newly generated chunks. Back up worlds before testing alpha bui
 ## Version status
 
 - **0.9.0** — formal release.
-- **0.9.5-alpha** — full archaeology expansion, six-piece Artifact Catalog, Archaeological Ruins, Astral Archaeologist trades, and artifact-gated Stellar Core.
+- **1.0.0** — first stable release, containing the complete 482-quest progression and endgame systems.
+- **0.9.5-alpha** — preview milestone for the full archaeology expansion, six-piece Artifact Catalog, Archaeological Ruins, Astral Archaeologist trades, and artifact-gated Stellar Core.
 - **0.9.4-alpha** — rune upgrades, Grand Ruins, Astral Archive, and Stellar Core quest integration.
 - **0.9.3-alpha.2** — localization patch for the rune interfaces.
 - **0.9.3-alpha** — preview adding the Astral Realm, rune effects, and multi-room ruins.
