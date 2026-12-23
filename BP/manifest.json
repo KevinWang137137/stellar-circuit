@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Stellar Circuit Behavior",
-    "description": "Stellar Circuit 0.9.5-alpha — Astral Realm, rune forging effects, and multi-room ruins for Minecraft Bedrock 26.60.",
+    "description": "Stellar Circuit 1.0.0 — fantasy runes, orbital technology, Astral Realm, ruins, and archaeology for Minecraft Bedrock 26.60.",
     "uuid": "6ab2b409-9625-4c0f-90c1-185e61c167b6",
     "version": [
+      1,
       0,
-      9,
-      5
+      0
     ],
     "min_engine_version": [
       1,
@@ -20,9 +20,9 @@
       "type": "data",
       "uuid": "abadf9c7-fba8-4d2d-9da9-f74b43ecad6b",
       "version": [
+        1,
         0,
-        9,
-        5
+        0
       ]
     },
     {
@@ -31,9 +31,9 @@
       "uuid": "c8ffcd60-c702-4745-9037-3340e4534921",
       "entry": "scripts/main.js",
       "version": [
+        1,
         0,
-        9,
-        5
+        0
       ]
     }
   ],
@@ -41,9 +41,9 @@
     {
       "uuid": "213952d6-140a-4ed3-b7ab-3c14b0ba6020",
       "version": [
+        1,
         0,
-        9,
-        5
+        0
       ]
     },
     {
