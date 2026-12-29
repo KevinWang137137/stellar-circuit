@@ -2086,11 +2086,13 @@ const RUNE_RECIPES = [
   { id:"sc:rune_void", label:"§5Void Rune", desc:"§7Boots: Slow Falling and Jump Boost; hits apply Slowness.", cost:[["sc:orbit_gem",1],["sc:rune_ink",2],["sc:null_flask",1]] }
 ];
 function openRuneAltar(player) {
-  const form = new ActionFormData().title(runeUi(player,"altarTitle")).body("§7"+runeUi(player,"altarBody")+"\n\n§d✧ Arcane research and crafting");
+  const locale = playerLocale(player);
+  const arcaneText = (en,zh,tw,ja) => locale==="zh_TW" ? tw : locale.startsWith("zh") ? zh : locale.startsWith("ja") ? ja : en;
+  const form = new ActionFormData().title(runeUi(player,"altarTitle")).body("§7"+runeUi(player,"altarBody")+"\n\n§d✧ "+arcaneText("Arcane research and crafting","奥术研究与制作","奧術研究與製作","秘術の研究と製作"));
   const arcaneCrafts = [
-    {id:"sc:arcane_essence",amount:4,label:"Distill 4 Arcane Essence",cost:[["sc:prism_gem",1],["sc:rune_ink",2],["minecraft:amethyst_shard",2]]},
-    {id:"sc:arcane_tome",amount:1,label:"Bind an Arcane Tome",cost:[["minecraft:book",1],["sc:arcane_essence",2],["sc:rune_ink",1]]},
-    {id:"sc:arcane_altar",amount:1,label:"Forge an Arcane Altar",cost:[["sc:arcane_essence",4],["sc:prism_gem",4],["sc:star_thread",2],["sc:rune_ink",4]]}
+    {id:"sc:arcane_essence",amount:4,label:arcaneText("Distill 4 Arcane Essence","提炼 4 个奥术精华","提煉 4 個奧術精華","秘術の精髄を4個精製"),cost:[["sc:prism_gem",1],["sc:rune_ink",2],["minecraft:amethyst_shard",2]]},
+    {id:"sc:arcane_tome",amount:1,label:arcaneText("Bind an Arcane Tome","制作奥术魔法书","製作奧術魔法書","秘術の魔導書を作成"),cost:[["minecraft:book",1],["sc:arcane_essence",2],["sc:rune_ink",1]]},
+    {id:"sc:arcane_altar",amount:1,label:arcaneText("Forge an Arcane Altar","锻造奥术祭坛","鍛造奧術祭壇","秘術の祭壇を鍛造"),cost:[["sc:arcane_essence",4],["sc:prism_gem",4],["sc:star_thread",2],["sc:rune_ink",4]]}
   ];
   for (const recipe of RUNE_RECIPES) {
     const ready = recipe.cost.every(([id,n]) => countItemInInventory(player,id) >= n);
@@ -2107,14 +2109,14 @@ function openRuneAltar(player) {
     if (selection >= RUNE_RECIPES.length && selection < RUNE_RECIPES.length + arcaneCrafts.length) {
       const craft = arcaneCrafts[selection-RUNE_RECIPES.length];
       if (!craft.cost.every(([id,n]) => countItemInInventory(player,id) >= n)) {
-        player.sendMessage("§cArcane crafting materials are missing.");
+        player.sendMessage("§c"+arcaneText("Arcane crafting materials are missing.","奥术制作材料不足。","奧術製作材料不足。","秘術の製作素材が足りません。"));
         openRuneAltar(player);
         return;
       }
       for (const [id,n] of craft.cost) if (!takeInventoryItem(player,id,n)) return;
       giveInventoryItem(player,craft.id,craft.amount);
       player.playSound("random.levelup");
-      player.sendMessage("§d✧ "+craft.label+" complete.");
+      player.sendMessage("§d✧ "+craft.label+arcaneText(" complete.","完成。","完成。","完了。"));
       scan(player,true);
       openRuneAltar(player);
       return;
