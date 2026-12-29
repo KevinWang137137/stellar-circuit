@@ -319,6 +319,14 @@ const VANILLA_ITEM_ICONS = {
   "minecraft:blaze_powder": "textures/items/blaze_powder",
   "minecraft:bone": "textures/items/bone",
   "minecraft:quartz": "textures/items/quartz",
+  "sc:arcane_tome": "textures/items/quest_codex",
+  "sc:arcane_essence": "textures/items/prism_gem",
+  "sc:arcane_focus_flame": "textures/items/solar_wand",
+  "sc:arcane_focus_frost": "textures/items/frost_wand",
+  "sc:arcane_focus_gale": "textures/items/hover_boots",
+  "sc:arcane_focus_life": "textures/items/aether_apple",
+  "sc:arcane_focus_void": "textures/items/grave_wand",
+  "sc:arcane_altar": "textures/blocks/rune_altar",
   "minecraft:string": "textures/items/string",
   "sc:relic_low": "textures/items/dust_gem",
   "sc:relic_mid": "textures/items/prism_gem",
@@ -553,6 +561,7 @@ function jeiItemIds() {
   ids.add("sc:relic_high");
   ids.add("sc:relic_core");
   ids.add("sc:archaeology_site");
+  for (const id of ["sc:arcane_tome","sc:arcane_essence","sc:arcane_altar","sc:arcane_focus_flame","sc:arcane_focus_frost","sc:arcane_focus_gale","sc:arcane_focus_life","sc:arcane_focus_void"]) ids.add(id);
   for (const artifact of ARTIFACTS) ids.add(artifact.id);
   return [...ids].filter((id) => id && !MOB_IDS.has(id.replace(/^sc:/, "")))
     .sort((a, b) => itemName(a).localeCompare(itemName(b)));
@@ -2081,7 +2090,7 @@ function openRuneAltar(player) {
   const arcaneCrafts = [
     {id:"sc:arcane_essence",amount:4,label:"Distill 4 Arcane Essence",cost:[["sc:prism_gem",1],["sc:rune_ink",2],["minecraft:amethyst_shard",2]]},
     {id:"sc:arcane_tome",amount:1,label:"Bind an Arcane Tome",cost:[["minecraft:book",1],["sc:arcane_essence",2],["sc:rune_ink",1]]},
-    {id:"sc:arcane_altar",amount:1,label:"Forge an Arcane Altar",cost:[["sc:rune_altar",1],["sc:arcane_essence",4],["sc:prism_gem",4],["sc:star_thread",2],["sc:rune_ink",4]]}
+    {id:"sc:arcane_altar",amount:1,label:"Forge an Arcane Altar",cost:[["sc:arcane_essence",4],["sc:prism_gem",4],["sc:star_thread",2],["sc:rune_ink",4]]}
   ];
   for (const recipe of RUNE_RECIPES) {
     const ready = recipe.cost.every(([id,n]) => countItemInInventory(player,id) >= n);
