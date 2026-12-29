@@ -1,1 +1,1 @@
-1.1.0-pre1-arcane-rune-compatibility-fix
+1.1.0-pre1-arcane-rune-compatibility-fix-verified
