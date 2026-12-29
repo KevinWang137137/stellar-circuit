@@ -3,6 +3,7 @@
 **Stellar Circuit** is a Minecraft Bedrock add-on built around **fantasy runes × orbital technology**.
 
 - Current stable release: **1.0.0**
+- Current preview build: **1.1.0-pre1 — Arcane Awakening**
 - Target: **Minecraft Bedrock 26.60 (1.26.60)**
 - Script APIs: `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0
 - **Bugs?** kw966686@gmail.com
@@ -26,13 +27,30 @@ Your feedback will help us find bugs, improve gameplay, and decide what to add i
 
 - Seven material tiers: Dust, Shard, Lumen, Circuit, Prism, Orbit, and Titan.
 - Original creatures, equipment, charms, wands, machines, and rune devices.
-- Quest Book with chapter progression map, objective details, manual item submission, rewards, recipe/usage index, and left-side quest HUD.
+- Quest Book with chapter progression map, objective details, manual item submission, rewards, recipe/usage index, and left-side quest HUD; 494 objectives in the 1.1.0-pre1 preview.
 - Archaeology with three relic grades, six unique ancient artifacts, a persistent Artifact Catalog, random excavation ruins, and five travelling archaeologist specialties.
 - Procedurally placed surface, underground, and sky ruins.
 - Custom Astral Realm dimension with three hand-built resource regions and a player-activated gateway.
 - Five equipment runes with persistent I–III upgrade levels, level-scaled passive bonuses, and on-hit effects.
+- Arcane Awakening preview: Arcane Tome, Arcane Altar, regenerating mana, five researchable spell schools, and five casting Focus items.
+- Deep rune-magic integration: Stellar and Insight runes improve casting efficiency, Ward strengthens Life magic, Swift extends mobility spells, Void amplifies void magic, and multiple rune types create resonance.
 - Four-room Astral Ruin, a fixed three-floor Astral Archive, randomly generated three-room Grand Ruins, and archaeological excavation ruins.
 - Stellar Finale, seven tier cores, and the Stellar Forge.
+
+## 1.1.0-pre1 — Arcane Awakening preview
+
+This preview introduces a second core gameplay system that is designed to interlock with the existing five equipment runes rather than replace them.
+
+- Adds the Arcane Tome and Arcane Altar.
+- Adds Arcane Essence distillation and five researchable spell schools: Flame, Frost, Gale, Life, and Void.
+- Adds five casting Focus items, one for each researched spell.
+- Adds a regenerating 100-point mana resource.
+- Rune resonance affects spell casting: Stellar and Insight reduce mana costs, Ward strengthens Life magic, Swift extends mobility effects, Void amplifies Void magic, and multiple distinct rune types grant additional resonance.
+- Adds 12 Arcane Awakening objectives (IDs 482–493). All existing quest IDs 0–481 remain unchanged; total quest count is 494.
+- The Rune Altar provides the initial Arcane crafting recipes; the Arcane Altar is used to distill essence and research spells.
+- Uses existing project textures as preview icons; dedicated Arcane artwork can be introduced in a later polish pass.
+
+Static validation and packaging checks are intended for this preview. Live Bedrock client and multiplayer testing have not been completed. Back up worlds before trying preview builds.
 
 ## 1.0.0 stable release
 
