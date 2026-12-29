@@ -2145,7 +2145,7 @@ const RUNE_SLOTS = [
 ];
 function runeCompatible(runeId, slot, item) {
   if (!item) return false;
-  if (runeId === "sc:rune_stellar") return slot === EquipmentSlot.Mainhand && (item.typeId.includes("sword") || item.typeId.includes("axe") || item.typeId.includes("wand") || item.typeId === "minecraft:trident" || item.typeId.includes("bow"));
+  if (runeId === "sc:rune_stellar") return slot === EquipmentSlot.Mainhand && (item.typeId.includes("sword") || item.typeId.includes("axe") || item.typeId.includes("wand") || item.typeId.includes("arcane_focus") || item.typeId === "minecraft:trident" || item.typeId.includes("bow"));
   if (runeId === "sc:rune_ward") return [EquipmentSlot.Head,EquipmentSlot.Chest,EquipmentSlot.Legs,EquipmentSlot.Feet].includes(slot);
   if (runeId === "sc:rune_swift" || runeId === "sc:rune_void") return slot === EquipmentSlot.Feet;
   if (runeId === "sc:rune_insight") return slot === EquipmentSlot.Head || (slot === EquipmentSlot.Mainhand && item.typeId.includes("pickaxe"));
