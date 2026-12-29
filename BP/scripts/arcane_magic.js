@@ -104,8 +104,29 @@ function giveItem(player, id, amount) {
   const leftover = container.addItem(stack);
   if (leftover) player.dimension.spawnItem(leftover, player.location);
 }
+function materialName(player,id) {
+  const names = {
+    "sc:prism_gem":["Prism Gem","棱镜宝石","稜鏡寶石","プリズムジェム"],
+    "sc:rune_ink":["Rune Ink","符文墨水","符文墨水","ルーンインク"],
+    "minecraft:amethyst_shard":["Amethyst Shard","紫水晶碎片","紫水晶碎片","アメジストの欠片"],
+    "minecraft:blaze_powder":["Blaze Powder","烈焰粉","烈焰粉","ブレイズパウダー"],
+    "minecraft:ice":["Ice","冰","冰","氷"],
+    "minecraft:feather":["Feather","羽毛","羽毛","羽根"],
+    "sc:comet_chip":["Comet Chip","彗星芯片","彗星晶片","彗星チップ"],
+    "minecraft:glowstone_dust":["Glowstone Dust","荧石粉","螢石粉","グロウストーンダスト"],
+    "sc:ward_stone":["Ward Stone","守护石","守護石","守護石"],
+    "minecraft:ender_pearl":["Ender Pearl","末影珍珠","終界珍珠","エンダーパール"],
+    "sc:null_flask":["Null Flask","虚空烧瓶","虛空燒瓶","ヌルフラスコ"],
+    "sc:rune_void":["Void Rune","虚空符文","虛空符文","虚空のルーン"],
+    "minecraft:book":["Book","书","書","本"]
+  };
+  const values=names[id];
+  if(!values)return id.replace("sc:","").replace("minecraft:","").replace(/_/g," ");
+  const locale=localeOf(player);
+  return locale.startsWith("ja")?values[3]:locale==="zh_TW"?values[2]:locale.startsWith("zh")?values[1]:values[0];
+}
 function costText(player, cost) {
-  return cost.map(([id, amount]) => id.replace("sc:","").replace("minecraft:","").replace(/_/g," ") + " ×" + amount + " (" + countItem(player,id) + ")").join("  ·  ");
+  return cost.map(([id, amount]) => materialName(player,id) + " ×" + amount + " (" + countItem(player,id) + ")").join("  ·  ");
 }
 function hasCost(player, cost) {
   return cost.every(([id, amount]) => countItem(player,id) >= amount);
@@ -129,7 +150,7 @@ function spellName(player, spell) {
     frost:["Frost Bind","寒霜缚束","寒霜縛束","氷結の束縛"],
     gale:["Gale Step","疾风跃步","疾風躍歩","疾風のステップ"],
     life:["Life Weave","生命编织","生命編織","生命の織り"],
-    void:["Void Snare","虚空缚缚","虛空縛縛","虚空の罠"]
+    void:["Void Snare","虚空束缚","虛空束縛","虚空の罠"]
   };
   const locale=localeOf(player), values=names[spell.id]||[spell.name,spell.name,spell.name,spell.name];
   return locale.startsWith("ja")?values[3]:locale==="zh_TW"?values[2]:locale.startsWith("zh")?values[1]:values[0];
