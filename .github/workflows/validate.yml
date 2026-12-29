@@ -57,6 +57,7 @@ jobs:
           if (quests.length !== 494 || new Set(ids).size !== 494) throw new Error("Expected 494 unique quests.");
           for (let id = 0; id < 494; id++) if (!ids.includes(id)) throw new Error("Missing quest ID " + id);
           if (!main.includes('from "./arcane_magic.js"') || !main.includes("initializeArcaneMagic();")) throw new Error("Arcane Magic module is not initialized.");
+          if (!main.includes('item.typeId.includes("arcane_focus")')) throw new Error("Arcane Focus items must accept Stellar Rune inscription.");
           for (const path of ["BP/blocks/arcane_altar.json", "BP/loot_tables/blocks/arcane_altar.json"]) JSON.parse(fs.readFileSync(path, "utf8"));
           for (const id of ["arcane_tome","arcane_essence","arcane_focus_flame","arcane_focus_frost","arcane_focus_gale","arcane_focus_life","arcane_focus_void"]) {
             const item = JSON.parse(fs.readFileSync("BP/items/" + id + ".json", "utf8"));
