@@ -185,8 +185,8 @@ function openArcaneTome(player) {
   show(player,form,selection => {
     const spell = SPELLS[selection];
     if (!spell || !known.has(spell.id)) { openArcaneTome(player); return; }
-    const confirm = new ActionFormData().title(spell.color + spell.name)
-      .body(spell.description + "\n\n" + localized(player,"Reforge a replacement Focus?","是否重新制作一个法术媒介？","是否重新製作一個法術媒介？","フォーカスを再製作しますか？") + "\n§7" + costText(player,spell.reforge));
+    const confirm = new ActionFormData().title(spell.color + spellName(player,spell))
+      .body(spellDescription(player,spell) + "\\n\\n" + localized(player,"Reforge a replacement Focus?","是否重新制作一个法术媒介？","是否重新製作一個法術媒介？","フォーカスを再製作しますか？") + "\\n§7" + costText(player,spell.reforge));
     confirm.button("§a" + localized(player,"Reforge Focus","重制媒介","重製媒介","フォーカスを再製作"));
     confirm.button("§8" + localized(player,"Back","返回","返回","戻る"));
     show(player,confirm,choice => {
