@@ -123,6 +123,28 @@ function show(player, form, handler) {
     try { player.onScreenDisplay.setActionBar("§cArcane interface unavailable. Close other forms and try again."); } catch (e) {}
   });
 }
+function spellName(player, spell) {
+  const names = {
+    fire:["Flame Bolt","烈焰飞弹","烈焰飛彈","炎のボルト"],
+    frost:["Frost Bind","寒霜缚束","寒霜縛束","氷結の束縛"],
+    gale:["Gale Step","疾风跃步","疾風躍歩","疾風のステップ"],
+    life:["Life Weave","生命编织","生命編織","生命の織り"],
+    void:["Void Snare","虚空缚缚","虛空縛縛","虚空の罠"]
+  };
+  const locale=localeOf(player), values=names[spell.id]||[spell.name,spell.name,spell.name,spell.name];
+  return locale.startsWith("ja")?values[3]:locale==="zh_TW"?values[2]:locale.startsWith("zh")?values[1]:values[0];
+}
+function spellDescription(player, spell) {
+  const descriptions = {
+    fire:["A focused bolt that damages and ignites a target.","集中能量攻击目标并使其燃烧。","集中能量攻擊目標並使其燃燒。","標的に集中した炎を放ち、ダメージと着火を与える。"],
+    frost:["Damages and slows a target with runic frost.","以符文寒霜伤害并减缓目标。","以符文寒霜傷害並減緩目標。","ルーンの氷で標的にダメージを与え、動きを遅くする。"],
+    gale:["Surrounds you with wind, granting speed and jump boost.","风之力环绕自身，提升速度与跳跃能力。","風之力環繞自身，提升速度與跳躍能力。","風をまとい、移動速度と跳躍力を高める。"],
+    life:["Weaves life energy into regeneration and protection.","编织生命能量，获得恢复与防护。","編織生命能量，獲得恢復與防護。","生命の力を織り込み、回復と防護を得る。"],
+    void:["Strikes a target with void energy and weakens it.","以虚空能量打击目标并削弱它。","以虛空能量打擊目標並削弱它。","虚空の力で標的を攻撃し、弱体化させる。"]
+  };
+  const locale=localeOf(player), values=descriptions[spell.id]||[spell.description,spell.description,spell.description,spell.description];
+  return locale.startsWith("ja")?values[3]:locale==="zh_TW"?values[2]:locale.startsWith("zh")?values[1]:values[0];
+}
 function spellById(id) { return SPELLS.find(spell => spell.id === id); }
 
 function openArcaneTome(player) {
@@ -136,7 +158,7 @@ function openArcaneTome(player) {
   const form = new ActionFormData().title("✦ " + localized(player,"Arcane Tome","奥术魔法书","奧術魔法書","秘術の魔導書")).body(body);
   for (const spell of SPELLS) {
     const unlocked = known.has(spell.id);
-    form.button((unlocked ? spell.color + "✦ " : "§8◇ ") + spell.name + (unlocked ? " §a· " + localized(player,"Learned","已掌握","已掌握","習得済み") : " §8· " + localized(player,"Undiscovered","未研究","未研究","未研究")));
+    form.button((unlocked ? spell.color + "✦ " : "§8◇ ") + spellName(player,spell) + (unlocked ? " §a· " + localized(player,"Learned","已掌握","已掌握","習得済み") : " §8· " + localized(player,"Undiscovered","未研究","未研究","未研究")));
   }
   form.button("§8" + localized(player,"Close","关闭","關閉","閉じる"));
   show(player,form,selection => {
@@ -151,7 +173,7 @@ function openArcaneTome(player) {
       if (!payCost(player,spell.reforge)) { player.sendMessage("§c" + localized(player,"Not enough materials.","材料不足。","材料不足。","素材が足りません。")); return; }
       giveItem(player,spell.focus,1);
       player.playSound("random.levelup");
-      player.sendMessage("§b✦ " + localized(player,"Focus reforged: ","已重制法术媒介：","已重製法術媒介：","フォーカスを再製作：") + spell.name);
+      player.sendMessage("§b✦ " + localized(player,"Focus reforged: ","已重制法术媒介：","已重製法術媒介：","フォーカスを再製作：") + spellName(player,spell));
     });
   });
 }
@@ -168,7 +190,7 @@ function openArcaneAltar(player) {
   form.button("§d✧ " + localized(player,"Distill 4 Arcane Essence","提炼 4 个奥术精华","提煉 4 個奧術精華","秘術の精髄を4個精製") + "\n§7" + costText(player,refineCost));
   for (const spell of SPELLS) {
     const unlocked = known.has(spell.id);
-    form.button((unlocked ? "§a✓ " : spell.color + "◇ ") + spell.name + (unlocked ? " §a· " + localized(player,"Researched","已研究","已研究","研究済み") : "\n§7" + costText(player,spell.cost)));
+    form.button((unlocked ? "§a✓ " : spell.color + "◇ ") + spellName(player,spell) + (unlocked ? " §a· " + localized(player,"Researched","已研究","已研究","研究済み") : "\n§7" + costText(player,spell.cost)));
   }
   form.button("§8" + localized(player,"Close","关闭","關閉","閉じる"));
   show(player,form,selection => {
@@ -189,7 +211,7 @@ function openArcaneAltar(player) {
     player.setDynamicProperty("sc:arcane_learn:"+spell.id,1);
     giveItem(player,spell.focus,1);
     player.playSound("random.levelup");
-    player.sendMessage("§d✧ " + localized(player,"Spell researched: ","已研究法术：","已研究法術：","呪文を研究しました：") + spell.name);
+    player.sendMessage("§d✧ " + localized(player,"Spell researched: ","已研究法术：","已研究法術：","呪文を研究しました：") + spellName(player,spell));
     openArcaneAltar(player);
   });
 }
@@ -283,7 +305,7 @@ function castSpell(player, spell) {
   if (resonance > 0) player.setDynamicProperty("sc:arcane_synergy",(Number(player.getDynamicProperty("sc:arcane_synergy"))||0)+1);
   try { player.playSound("random.orb"); } catch (e) {}
   const runeLabel = resonance > 0 ? localized(player," · Rune resonance ×"," · 符文共鸣 ×"," · 符文共鳴 ×"," · ルーン共鳴 ×")+ (runeCount) : "";
-  player.onScreenDisplay.setActionBar(spell.color+"✧ "+spell.name+" §7· -"+manaCost+" mana"+runeLabel+" §8("+manaOf(player)+"/"+MAX_MANA+")");
+  player.onScreenDisplay.setActionBar(spell.color+"✧ "+spellName(player,spell)+" §7· -"+manaCost+" "+localized(player,"mana","魔力","魔力","マナ")+runeLabel+" §8("+manaOf(player)+"/"+MAX_MANA+")");
 }
 
 export function initializeArcaneMagic() {
