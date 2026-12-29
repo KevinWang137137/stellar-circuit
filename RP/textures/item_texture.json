@@ -394,6 +394,27 @@
     },
     "sc_artifact_stellar_compass": {
       "textures": "textures/items/comet_chip"
+    },
+    "sc_arcane_tome": {
+      "textures": "textures/items/quest_codex"
+    },
+    "sc_arcane_essence": {
+      "textures": "textures/items/prism_gem"
+    },
+    "sc_arcane_focus_flame": {
+      "textures": "textures/items/solar_wand"
+    },
+    "sc_arcane_focus_frost": {
+      "textures": "textures/items/frost_wand"
+    },
+    "sc_arcane_focus_gale": {
+      "textures": "textures/items/hover_boots"
+    },
+    "sc_arcane_focus_life": {
+      "textures": "textures/items/aether_apple"
+    },
+    "sc_arcane_focus_void": {
+      "textures": "textures/items/grave_wand"
     }
   }
 }
