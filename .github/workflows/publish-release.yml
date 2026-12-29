@@ -114,4 +114,4 @@ jobs:
             - The Stellar Core is now the full endgame objective: all six artifacts, three Relic Cores, seven tier cores, 15 rune upgrades, Astral Archive exploration, a Grand Ruin, three Archaeological Ruins, six excavations, ten archaeologist trades, and three Node Guardian defeats are required.
             - Targets Minecraft Bedrock 26.60 / Script API 2.11.0 + UI API 2.3.0.
 
-            This is the first stable 1.0.0 release of Stellar Circuit. Static validation and packaging checks passed; live Bedrock client and multiplayer testing have not been completed, so please back up worlds before updating and report any issues.
+            This is the 1.1.0-pre1 preview release of Stellar Circuit. Automated JavaScript, quest-chain, manifest, asset, and packaging validation passed; live Bedrock client and multiplayer testing have not been completed. Back up worlds before updating and report any issues.
