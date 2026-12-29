@@ -1,1 +1,1 @@
-1.0.0-stable-release
+1.1.0-pre1-arcane-awakening

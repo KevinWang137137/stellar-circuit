@@ -175,6 +175,9 @@
     },
     "sc_archaeology_site": {
       "textures": "textures/blocks/echo_stone"
+    },
+    "sc_arcane_altar": {
+      "textures": "textures/blocks/rune_altar"
     }
   }
 }

@@ -1,0 +1,70 @@
+name: Validate Stellar Circuit
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "BP/**"
+      - "RP/**"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "BP/**"
+      - "RP/**"
+      - ".github/workflows/validate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check BP/scripts/main.js
+          node --check BP/scripts/arcane_magic.js
+
+      - name: Validate manifests, assets, and quest chain
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const bp = JSON.parse(fs.readFileSync("BP/manifest.json", "utf8"));
+          const rp = JSON.parse(fs.readFileSync("RP/manifest.json", "utf8"));
+          if (bp.header.version.join(".") !== "1.1.0" || rp.header.version.join(".") !== "1.1.0") throw new Error("Expected BP/RP version 1.1.0.");
+          if (bp.header.min_engine_version.join(".") !== "1.26.60" || rp.header.min_engine_version.join(".") !== "1.26.60") throw new Error("Expected Bedrock 26.60.");
+          const dependency = bp.dependencies.find(x => x.uuid === rp.header.uuid);
+          if (!dependency || dependency.version.join(".") !== "1.1.0") throw new Error("Behavior Pack Resource Pack dependency mismatch.");
+          const main = fs.readFileSync("BP/scripts/main.js", "utf8");
+          const mainStart = main.indexOf("const QUESTS = ") + 15;
+          const mainEnd = main.indexOf("];", mainStart) + 1;
+          if (mainStart < 15 || mainEnd <= mainStart) throw new Error("Base quest list not found.");
+          const quests = JSON.parse(main.slice(mainStart, mainEnd));
+          const magic = fs.readFileSync("BP/scripts/arcane_magic.js", "utf8");
+          const magicStart = magic.indexOf("export const ARCANE_QUESTS = ") + 29;
+          const magicEnd = magic.indexOf("];", magicStart) + 1;
+          if (magicStart < 29 || magicEnd <= magicStart) throw new Error("Arcane quest list not found.");
+          quests.push(...JSON.parse(magic.slice(magicStart, magicEnd)));
+          const ids = quests.map(q => q[0]);
+          if (quests.length !== 494 || new Set(ids).size !== 494) throw new Error("Expected 494 unique quests.");
+          for (let id = 0; id < 494; id++) if (!ids.includes(id)) throw new Error("Missing quest ID " + id);
+          if (!main.includes('from "./arcane_magic.js"') || !main.includes("initializeArcaneMagic();")) throw new Error("Arcane Magic module is not initialized.");
+          for (const path of ["BP/blocks/arcane_altar.json", "BP/loot_tables/blocks/arcane_altar.json"]) JSON.parse(fs.readFileSync(path, "utf8"));
+          for (const id of ["arcane_tome","arcane_essence","arcane_focus_flame","arcane_focus_frost","arcane_focus_gale","arcane_focus_life","arcane_focus_void"]) {
+            const item = JSON.parse(fs.readFileSync("BP/items/" + id + ".json", "utf8"));
+            if (item["minecraft:item"].description.identifier !== "sc:" + id) throw new Error("Invalid item definition: " + id);
+          }
+          const items = JSON.parse(fs.readFileSync("RP/textures/item_texture.json", "utf8")).texture_data;
+          const terrain = JSON.parse(fs.readFileSync("RP/textures/terrain_texture.json", "utf8")).texture_data;
+          for (const id of ["arcane_tome","arcane_essence","arcane_focus_flame","arcane_focus_frost","arcane_focus_gale","arcane_focus_life","arcane_focus_void"]) if (!items["sc_" + id]) throw new Error("Missing item icon: " + id);
+          if (!terrain.sc_arcane_altar) throw new Error("Missing Arcane Altar texture.");
+          console.log("Validated Bedrock manifests, Arcane assets, and " + quests.length + " continuous quest IDs.");
+          NODE
